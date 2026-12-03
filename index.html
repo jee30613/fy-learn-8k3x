@@ -101,7 +101,7 @@ button.main{box-shadow:inset 0 4px 0 #ffffff55,inset 0 -4px 0 #00000022,0 4px 0 
 .choices button{min-height:64px;font-size:20px;line-height:1.3}
 .lt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
 .lt button{min-width:52px;min-height:52px;font-size:20px;padding:0 10px}
-.units.u2{grid-template-columns:1fr 1fr}.units.u2 button{min-height:50px;padding:6px 10px}.units.u2 .sub{display:none}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px;font-size:.9em}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}.inp{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px solid var(--edge);border-radius:8px;background:#fff;color:#3B2A2D;margin-top:4px}
+.item .eic{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:34px;flex:none}.units.u2{grid-template-columns:1fr 1fr}.units.u2 button{min-height:50px;padding:6px 10px}.units.u2 .sub{display:none}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px;font-size:.9em}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}.inp{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px solid var(--edge);border-radius:8px;background:#fff;color:#3B2A2D;margin-top:4px}
 .avs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:4px}
 .avs button{min-height:56px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .avs button.sel{background:var(--go)}
@@ -297,7 +297,7 @@ const Scene={
  tile(im,i,x,y,flip){const sx=(i%12)*16,sy=Math.floor(i/12)*16;x=Math.round(x);y=Math.round(y);
   if(flip){ctx.save();ctx.translate(x+16,y);ctx.scale(-1,1);ctx.drawImage(im,sx,sy,16,16,0,0,16,16);ctx.restore()}else ctx.drawImage(im,sx,sy,16,16,x,y,16,16)},
  drawFarm(){
-  const f=this.f,T=performance.now()/1000;
+  const f=this.f,T=performance.now()/1000;this.syncAn();
   if(f.st==="walk"||f.st==="back"){
    const tx=f.st==="walk"?f.tx:HOME[0],ty=f.st==="walk"?f.ty:HOME[1],dx=tx-f.x,dy=ty-f.y,d=Math.hypot(dx,dy);
    if(d<1.6){f.x=tx;f.y=ty;f.t=0;if(f.st==="walk")f.st="water";else{f.st="idle";if(this.q.length)this.nextJob();else this.job=null}}
@@ -324,6 +324,7 @@ const Scene={
   const act=[];
   if(S.tech.axe)act.push([50,()=>this.tile(FI,87,40,34)]);
   if(S.tech.wheel)act.push([60,()=>this.wheel(T,144,44,8)]);
+  this.farmDeco(T,false,act);
   DECOR.forEach(d=>act.push([d[1]+16,()=>this.tile(FI,d[2],d[0],d[1])]));
   act.push([30,()=>this.tile(DI,84,128,16+Math.sin(T*2)*1)]);
   this.an.forEach(a=>act.push([a.y+16,()=>this.tile(FI,a.id,a.x,a.y+Math.abs(Math.sin(T*6+a.x))*(Math.hypot(a.tx-a.x,a.ty-a.y)>1?-1.5:0),a.flip)]));
@@ -349,6 +350,47 @@ const Scene={
  },
  popAt(x,y,txt){const d=document.createElement("div");d.className="pop";d.textContent=txt;d.style.left=x/1.6+"%";d.style.top=y/1.12+"%";$("#stage").appendChild(d);setTimeout(()=>d.remove(),1300)},
  step(){try{const m=this.mode;m==="shop"?this.drawShop():m==="island"?this.drawHome():this.drawFarm()}catch(e){}requestAnimationFrame(()=>this.step())},
+ spr(x,y,rows,pal){for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){const c=pal[rows[j][i]];if(c){ctx.fillStyle=c;ctx.fillRect(x+i,y+j,1,1)}}},
+ syncAn(){const sig=["hen","sheep","cow"].map(k=>S.tech&&S.tech[k]?1:0).join("");if(sig===this._sig)return;this._sig=sig;
+  const ex=[];if(S.tech.hen){ex.push({id:122,x:30,y:88,z:[24,86,104,106]},{id:122,x:80,y:98,z:[40,86,110,106]})}
+  if(S.tech.sheep)ex.push({id:120,x:60,y:98,z:[50,88,100,106]});if(S.tech.cow)ex.push({id:121,x:126,y:86,z:[118,82,148,102]});
+  this.an=this.an.slice(0,3).concat(ex.map(a=>({id:a.id,x:a.x,y:a.y,tx:a.x,ty:a.y,z:a.z})))},
+ farmDeco(T,th,act){
+  const t=S.tech||{},add=(y,f)=>act?act.push([y,f]):f();
+  const scare=(x,y)=>add(y+18,()=>{ctx.fillStyle="#3B2A2D";ctx.fillRect(x+5,y+4,2,14);ctx.fillRect(x,y+7,12,2);ctx.fillStyle="#8C5A3C";ctx.fillRect(x+5,y+5,1,13);ctx.fillRect(x+1,y+7,10,1);
+   ctx.fillStyle="#3B2A2D";ctx.fillRect(x+1,y,10,2);ctx.fillRect(x+3,y-1,6,2);ctx.fillStyle="#E5B84F";ctx.fillRect(x+2,y+1,8,1);ctx.fillRect(x+4,y,4,1);
+   ctx.fillStyle="#3B2A2D";ctx.fillRect(x+3,y+2,6,5);ctx.fillStyle="#F2C99A";ctx.fillRect(x+4,y+3,4,3);ctx.fillStyle="#3B2A2D";ctx.fillRect(x+5,y+4,1,1);ctx.fillRect(x+7,y+4,1,1);
+   ctx.fillStyle="#3B2A2D";ctx.fillRect(x+3,y+8,6,6);ctx.fillStyle="#4E8FD0";ctx.fillRect(x+4,y+9,4,4);ctx.fillStyle="#E5B84F";ctx.fillRect(x-1,y+7,2,3);ctx.fillRect(x+11,y+7,2,3);ctx.fillRect(x+3,y+14,2,3);ctx.fillRect(x+7,y+14,2,3)});
+  if(th){
+   if(t.sunfl){add(60,()=>{this.tile(FI,83,58,46);this.tile(FI,83,74,48)})}
+   if(t.berry){add(62,()=>{this.tile(FI,78,92,46);this.tile(FI,79,106,48)})}
+   if(t.trough)add(66,()=>{this.tile(FI,110,28,52);this.tile(FI,111,44,52)});
+   if(t.feed)add(66,()=>{this.tile(FI,112,100,54);this.tile(FI,113,116,54)});
+   if(t.scare)scare(128,42);
+   return}
+  if(t.sunfl)add(70,()=>{[[36,66],[48,70],[86,68],[98,64]].forEach(p=>this.tile(FI,83,p[0],p[1]+Math.sin(T*2+p[0])*.4))});
+  if(t.berry)add(72,()=>{this.tile(FI,78,130,64);this.tile(FI,79,146,70)});
+  if(t.scare)scare(90,28);
+  if(t.trough)add(90,()=>{this.tile(FI,110,84,84);this.tile(FI,111,100,84)});
+  if(t.feed)add(90,()=>{this.tile(FI,112,40,84);this.tile(FI,113,56,84)});
+  if(t.bucket)add(84,()=>{this.tile(FI,72,0,70);this.tile(FI,73,8,78)});
+ },
+ shopDeco(T,L,th){
+  const t=S.tech||{};
+  if(t.bunting){const y=th?2:3;ctx.fillStyle="#3B2A2D";ctx.fillRect(0,y-1,160,1);const cs=["#C2493D","#E5B84F","#5FA24A","#4E8FD0"];for(let x=0,k=0;x<160;x+=10,k++){ctx.fillStyle=cs[k%4];ctx.fillRect(x,y,9,1);ctx.fillRect(x+1,y+1,7,1);ctx.fillRect(x+2,y+2,5,1);ctx.fillRect(x+3,y+3,3,1);ctx.fillRect(x+4,y+4,1,1)}}
+  if(t.paint&&!th){const x=46,y=8;ctx.fillStyle="#3B2A2D";ctx.fillRect(x,y,16,12);ctx.fillStyle="#E5B84F";ctx.fillRect(x+1,y+1,14,10);ctx.fillStyle="#9AD7F0";ctx.fillRect(x+2,y+2,12,8);ctx.fillStyle="#84C669";ctx.fillRect(x+2,y+7,12,3);ctx.fillStyle="#FFD34D";ctx.fillRect(x+10,y+3,3,3);ctx.fillStyle="#5FA24A";ctx.fillRect(x+4,y+5,3,3);ctx.fillStyle="#8C5A3C";ctx.fillRect(x+5,y+8,1,2)}
+  if(t.tank){const x=104,y=th?24:42,w=26,h=th?14:18;ctx.fillStyle="#3B2A2D";ctx.fillRect(x-1,y-1,w+2,h+2+(th?3:4));ctx.fillStyle="#4E8FD0";ctx.fillRect(x,y,w,h);ctx.fillStyle="#7CB8E8";ctx.fillRect(x,y,w,2);ctx.fillStyle="#E5C98A";ctx.fillRect(x,y+h-3,w,3);ctx.fillStyle="#5FA24A";ctx.fillRect(x+3,y+h-7,1,4);ctx.fillRect(x+4,y+h-9,1,6);ctx.fillRect(x+w-5,y+h-6,1,3);
+   ctx.fillStyle="#8C5A3C";ctx.fillRect(x-1,y+h+2,3,th?3:4);ctx.fillRect(x+w-2,y+h+2,3,th?3:4);
+   const f=(c,px,py,d)=>{ctx.fillStyle=c;ctx.fillRect(px,py,3,2);ctx.fillRect(d>0?px-2:px+3,py,2,1);ctx.fillRect(d>0?px-2:px+3,py+1,1,1)};
+   const fx=x+4+((Math.sin(T*.9)+1)/2)*(w-10),dir=Math.cos(T*.9)>0?1:-1;f("#F29B38",fx,y+4,dir);f("#E5B84F",x+w-6-((Math.sin(T*.7+2)+1)/2)*(w-12),y+h-8,Math.cos(T*.7+2)>0?-1:1);
+   ctx.fillStyle="rgba(255,255,255,.6)";ctx.fillRect(x+6,y+h-4-((T*6)%(h-4)),1,1)}
+  if(t.cat){const x=th?76:76,y=th?11:31,w=Math.round(Math.sin(T*5)*1);this.spr(x,y,[".K.....K.","KWK...KWK","KWWKKKWWK","KWWWWWWWK","KWKWWWKWK","KWWWPWWWK",".KWWWWWK.",".KRRRRRK.","KWWYYYWWK","KWWYYYWWK",".KKKKKKK."],{K:"#3B2A2D",W:"#F7F3E8",R:"#C2493D",Y:"#E5B84F",P:"#F2A0A0"});
+   ctx.fillStyle="#3B2A2D";ctx.fillRect(x+9,y+5+w,3,5);ctx.fillStyle="#F7F3E8";ctx.fillRect(x+10,y+6+w,1,3)}
+  if(th)return;
+  if(t.phono){const x=132,y=66;ctx.fillStyle="#3B2A2D";ctx.fillRect(x,y+6,14,8);ctx.fillStyle="#8C5A3C";ctx.fillRect(x+1,y+7,12,6);ctx.fillStyle="#3B2A2D";ctx.fillRect(x+5,y,2,7);ctx.fillRect(x+3,y-4,8,3);ctx.fillStyle="#E5B84F";ctx.fillRect(x+4,y-3,6,1);ctx.fillRect(x+6,y-2,2,3);ctx.fillStyle="#1F1A1B";ctx.fillRect(x+2,y+8,6,2);
+   ctx.font="8px sans-serif";ctx.fillStyle="#F7E2B8";[0,1].forEach(k=>{const p=((T*6+k*6)%12);ctx.globalAlpha=1-p/12;ctx.fillText("♪",x+9+k*4,y-3-p);ctx.globalAlpha=1})}
+  if(t.board){const x=4,y=56;ctx.fillStyle="#3B2A2D";ctx.fillRect(x,y,20,22);ctx.fillStyle="#8C5A3C";ctx.fillRect(x+1,y+1,18,17);ctx.fillStyle="#2F4F3A";ctx.fillRect(x+2,y+2,16,15);ctx.fillStyle="#F7E2B8";ctx.font="5px sans-serif";ctx.fillText("MENU",x+3,y+8);ctx.fillRect(x+3,y+10,12,1);ctx.fillRect(x+3,y+13,9,1);ctx.fillStyle="#3B2A2D";ctx.fillRect(x+3,y+18,2,4);ctx.fillRect(x+15,y+18,2,4)}
+ },
  shopBg(L,H,T){
   const th=H===72,wallH=th?16:32;
   const win=(x,y,w,h,fr)=>{ctx.fillStyle=fr||"#3B2A2D";ctx.fillRect(x,y,w,h);ctx.fillStyle="#9AD7F0";ctx.fillRect(x+2,y+2,w-4,h-4);ctx.fillStyle="#D8F0FA";ctx.fillRect(x+3,y+3,3,2);ctx.fillStyle=fr||"#3B2A2D";ctx.fillRect(x+Math.floor(w/2)-1,y+2,2,h-4);ctx.fillRect(x+2,y+Math.floor(h/2)-1,w-4,2)};
@@ -388,6 +430,7 @@ const Scene={
   if(S.tech.sign){this.tile(CI,91,64,L===1?6:4);this.tile(CI,92,80,L===1?6:4)}
   if(S.tech.lamp){this.tile(CI,86,100,14);this.tile(CI,86,4,14);if(L===1){this.tile(CI,98,100,30);this.tile(CI,98,4,30)}}
   if(S.tech.plant){this.tile(CI,79,4,34);this.tile(CI,80,140,34)}
+  this.shopDeco(T,L,false);
   if(S.tech.rug){ctx.fillStyle="#3B2A2D";ctx.fillRect(28,58,68,14);ctx.fillStyle="#8C3B34";ctx.fillRect(30,60,64,10);ctx.fillStyle="#D6604F";ctx.fillRect(30,64,64,2)}
   this.tile(FI,109,56,26+Math.sin(T*3)*.5);
   [40,56,72].forEach((x,k)=>this.tile(CI,93+k,x,42));
@@ -422,6 +465,7 @@ const Scene={
   if(S.tech.irr)this.ditch(T,38,5,0);else if(S.tech.wheel)this.ditch(T,38,5,128);
   if(S.tech.wheel)this.wheel(T,150,32,6);
   if(S.tech.axe)this.tile(FI,87,38,26);
+  this.farmDeco(T,true,null);
   const fx=30+Math.sin(T*.6)*40+40,cx=Math.cos(T*.6);
   this.tile(FI,109,fx,44+Math.abs(Math.sin(T*10))*-2,cx<0);
   this.tile(FI,121,110+Math.sin(T*.4)*8,48,Math.cos(T*.4)<0);this.tile(FI,122,14+Math.sin(T*.5)*6,50,false);
@@ -431,6 +475,7 @@ const Scene={
   if(S.tech.sign){this.tile(CI,91,64,L===1?0:0);this.tile(CI,92,80,L===1?0:0)}
   if(S.tech.lamp){this.tile(CI,86,104,6);this.tile(CI,86,4,6);if(L===1){this.tile(CI,98,104,22);this.tile(CI,98,4,22)}}
   if(S.tech.plant){this.tile(CI,79,4,30);this.tile(CI,80,140,30)}
+  this.shopDeco(T,L,true);
   if(S.tech.rug){ctx.fillStyle="#3B2A2D";ctx.fillRect(24,50,70,16);ctx.fillStyle="#8C3B34";ctx.fillRect(26,52,66,12)}
   this.tile(FI,109,56,6+Math.sin(T*3)*.5);[40,56,72].forEach((x,k)=>this.tile(CI,93+k,x,22));
   [[100,42,"c",120],[124,46,"d",88],[22,46,"c",108],[132,26,"d",99]].forEach((o,k)=>this.tile(o[2]==="c"?CI:DI,o[3],o[0],o[1]+Math.sin(T*3+k)*.6,k===0||k===3));
@@ -904,6 +949,22 @@ function genN(t,lv){
  }
  return{type:t,lv,q,ans,steps,txt};
 }
+TECH.push(
+ {id:"bucket",e:"🪣",name:"水桶",cost:10,desc:"【農場】田邊擺上水桶",g:"farm"},
+ {id:"sunfl",e:"🌻",name:"向日葵花圃",cost:15,desc:"【農場】田邊開滿向日葵",g:"farm"},
+ {id:"berry",e:"🍓",name:"莓果叢",cost:20,desc:"【農場】右邊種上結果的莓果叢",g:"farm"},
+ {id:"scare",e:"🎃",name:"稻草人",cost:25,desc:"【農場】在田裡立一個稻草人",g:"farm"},
+ {id:"trough",e:"💧",name:"飲水槽",cost:25,desc:"【農場】動物們有水喝了",g:"farm"},
+ {id:"feed",e:"🌾",name:"飼料槽",cost:25,desc:"【農場】擺上動物的飼料槽",g:"farm"},
+ {id:"hen",e:"🐔",name:"小雞群",cost:40,desc:"【農場】多 2 隻小雞在農場走動",g:"farm"},
+ {id:"sheep",e:"🐑",name:"小綿羊",cost:40,desc:"【農場】多 1 隻小綿羊",g:"farm"},
+ {id:"cow",e:"🐄",name:"乳牛",cost:60,desc:"【農場】多 1 頭乳牛",g:"farm"},
+ {id:"paint",e:"🖼️",name:"牆上壁畫",cost:20,desc:"【小店】牆上掛一幅風景畫",g:"shop"},
+ {id:"board",e:"📋",name:"菜單黑板",cost:20,desc:"【小店】立一塊今日菜單黑板",g:"shop"},
+ {id:"bunting",e:"🎉",name:"慶祝彩旗",cost:25,desc:"【小店】店裡掛滿彩色三角旗",g:"shop"},
+ {id:"cat",e:"🐱",name:"招財貓",cost:30,desc:"【小店】櫃台上放一隻會招手的貓",g:"shop"},
+ {id:"phono",e:"🎵",name:"留聲機",cost:40,desc:"【小店】播放音樂，飄出音符",g:"shop"},
+ {id:"tank",e:"🐠",name:"水族箱",cost:50,desc:"【小店】有小魚游來游去的魚缸",g:"shop"});
 const NEWT=["num","opp","asm","pow","sci","fac","pf","gcd","lcm","fr","pl","alg","eq","eqa","cop","pfc","div","mset","lap","cmp","pcmp","exp","jdg","axm","mk","dis"];
 const UNITS7=[
  {id:"u11",n:"1-1 負數與數線",t:["num","abs","opp"]},{id:"u12",n:"1-2 整數的加減",t:["add","sub","asm"]},
@@ -1271,9 +1332,14 @@ const V={
  tech(){
   const blk='<span style="display:inline-block;width:48px;height:48px;background:#8C3B34;border:3px solid #3B2A2D"></span>';
   const ic={axe:sp("farm",87,3),plot:sp("farm",0,3),wheel:sp("farm",73,3),irr:sp("farm",110,3),sign:sp("ct",91,3),tables:sp("dg",72,3),plant:sp("ct",79,3),lamp:sp("ct",86,3),rug:blk};
-  let h='<h1>商城</h1><p class="sub" style="margin-bottom:10px">用金幣買東西，讓村莊更好。農場和小店共用金幣。</p>';
-  TECH.forEach(t=>{h+='<div class="panel item">'+ic[t.id]+'<div class="t"><b>'+t.name+'</b><div class="sub">'+t.desc+'</div></div>'+
-   (S.tech[t.id]?'<span class="chip">已購買</span>':'<button '+(S.coins<t.cost?"disabled":"")+' onclick="buy(\''+t.id+'\')"><i class="coin"></i>'+t.cost+'</button>')+'</div>'});
+  const grp=t=>t.g||(t.desc.indexOf("【小店】")===0?"shop":"farm"),icon=t=>ic[t.id]||'<span class="eic">'+(t.e||"🎁")+'</span>';
+  let h='<h1>商城</h1><p class="sub" style="margin-bottom:10px">用金幣買東西，讓農場和小店更好看。農場和小店共用金幣。</p>';
+  [["farm","🌾 農場"],["shop","🍽️ 小店"]].forEach(s=>{
+   const li=TECH.filter(t=>grp(t)===s[0]).sort((a,b)=>(S.tech[a.id]?1:0)-(S.tech[b.id]?1:0)||a.cost-b.cost);
+   h+='<h2 style="margin:14px 0 8px">'+s[1]+'（已買 '+li.filter(t=>S.tech[t.id]).length+' / '+li.length+'）</h2>';
+   li.forEach(t=>{h+='<div class="panel item">'+icon(t)+'<div class="t"><b>'+t.name+'</b><div class="sub">'+t.desc.replace(/^【.*?】/,"")+'</div></div>'+
+    (S.tech[t.id]?'<span class="chip">已購買</span>':'<button '+(S.coins<t.cost?"disabled":"")+' onclick="buy(\''+t.id+'\')"><i class="coin"></i>'+t.cost+'</button>')+'</div>'});
+  });
   return h+nav();
  },
  weak(){
