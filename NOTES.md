@@ -51,3 +51,8 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 30 層＝5 關×（5 小怪＋1 Boss）；每場 10 題（Boss 12 題）；答對攻擊、答錯扣愛心、盾牌可擋；愛心歸零有一次救援題；藥水每場治療 1 瓶。
 - 金幣走 gain()（每日上限）。狀態存在 S.cave。
 - 預覽：preview/index.html（build 後手動複製並加 noindex）。確認沒問題再 python3 src/deploy.py 上線。
+
+
+## 小四自然（康軒4上，依課本目次）
+單元：1 地表的靜與動(k4a)、2 水生生物與環境(s4b)、3 有趣的聲光現象(s4c)、4 好玩的電路(k4d)，共約 207 題（src/banks/sci4.json）。原本的「月亮」「交通工具與能源」題目不符 4上，已收進 src/banks_pending/sci4_not_kx4up.json（月亮屬 4下「白天和夜晚的天空」）。
+小四英文：康軒 Wonder World 3，src/banks/en4.json + en4b.json。
