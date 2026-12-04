@@ -104,7 +104,7 @@ function kxBook(){
   same=same.sort(()=>Math.random()-.5);let d=same.slice(0,3);
   if(d.length<3)d=d.concat(pool.filter(x=>d.indexOf(x)<0).sort(()=>Math.random()-.5).slice(0,3-d.length));
   if(a==="English")d=["lunch","clock","number"];
-  if(a==="open")d=d.map(x=>x==="Close"||x==="close"?"write":x).filter((x,ii,ar)=>ar.indexOf(x)===ii).concat(["watch","drink","write"]).slice(0,3);
+  if(a==="open")d=d.map(x=>x==="Close"||x==="close"?"write":x).filter((x,ii,ar)=>ar.indexOf(x)===ii).concat(["watch","drink","write"]).filter((x,ii,ar)=>ar.indexOf(x)===ii).slice(0,3);
   const cap=/^___/.test(f[0].replace(/^[AB]: /,""))||a==="English"||/^A: ___/.test(f[0]);
   const fm=s=>cap?s[0].toUpperCase()+s.slice(1):s[0]===s[0].toUpperCase()&&a!==s&&!cap?s[0].toLowerCase()+s.slice(1):s;
   qs.push({t:"mc",q:f[0],o:a==="English"?[a].concat(d):[a].concat(d).map(s=>cap?s[0].toUpperCase()+s.slice(1):s.toLowerCase()===s?s:s[0].toLowerCase()+s.slice(1)),a:0,ex:"答案：「"+(cap?a[0].toUpperCase()+a.slice(1):a)+"」",src:"課本第16頁 字彙加油站 "+(i+1)});
@@ -130,7 +130,7 @@ BANK.unshift(kxBook());
 BANK.forEach(b=>{if(b.id==="e1")b.name="句型・第一次範圍（暫用）";if(b.id==="e2")b.name="句型・第二次範圍（暫用）";if(b.id==="e3")b.name="句型・第三次範圍（暫用）"});
 /*END KX1*/
 const EN4=[["milk","牛奶"],["tea","茶"],["bread","麵包"],["rice","米飯"],["egg","蛋"],["apple","蘋果"],["water","水"],["juice","果汁"],["banana","香蕉"],["orange","柳橙"],["grape","葡萄"],["cookie","餅乾"],["soup","湯"],["noodles","麵"],["salad","沙拉"],["coffee","咖啡"],["sandwich","三明治"],["hamburger","漢堡"],["pizza","披薩"],["chicken","雞肉"],["fish","魚"],["cake","蛋糕"],["ice cream","冰淇淋"]];
-BANK.push({id:"w1",grade:4,name:"食物單字",tag:"暫用題・中英互選",qs:[].concat.apply([],EN4.map((w,i)=>{
+BANK.push({id:"w1",grade:4,name:"食物單字（課外）",tag:"課外補充・中英互選",qs:[].concat.apply([],EN4.map((w,i)=>{
  const od=EN4.filter((x,j)=>j!==i).sort(()=>Math.random()-.5).slice(0,3);
  return [{t:"mc",q:"「"+w[1]+"」的英文是？",o:[w[0]].concat(od.map(x=>x[0])),a:0,say:w[0],ex:w[1]+" 的英文是 "+w[0]+"。"},
   {t:"mc",q:w[0]+" 的中文是？",o:[w[1]].concat(od.map(x=>x[1])),a:0,say:w[0],ex:w[0]+" 就是「"+w[1]+"」。"}]}))});

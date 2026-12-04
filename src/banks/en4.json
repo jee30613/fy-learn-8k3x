@@ -2,2251 +2,414 @@
  {
   "id": "w2",
   "grade": 4,
-  "name": "動物與顏色",
-  "tag": "暫用題・中英互選",
+  "name": "Get Ready・數字 11～20",
+  "tag": "康軒 Wonder World 3・依課本目次編寫",
   "qs": [
    {
     "t": "mc",
-    "q": "「貓」的英文是？",
+    "q": "eleven 是數字幾？",
     "o": [
+     "11",
+     "19",
+     "20",
+     "15"
+    ],
+    "a": 0,
+    "say": "eleven",
+    "ex": "eleven 就是 11。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 11 的英文是？",
+    "o": [
+     "eleven",
+     "twenty",
+     "fifteen",
+     "thirteen"
+    ],
+    "a": 0,
+    "say": "eleven",
+    "ex": "11 的英文是 eleven。"
+   },
+   {
+    "t": "mc",
+    "q": "twelve 是數字幾？",
+    "o": [
+     "12",
+     "20",
+     "19",
+     "17"
+    ],
+    "a": 0,
+    "say": "twelve",
+    "ex": "twelve 就是 12。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 12 的英文是？",
+    "o": [
+     "twelve",
+     "fourteen",
+     "thirteen",
+     "fifteen"
+    ],
+    "a": 0,
+    "say": "twelve",
+    "ex": "12 的英文是 twelve。"
+   },
+   {
+    "t": "mc",
+    "q": "thirteen 是數字幾？",
+    "o": [
+     "13",
+     "16",
+     "14",
+     "11"
+    ],
+    "a": 0,
+    "say": "thirteen",
+    "ex": "thirteen 就是 13。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 13 的英文是？",
+    "o": [
+     "thirteen",
+     "twenty",
+     "eleven",
+     "sixteen"
+    ],
+    "a": 0,
+    "say": "thirteen",
+    "ex": "13 的英文是 thirteen。"
+   },
+   {
+    "t": "mc",
+    "q": "fourteen 是數字幾？",
+    "o": [
+     "14",
+     "18",
+     "19",
+     "17"
+    ],
+    "a": 0,
+    "say": "fourteen",
+    "ex": "fourteen 就是 14。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 14 的英文是？",
+    "o": [
+     "fourteen",
+     "thirteen",
+     "eleven",
+     "eighteen"
+    ],
+    "a": 0,
+    "say": "fourteen",
+    "ex": "14 的英文是 fourteen。"
+   },
+   {
+    "t": "mc",
+    "q": "fifteen 是數字幾？",
+    "o": [
+     "15",
+     "20",
+     "12",
+     "11"
+    ],
+    "a": 0,
+    "say": "fifteen",
+    "ex": "fifteen 就是 15。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 15 的英文是？",
+    "o": [
+     "fifteen",
+     "eleven",
+     "fourteen",
+     "twelve"
+    ],
+    "a": 0,
+    "say": "fifteen",
+    "ex": "15 的英文是 fifteen。"
+   },
+   {
+    "t": "mc",
+    "q": "sixteen 是數字幾？",
+    "o": [
+     "16",
+     "11",
+     "19",
+     "13"
+    ],
+    "a": 0,
+    "say": "sixteen",
+    "ex": "sixteen 就是 16。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 16 的英文是？",
+    "o": [
+     "sixteen",
+     "nineteen",
+     "fourteen",
+     "fifteen"
+    ],
+    "a": 0,
+    "say": "sixteen",
+    "ex": "16 的英文是 sixteen。"
+   },
+   {
+    "t": "mc",
+    "q": "seventeen 是數字幾？",
+    "o": [
+     "17",
+     "14",
+     "15",
+     "20"
+    ],
+    "a": 0,
+    "say": "seventeen",
+    "ex": "seventeen 就是 17。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 17 的英文是？",
+    "o": [
+     "seventeen",
+     "eleven",
+     "twelve",
+     "fourteen"
+    ],
+    "a": 0,
+    "say": "seventeen",
+    "ex": "17 的英文是 seventeen。"
+   },
+   {
+    "t": "mc",
+    "q": "eighteen 是數字幾？",
+    "o": [
+     "18",
+     "15",
+     "17",
+     "20"
+    ],
+    "a": 0,
+    "say": "eighteen",
+    "ex": "eighteen 就是 18。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 18 的英文是？",
+    "o": [
+     "eighteen",
+     "twelve",
+     "fifteen",
+     "thirteen"
+    ],
+    "a": 0,
+    "say": "eighteen",
+    "ex": "18 的英文是 eighteen。"
+   },
+   {
+    "t": "mc",
+    "q": "nineteen 是數字幾？",
+    "o": [
+     "19",
+     "14",
+     "15",
+     "11"
+    ],
+    "a": 0,
+    "say": "nineteen",
+    "ex": "nineteen 就是 19。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 19 的英文是？",
+    "o": [
+     "nineteen",
+     "twelve",
+     "twenty",
+     "fourteen"
+    ],
+    "a": 0,
+    "say": "nineteen",
+    "ex": "19 的英文是 nineteen。"
+   },
+   {
+    "t": "mc",
+    "q": "twenty 是數字幾？",
+    "o": [
+     "20",
+     "12",
+     "15",
+     "14"
+    ],
+    "a": 0,
+    "say": "twenty",
+    "ex": "twenty 就是 20。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 20 的英文是？",
+    "o": [
+     "twenty",
+     "twelve",
+     "eleven",
+     "seventeen"
+    ],
+    "a": 0,
+    "say": "twenty",
+    "ex": "20 的英文是 twenty。"
+   },
+   {
+    "t": "mc",
+    "q": "ten plus six is ___.",
+    "o": [
+     "sixteen",
+     "sixty",
+     "fifteen",
+     "seventeen"
+    ],
+    "a": 0,
+    "ex": "10 + 6 = 16，sixteen。字尾 teen 表示 13～19。"
+   },
+   {
+    "t": "mc",
+    "q": "twelve plus five is ___.",
+    "o": [
+     "seventeen",
+     "seventy",
+     "sixteen",
+     "eighteen"
+    ],
+    "a": 0,
+    "ex": "12 + 5 = 17，seventeen。"
+   },
+   {
+    "t": "mc",
+    "q": "nineteen plus one is ___.",
+    "o": [
+     "twenty",
+     "twelve",
+     "eighteen",
+     "ninety"
+    ],
+    "a": 0,
+    "ex": "19 + 1 = 20，twenty。"
+   },
+   {
+    "t": "mc",
+    "q": "twenty minus two is ___.",
+    "o": [
+     "eighteen",
+     "eighty",
+     "seventeen",
+     "nineteen"
+    ],
+    "a": 0,
+    "ex": "20 − 2 = 18，eighteen。"
+   },
+   {
+    "t": "mc",
+    "q": "sixteen minus three is ___.",
+    "o": [
+     "thirteen",
+     "thirty",
+     "fourteen",
+     "fifteen"
+    ],
+    "a": 0,
+    "ex": "16 − 3 = 13，thirteen。thirteen 和 thirty 不一樣喔。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪一個字是 18？",
+    "o": [
+     "eighteen",
+     "eighty",
+     "eight",
+     "eleven"
+    ],
+    "a": 0,
+    "ex": "eighteen 是 18；eighty 是 80；eight 是 8。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪一個字是 17？",
+    "o": [
+     "seventeen",
+     "seventy",
+     "seven",
+     "sixteen"
+    ],
+    "a": 0,
+    "ex": "seventeen 是 17；seventy 是 70。"
+   },
+   {
+    "t": "mc",
+    "q": "字母 a 在 cake 這個字裡的發音，和下列哪個字的 a 一樣？",
+    "o": [
+     "name",
      "cat",
-     "duck",
-     "lion",
-     "bear"
+     "hat",
+     "bag"
     ],
     "a": 0,
-    "say": "cat",
-    "ex": "貓 的英文是 cat。"
+    "ex": "a_e（a 加上字尾 e）念長音 /eɪ/，如 cake、name；cat、hat、bag 的 a 念短音。"
    },
    {
     "t": "mc",
-    "q": "cat 的中文是？",
+    "q": "字母 a 在 cat 這個字裡的發音，和下列哪個字的 a 一樣？",
     "o": [
-     "貓",
-     "黑色",
-     "鳥",
-     "兔子"
+     "hat",
+     "cake",
+     "name",
+     "game"
     ],
     "a": 0,
-    "say": "cat",
-    "ex": "cat 就是「貓」。"
+    "ex": "cat、hat 的 a 是短音 /æ/；cake、name、game 是 a_e 的長音。"
    },
    {
     "t": "mc",
-    "q": "「狗」的英文是？",
+    "q": "How old are you? — I’m ___.",
     "o": [
-     "dog",
-     "blue",
-     "tiger",
-     "panda"
+     "twelve",
+     "twelfth",
+     "a twelve",
+     "at twelve"
     ],
     "a": 0,
-    "say": "dog",
-    "ex": "狗 的英文是 dog。"
+    "ex": "回答年紀直接說數字，如 I’m twelve."
    },
    {
-    "t": "mc",
-    "q": "dog 的中文是？",
-    "o": [
-     "狗",
-     "黃色",
-     "鳥",
-     "紅色"
+    "t": "order",
+    "zh": "我十八歲。",
+    "w": [
+     "I’m",
+     "eighteen"
     ],
-    "a": 0,
-    "say": "dog",
-    "ex": "dog 就是「狗」。"
-   },
-   {
-    "t": "mc",
-    "q": "「鳥」的英文是？",
-    "o": [
-     "bird",
-     "monkey",
-     "dog",
-     "rabbit"
-    ],
-    "a": 0,
-    "say": "bird",
-    "ex": "鳥 的英文是 bird。"
-   },
-   {
-    "t": "mc",
-    "q": "bird 的中文是？",
-    "o": [
-     "鳥",
-     "蛇",
-     "兔子",
-     "馬"
-    ],
-    "a": 0,
-    "say": "bird",
-    "ex": "bird 就是「鳥」。"
-   },
-   {
-    "t": "mc",
-    "q": "「兔子」的英文是？",
-    "o": [
-     "rabbit",
-     "bird",
-     "blue",
-     "snake"
-    ],
-    "a": 0,
-    "say": "rabbit",
-    "ex": "兔子 的英文是 rabbit。"
-   },
-   {
-    "t": "mc",
-    "q": "rabbit 的中文是？",
-    "o": [
-     "兔子",
-     "狗",
-     "黃色",
-     "老虎"
-    ],
-    "a": 0,
-    "say": "rabbit",
-    "ex": "rabbit 就是「兔子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「老虎」的英文是？",
-    "o": [
-     "tiger",
-     "horse",
-     "black",
-     "yellow"
-    ],
-    "a": 0,
-    "say": "tiger",
-    "ex": "老虎 的英文是 tiger。"
-   },
-   {
-    "t": "mc",
-    "q": "tiger 的中文是？",
-    "o": [
-     "老虎",
-     "狗",
-     "黃色",
-     "熊"
-    ],
-    "a": 0,
-    "say": "tiger",
-    "ex": "tiger 就是「老虎」。"
-   },
-   {
-    "t": "mc",
-    "q": "「獅子」的英文是？",
-    "o": [
-     "lion",
-     "dog",
-     "horse",
-     "blue"
-    ],
-    "a": 0,
-    "say": "lion",
-    "ex": "獅子 的英文是 lion。"
-   },
-   {
-    "t": "mc",
-    "q": "lion 的中文是？",
-    "o": [
-     "獅子",
-     "老虎",
-     "牛",
-     "蛇"
-    ],
-    "a": 0,
-    "say": "lion",
-    "ex": "lion 就是「獅子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「大象」的英文是？",
-    "o": [
-     "elephant",
-     "tiger",
-     "blue",
-     "rabbit"
-    ],
-    "a": 0,
-    "say": "elephant",
-    "ex": "大象 的英文是 elephant。"
-   },
-   {
-    "t": "mc",
-    "q": "elephant 的中文是？",
-    "o": [
-     "大象",
-     "黃色",
-     "牛",
-     "藍色"
-    ],
-    "a": 0,
-    "say": "elephant",
-    "ex": "elephant 就是「大象」。"
-   },
-   {
-    "t": "mc",
-    "q": "「猴子」的英文是？",
-    "o": [
-     "monkey",
-     "white",
-     "lion",
-     "rabbit"
-    ],
-    "a": 0,
-    "say": "monkey",
-    "ex": "猴子 的英文是 monkey。"
-   },
-   {
-    "t": "mc",
-    "q": "monkey 的中文是？",
-    "o": [
-     "猴子",
-     "黃色",
-     "黑色",
-     "大象"
-    ],
-    "a": 0,
-    "say": "monkey",
-    "ex": "monkey 就是「猴子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「馬」的英文是？",
-    "o": [
-     "horse",
-     "panda",
-     "rabbit",
-     "blue"
-    ],
-    "a": 0,
-    "say": "horse",
-    "ex": "馬 的英文是 horse。"
-   },
-   {
-    "t": "mc",
-    "q": "horse 的中文是？",
-    "o": [
-     "馬",
-     "粉紅色",
-     "鳥",
-     "黃色"
-    ],
-    "a": 0,
-    "say": "horse",
-    "ex": "horse 就是「馬」。"
-   },
-   {
-    "t": "mc",
-    "q": "「豬」的英文是？",
-    "o": [
-     "pig",
-     "dog",
-     "green",
-     "elephant"
-    ],
-    "a": 0,
-    "say": "pig",
-    "ex": "豬 的英文是 pig。"
-   },
-   {
-    "t": "mc",
-    "q": "pig 的中文是？",
-    "o": [
-     "豬",
-     "烏龜",
-     "白色",
-     "藍色"
-    ],
-    "a": 0,
-    "say": "pig",
-    "ex": "pig 就是「豬」。"
-   },
-   {
-    "t": "mc",
-    "q": "「牛」的英文是？",
-    "o": [
-     "cow",
-     "snake",
-     "brown",
-     "duck"
-    ],
-    "a": 0,
-    "say": "cow",
-    "ex": "牛 的英文是 cow。"
-   },
-   {
-    "t": "mc",
-    "q": "cow 的中文是？",
-    "o": [
-     "牛",
-     "青蛙",
-     "黃色",
-     "貓熊"
-    ],
-    "a": 0,
-    "say": "cow",
-    "ex": "cow 就是「牛」。"
-   },
-   {
-    "t": "mc",
-    "q": "「鴨子」的英文是？",
-    "o": [
-     "duck",
-     "pig",
-     "monkey",
-     "lion"
-    ],
-    "a": 0,
-    "say": "duck",
-    "ex": "鴨子 的英文是 duck。"
-   },
-   {
-    "t": "mc",
-    "q": "duck 的中文是？",
-    "o": [
-     "鴨子",
-     "粉紅色",
-     "咖啡色",
-     "猴子"
-    ],
-    "a": 0,
-    "say": "duck",
-    "ex": "duck 就是「鴨子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「貓熊」的英文是？",
-    "o": [
-     "panda",
-     "bird",
-     "yellow",
-     "pig"
-    ],
-    "a": 0,
-    "say": "panda",
-    "ex": "貓熊 的英文是 panda。"
-   },
-   {
-    "t": "mc",
-    "q": "panda 的中文是？",
-    "o": [
-     "貓熊",
-     "紅色",
-     "烏龜",
-     "牛"
-    ],
-    "a": 0,
-    "say": "panda",
-    "ex": "panda 就是「貓熊」。"
-   },
-   {
-    "t": "mc",
-    "q": "「熊」的英文是？",
-    "o": [
-     "bear",
-     "purple",
-     "frog",
-     "pig"
-    ],
-    "a": 0,
-    "say": "bear",
-    "ex": "熊 的英文是 bear。"
-   },
-   {
-    "t": "mc",
-    "q": "bear 的中文是？",
-    "o": [
-     "熊",
-     "綠色",
-     "鳥",
-     "兔子"
-    ],
-    "a": 0,
-    "say": "bear",
-    "ex": "bear 就是「熊」。"
-   },
-   {
-    "t": "mc",
-    "q": "「蛇」的英文是？",
-    "o": [
-     "snake",
-     "red",
-     "bear",
-     "lion"
-    ],
-    "a": 0,
-    "say": "snake",
-    "ex": "蛇 的英文是 snake。"
-   },
-   {
-    "t": "mc",
-    "q": "snake 的中文是？",
-    "o": [
-     "蛇",
-     "咖啡色",
-     "牛",
-     "老虎"
-    ],
-    "a": 0,
-    "say": "snake",
-    "ex": "snake 就是「蛇」。"
-   },
-   {
-    "t": "mc",
-    "q": "「青蛙」的英文是？",
-    "o": [
-     "frog",
-     "turtle",
-     "bear",
-     "dog"
-    ],
-    "a": 0,
-    "say": "frog",
-    "ex": "青蛙 的英文是 frog。"
-   },
-   {
-    "t": "mc",
-    "q": "frog 的中文是？",
-    "o": [
-     "青蛙",
-     "白色",
-     "鳥",
-     "咖啡色"
-    ],
-    "a": 0,
-    "say": "frog",
-    "ex": "frog 就是「青蛙」。"
-   },
-   {
-    "t": "mc",
-    "q": "「烏龜」的英文是？",
-    "o": [
-     "turtle",
-     "blue",
-     "yellow",
-     "cow"
-    ],
-    "a": 0,
-    "say": "turtle",
-    "ex": "烏龜 的英文是 turtle。"
-   },
-   {
-    "t": "mc",
-    "q": "turtle 的中文是？",
-    "o": [
-     "烏龜",
-     "牛",
-     "粉紅色",
-     "鴨子"
-    ],
-    "a": 0,
-    "say": "turtle",
-    "ex": "turtle 就是「烏龜」。"
-   },
-   {
-    "t": "mc",
-    "q": "「紅色」的英文是？",
-    "o": [
-     "red",
-     "green",
-     "frog",
-     "yellow"
-    ],
-    "a": 0,
-    "say": "red",
-    "ex": "紅色 的英文是 red。"
-   },
-   {
-    "t": "mc",
-    "q": "red 的中文是？",
-    "o": [
-     "紅色",
-     "蛇",
-     "鳥",
-     "馬"
-    ],
-    "a": 0,
-    "say": "red",
-    "ex": "red 就是「紅色」。"
-   },
-   {
-    "t": "mc",
-    "q": "「藍色」的英文是？",
-    "o": [
-     "blue",
-     "frog",
-     "pink",
-     "white"
-    ],
-    "a": 0,
-    "say": "blue",
-    "ex": "藍色 的英文是 blue。"
-   },
-   {
-    "t": "mc",
-    "q": "blue 的中文是？",
-    "o": [
-     "藍色",
-     "鳥",
-     "狗",
-     "紫色"
-    ],
-    "a": 0,
-    "say": "blue",
-    "ex": "blue 就是「藍色」。"
-   },
-   {
-    "t": "mc",
-    "q": "「黃色」的英文是？",
-    "o": [
-     "yellow",
-     "pink",
-     "pig",
-     "black"
-    ],
-    "a": 0,
-    "say": "yellow",
-    "ex": "黃色 的英文是 yellow。"
-   },
-   {
-    "t": "mc",
-    "q": "yellow 的中文是？",
-    "o": [
-     "黃色",
-     "藍色",
-     "白色",
-     "蛇"
-    ],
-    "a": 0,
-    "say": "yellow",
-    "ex": "yellow 就是「黃色」。"
-   },
-   {
-    "t": "mc",
-    "q": "「綠色」的英文是？",
-    "o": [
-     "green",
-     "pig",
-     "pink",
-     "panda"
-    ],
-    "a": 0,
-    "say": "green",
-    "ex": "綠色 的英文是 green。"
-   },
-   {
-    "t": "mc",
-    "q": "green 的中文是？",
-    "o": [
-     "綠色",
-     "白色",
-     "鴨子",
-     "貓"
-    ],
-    "a": 0,
-    "say": "green",
-    "ex": "green 就是「綠色」。"
-   },
-   {
-    "t": "mc",
-    "q": "「黑色」的英文是？",
-    "o": [
-     "black",
-     "snake",
-     "duck",
-     "lion"
-    ],
-    "a": 0,
-    "say": "black",
-    "ex": "黑色 的英文是 black。"
-   },
-   {
-    "t": "mc",
-    "q": "black 的中文是？",
-    "o": [
-     "黑色",
-     "黃色",
-     "兔子",
-     "青蛙"
-    ],
-    "a": 0,
-    "say": "black",
-    "ex": "black 就是「黑色」。"
-   },
-   {
-    "t": "mc",
-    "q": "「白色」的英文是？",
-    "o": [
-     "white",
-     "dog",
-     "elephant",
-     "brown"
-    ],
-    "a": 0,
-    "say": "white",
-    "ex": "白色 的英文是 white。"
-   },
-   {
-    "t": "mc",
-    "q": "white 的中文是？",
-    "o": [
-     "白色",
-     "豬",
-     "老虎",
-     "紫色"
-    ],
-    "a": 0,
-    "say": "white",
-    "ex": "white 就是「白色」。"
-   },
-   {
-    "t": "mc",
-    "q": "「粉紅色」的英文是？",
-    "o": [
-     "pink",
-     "monkey",
-     "panda",
-     "frog"
-    ],
-    "a": 0,
-    "say": "pink",
-    "ex": "粉紅色 的英文是 pink。"
-   },
-   {
-    "t": "mc",
-    "q": "pink 的中文是？",
-    "o": [
-     "粉紅色",
-     "鳥",
-     "獅子",
-     "蛇"
-    ],
-    "a": 0,
-    "say": "pink",
-    "ex": "pink 就是「粉紅色」。"
-   },
-   {
-    "t": "mc",
-    "q": "「紫色」的英文是？",
-    "o": [
-     "purple",
-     "panda",
-     "red",
-     "horse"
-    ],
-    "a": 0,
-    "say": "purple",
-    "ex": "紫色 的英文是 purple。"
-   },
-   {
-    "t": "mc",
-    "q": "purple 的中文是？",
-    "o": [
-     "紫色",
-     "老虎",
-     "熊",
-     "紅色"
-    ],
-    "a": 0,
-    "say": "purple",
-    "ex": "purple 就是「紫色」。"
-   },
-   {
-    "t": "mc",
-    "q": "「咖啡色」的英文是？",
-    "o": [
-     "brown",
-     "horse",
-     "white",
-     "bear"
-    ],
-    "a": 0,
-    "say": "brown",
-    "ex": "咖啡色 的英文是 brown。"
-   },
-   {
-    "t": "mc",
-    "q": "brown 的中文是？",
-    "o": [
-     "咖啡色",
-     "鴨子",
-     "黑色",
-     "貓熊"
-    ],
-    "a": 0,
-    "say": "brown",
-    "ex": "brown 就是「咖啡色」。"
+    "ex": "I’m ＋ 數字 表示年紀。"
    }
   ]
  },
  {
   "id": "w3",
   "grade": 4,
-  "name": "學校與文具",
-  "tag": "暫用題・中英互選",
+  "name": "Unit 1 The Big Wind 天氣",
+  "tag": "康軒 Wonder World 3・依課本目次編寫",
   "qs": [
-   {
-    "t": "mc",
-    "q": "「書」的英文是？",
-    "o": [
-     "book",
-     "teacher",
-     "bag",
-     "eraser"
-    ],
-    "a": 0,
-    "say": "book",
-    "ex": "書 的英文是 book。"
-   },
-   {
-    "t": "mc",
-    "q": "book 的中文是？",
-    "o": [
-     "書",
-     "書桌",
-     "書包",
-     "老師"
-    ],
-    "a": 0,
-    "say": "book",
-    "ex": "book 就是「書」。"
-   },
-   {
-    "t": "mc",
-    "q": "「原子筆」的英文是？",
-    "o": [
-     "pen",
-     "teacher",
-     "book",
-     "blackboard"
-    ],
-    "a": 0,
-    "say": "pen",
-    "ex": "原子筆 的英文是 pen。"
-   },
-   {
-    "t": "mc",
-    "q": "pen 的中文是？",
-    "o": [
-     "原子筆",
-     "時鐘",
-     "書桌",
-     "學生"
-    ],
-    "a": 0,
-    "say": "pen",
-    "ex": "pen 就是「原子筆」。"
-   },
-   {
-    "t": "mc",
-    "q": "「鉛筆」的英文是？",
-    "o": [
-     "pencil",
-     "classroom",
-     "book",
-     "bag"
-    ],
-    "a": 0,
-    "say": "pencil",
-    "ex": "鉛筆 的英文是 pencil。"
-   },
-   {
-    "t": "mc",
-    "q": "pencil 的中文是？",
-    "o": [
-     "鉛筆",
-     "剪刀",
-     "門",
-     "筆記本"
-    ],
-    "a": 0,
-    "say": "pencil",
-    "ex": "pencil 就是「鉛筆」。"
-   },
-   {
-    "t": "mc",
-    "q": "「橡皮擦」的英文是？",
-    "o": [
-     "eraser",
-     "clock",
-     "school",
-     "bag"
-    ],
-    "a": 0,
-    "say": "eraser",
-    "ex": "橡皮擦 的英文是 eraser。"
-   },
-   {
-    "t": "mc",
-    "q": "eraser 的中文是？",
-    "o": [
-     "橡皮擦",
-     "窗戶",
-     "原子筆",
-     "膠水"
-    ],
-    "a": 0,
-    "say": "eraser",
-    "ex": "eraser 就是「橡皮擦」。"
-   },
-   {
-    "t": "mc",
-    "q": "「尺」的英文是？",
-    "o": [
-     "ruler",
-     "door",
-     "crayon",
-     "clock"
-    ],
-    "a": 0,
-    "say": "ruler",
-    "ex": "尺 的英文是 ruler。"
-   },
-   {
-    "t": "mc",
-    "q": "ruler 的中文是？",
-    "o": [
-     "尺",
-     "蠟筆",
-     "時鐘",
-     "橡皮擦"
-    ],
-    "a": 0,
-    "say": "ruler",
-    "ex": "ruler 就是「尺」。"
-   },
-   {
-    "t": "mc",
-    "q": "「書包」的英文是？",
-    "o": [
-     "bag",
-     "blackboard",
-     "crayon",
-     "pen"
-    ],
-    "a": 0,
-    "say": "bag",
-    "ex": "書包 的英文是 bag。"
-   },
-   {
-    "t": "mc",
-    "q": "bag 的中文是？",
-    "o": [
-     "書包",
-     "椅子",
-     "鉛筆",
-     "時鐘"
-    ],
-    "a": 0,
-    "say": "bag",
-    "ex": "bag 就是「書包」。"
-   },
-   {
-    "t": "mc",
-    "q": "「書桌」的英文是？",
-    "o": [
-     "desk",
-     "glue",
-     "bag",
-     "eraser"
-    ],
-    "a": 0,
-    "say": "desk",
-    "ex": "書桌 的英文是 desk。"
-   },
-   {
-    "t": "mc",
-    "q": "desk 的中文是？",
-    "o": [
-     "書桌",
-     "學校",
-     "原子筆",
-     "橡皮擦"
-    ],
-    "a": 0,
-    "say": "desk",
-    "ex": "desk 就是「書桌」。"
-   },
-   {
-    "t": "mc",
-    "q": "「椅子」的英文是？",
-    "o": [
-     "chair",
-     "book",
-     "ruler",
-     "eraser"
-    ],
-    "a": 0,
-    "say": "chair",
-    "ex": "椅子 的英文是 chair。"
-   },
-   {
-    "t": "mc",
-    "q": "chair 的中文是？",
-    "o": [
-     "椅子",
-     "筆記本",
-     "書",
-     "鉛筆"
-    ],
-    "a": 0,
-    "say": "chair",
-    "ex": "chair 就是「椅子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「老師」的英文是？",
-    "o": [
-     "teacher",
-     "desk",
-     "crayon",
-     "ruler"
-    ],
-    "a": 0,
-    "say": "teacher",
-    "ex": "老師 的英文是 teacher。"
-   },
-   {
-    "t": "mc",
-    "q": "teacher 的中文是？",
-    "o": [
-     "老師",
-     "學生",
-     "筆記本",
-     "門"
-    ],
-    "a": 0,
-    "say": "teacher",
-    "ex": "teacher 就是「老師」。"
-   },
-   {
-    "t": "mc",
-    "q": "「學生」的英文是？",
-    "o": [
-     "student",
-     "blackboard",
-     "eraser",
-     "door"
-    ],
-    "a": 0,
-    "say": "student",
-    "ex": "學生 的英文是 student。"
-   },
-   {
-    "t": "mc",
-    "q": "student 的中文是？",
-    "o": [
-     "學生",
-     "黑板",
-     "膠水",
-     "時鐘"
-    ],
-    "a": 0,
-    "say": "student",
-    "ex": "student 就是「學生」。"
-   },
-   {
-    "t": "mc",
-    "q": "「教室」的英文是？",
-    "o": [
-     "classroom",
-     "blackboard",
-     "student",
-     "pencil"
-    ],
-    "a": 0,
-    "say": "classroom",
-    "ex": "教室 的英文是 classroom。"
-   },
-   {
-    "t": "mc",
-    "q": "classroom 的中文是？",
-    "o": [
-     "教室",
-     "尺",
-     "橡皮擦",
-     "學校"
-    ],
-    "a": 0,
-    "say": "classroom",
-    "ex": "classroom 就是「教室」。"
-   },
-   {
-    "t": "mc",
-    "q": "「學校」的英文是？",
-    "o": [
-     "school",
-     "teacher",
-     "blackboard",
-     "bag"
-    ],
-    "a": 0,
-    "say": "school",
-    "ex": "學校 的英文是 school。"
-   },
-   {
-    "t": "mc",
-    "q": "school 的中文是？",
-    "o": [
-     "學校",
-     "窗戶",
-     "書",
-     "書桌"
-    ],
-    "a": 0,
-    "say": "school",
-    "ex": "school 就是「學校」。"
-   },
-   {
-    "t": "mc",
-    "q": "「筆記本」的英文是？",
-    "o": [
-     "notebook",
-     "window",
-     "school",
-     "ruler"
-    ],
-    "a": 0,
-    "say": "notebook",
-    "ex": "筆記本 的英文是 notebook。"
-   },
-   {
-    "t": "mc",
-    "q": "notebook 的中文是？",
-    "o": [
-     "筆記本",
-     "門",
-     "書",
-     "窗戶"
-    ],
-    "a": 0,
-    "say": "notebook",
-    "ex": "notebook 就是「筆記本」。"
-   },
-   {
-    "t": "mc",
-    "q": "「蠟筆」的英文是？",
-    "o": [
-     "crayon",
-     "student",
-     "pencil",
-     "teacher"
-    ],
-    "a": 0,
-    "say": "crayon",
-    "ex": "蠟筆 的英文是 crayon。"
-   },
-   {
-    "t": "mc",
-    "q": "crayon 的中文是？",
-    "o": [
-     "蠟筆",
-     "窗戶",
-     "學校",
-     "書包"
-    ],
-    "a": 0,
-    "say": "crayon",
-    "ex": "crayon 就是「蠟筆」。"
-   },
-   {
-    "t": "mc",
-    "q": "「剪刀」的英文是？",
-    "o": [
-     "scissors",
-     "school",
-     "chair",
-     "window"
-    ],
-    "a": 0,
-    "say": "scissors",
-    "ex": "剪刀 的英文是 scissors。"
-   },
-   {
-    "t": "mc",
-    "q": "scissors 的中文是？",
-    "o": [
-     "剪刀",
-     "教室",
-     "椅子",
-     "書桌"
-    ],
-    "a": 0,
-    "say": "scissors",
-    "ex": "scissors 就是「剪刀」。"
-   },
-   {
-    "t": "mc",
-    "q": "「膠水」的英文是？",
-    "o": [
-     "glue",
-     "chair",
-     "notebook",
-     "clock"
-    ],
-    "a": 0,
-    "say": "glue",
-    "ex": "膠水 的英文是 glue。"
-   },
-   {
-    "t": "mc",
-    "q": "glue 的中文是？",
-    "o": [
-     "膠水",
-     "書桌",
-     "窗戶",
-     "黑板"
-    ],
-    "a": 0,
-    "say": "glue",
-    "ex": "glue 就是「膠水」。"
-   },
-   {
-    "t": "mc",
-    "q": "「黑板」的英文是？",
-    "o": [
-     "blackboard",
-     "school",
-     "book",
-     "door"
-    ],
-    "a": 0,
-    "say": "blackboard",
-    "ex": "黑板 的英文是 blackboard。"
-   },
-   {
-    "t": "mc",
-    "q": "blackboard 的中文是？",
-    "o": [
-     "黑板",
-     "老師",
-     "膠水",
-     "時鐘"
-    ],
-    "a": 0,
-    "say": "blackboard",
-    "ex": "blackboard 就是「黑板」。"
-   },
-   {
-    "t": "mc",
-    "q": "「窗戶」的英文是？",
-    "o": [
-     "window",
-     "desk",
-     "school",
-     "scissors"
-    ],
-    "a": 0,
-    "say": "window",
-    "ex": "窗戶 的英文是 window。"
-   },
-   {
-    "t": "mc",
-    "q": "window 的中文是？",
-    "o": [
-     "窗戶",
-     "學校",
-     "時鐘",
-     "鉛筆"
-    ],
-    "a": 0,
-    "say": "window",
-    "ex": "window 就是「窗戶」。"
-   },
-   {
-    "t": "mc",
-    "q": "「門」的英文是？",
-    "o": [
-     "door",
-     "chair",
-     "eraser",
-     "clock"
-    ],
-    "a": 0,
-    "say": "door",
-    "ex": "門 的英文是 door。"
-   },
-   {
-    "t": "mc",
-    "q": "door 的中文是？",
-    "o": [
-     "門",
-     "膠水",
-     "書桌",
-     "教室"
-    ],
-    "a": 0,
-    "say": "door",
-    "ex": "door 就是「門」。"
-   },
-   {
-    "t": "mc",
-    "q": "「時鐘」的英文是？",
-    "o": [
-     "clock",
-     "desk",
-     "glue",
-     "book"
-    ],
-    "a": 0,
-    "say": "clock",
-    "ex": "時鐘 的英文是 clock。"
-   },
-   {
-    "t": "mc",
-    "q": "clock 的中文是？",
-    "o": [
-     "時鐘",
-     "膠水",
-     "學校",
-     "鉛筆"
-    ],
-    "a": 0,
-    "say": "clock",
-    "ex": "clock 就是「時鐘」。"
-   }
-  ]
- },
- {
-  "id": "w4",
-  "grade": 4,
-  "name": "家人與身體",
-  "tag": "暫用題・中英互選",
-  "qs": [
-   {
-    "t": "mc",
-    "q": "「爸爸」的英文是？",
-    "o": [
-     "father",
-     "grandfather",
-     "mouth",
-     "uncle"
-    ],
-    "a": 0,
-    "say": "father",
-    "ex": "爸爸 的英文是 father。"
-   },
-   {
-    "t": "mc",
-    "q": "father 的中文是？",
-    "o": [
-     "爸爸",
-     "手臂",
-     "嬰兒",
-     "手"
-    ],
-    "a": 0,
-    "say": "father",
-    "ex": "father 就是「爸爸」。"
-   },
-   {
-    "t": "mc",
-    "q": "「媽媽」的英文是？",
-    "o": [
-     "mother",
-     "ear",
-     "sister",
-     "mouth"
-    ],
-    "a": 0,
-    "say": "mother",
-    "ex": "媽媽 的英文是 mother。"
-   },
-   {
-    "t": "mc",
-    "q": "mother 的中文是？",
-    "o": [
-     "媽媽",
-     "腳",
-     "嘴巴",
-     "姊妹"
-    ],
-    "a": 0,
-    "say": "mother",
-    "ex": "mother 就是「媽媽」。"
-   },
-   {
-    "t": "mc",
-    "q": "「兄弟」的英文是？",
-    "o": [
-     "brother",
-     "baby",
-     "hair",
-     "grandmother"
-    ],
-    "a": 0,
-    "say": "brother",
-    "ex": "兄弟 的英文是 brother。"
-   },
-   {
-    "t": "mc",
-    "q": "brother 的中文是？",
-    "o": [
-     "兄弟",
-     "爸爸",
-     "奶奶",
-     "腳"
-    ],
-    "a": 0,
-    "say": "brother",
-    "ex": "brother 就是「兄弟」。"
-   },
-   {
-    "t": "mc",
-    "q": "「姊妹」的英文是？",
-    "o": [
-     "sister",
-     "grandmother",
-     "arm",
-     "nose"
-    ],
-    "a": 0,
-    "say": "sister",
-    "ex": "姊妹 的英文是 sister。"
-   },
-   {
-    "t": "mc",
-    "q": "sister 的中文是？",
-    "o": [
-     "姊妹",
-     "奶奶",
-     "臉",
-     "頭髮"
-    ],
-    "a": 0,
-    "say": "sister",
-    "ex": "sister 就是「姊妹」。"
-   },
-   {
-    "t": "mc",
-    "q": "「爺爺」的英文是？",
-    "o": [
-     "grandfather",
-     "father",
-     "hair",
-     "sister"
-    ],
-    "a": 0,
-    "say": "grandfather",
-    "ex": "爺爺 的英文是 grandfather。"
-   },
-   {
-    "t": "mc",
-    "q": "grandfather 的中文是？",
-    "o": [
-     "爺爺",
-     "腿",
-     "奶奶",
-     "手"
-    ],
-    "a": 0,
-    "say": "grandfather",
-    "ex": "grandfather 就是「爺爺」。"
-   },
-   {
-    "t": "mc",
-    "q": "「奶奶」的英文是？",
-    "o": [
-     "grandmother",
-     "uncle",
-     "hair",
-     "father"
-    ],
-    "a": 0,
-    "say": "grandmother",
-    "ex": "奶奶 的英文是 grandmother。"
-   },
-   {
-    "t": "mc",
-    "q": "grandmother 的中文是？",
-    "o": [
-     "奶奶",
-     "頭",
-     "叔叔",
-     "眼睛"
-    ],
-    "a": 0,
-    "say": "grandmother",
-    "ex": "grandmother 就是「奶奶」。"
-   },
-   {
-    "t": "mc",
-    "q": "「嬰兒」的英文是？",
-    "o": [
-     "baby",
-     "leg",
-     "aunt",
-     "ear"
-    ],
-    "a": 0,
-    "say": "baby",
-    "ex": "嬰兒 的英文是 baby。"
-   },
-   {
-    "t": "mc",
-    "q": "baby 的中文是？",
-    "o": [
-     "嬰兒",
-     "頭",
-     "臉",
-     "手"
-    ],
-    "a": 0,
-    "say": "baby",
-    "ex": "baby 就是「嬰兒」。"
-   },
-   {
-    "t": "mc",
-    "q": "「叔叔」的英文是？",
-    "o": [
-     "uncle",
-     "grandfather",
-     "mother",
-     "nose"
-    ],
-    "a": 0,
-    "say": "uncle",
-    "ex": "叔叔 的英文是 uncle。"
-   },
-   {
-    "t": "mc",
-    "q": "uncle 的中文是？",
-    "o": [
-     "叔叔",
-     "腳",
-     "腿",
-     "手"
-    ],
-    "a": 0,
-    "say": "uncle",
-    "ex": "uncle 就是「叔叔」。"
-   },
-   {
-    "t": "mc",
-    "q": "「阿姨」的英文是？",
-    "o": [
-     "aunt",
-     "leg",
-     "grandfather",
-     "face"
-    ],
-    "a": 0,
-    "say": "aunt",
-    "ex": "阿姨 的英文是 aunt。"
-   },
-   {
-    "t": "mc",
-    "q": "aunt 的中文是？",
-    "o": [
-     "阿姨",
-     "腿",
-     "頭髮",
-     "爸爸"
-    ],
-    "a": 0,
-    "say": "aunt",
-    "ex": "aunt 就是「阿姨」。"
-   },
-   {
-    "t": "mc",
-    "q": "「頭」的英文是？",
-    "o": [
-     "head",
-     "foot",
-     "grandmother",
-     "father"
-    ],
-    "a": 0,
-    "say": "head",
-    "ex": "頭 的英文是 head。"
-   },
-   {
-    "t": "mc",
-    "q": "head 的中文是？",
-    "o": [
-     "頭",
-     "爺爺",
-     "奶奶",
-     "頭髮"
-    ],
-    "a": 0,
-    "say": "head",
-    "ex": "head 就是「頭」。"
-   },
-   {
-    "t": "mc",
-    "q": "「眼睛」的英文是？",
-    "o": [
-     "eye",
-     "arm",
-     "sister",
-     "mother"
-    ],
-    "a": 0,
-    "say": "eye",
-    "ex": "眼睛 的英文是 eye。"
-   },
-   {
-    "t": "mc",
-    "q": "eye 的中文是？",
-    "o": [
-     "眼睛",
-     "耳朵",
-     "腿",
-     "臉"
-    ],
-    "a": 0,
-    "say": "eye",
-    "ex": "eye 就是「眼睛」。"
-   },
-   {
-    "t": "mc",
-    "q": "「耳朵」的英文是？",
-    "o": [
-     "ear",
-     "face",
-     "arm",
-     "sister"
-    ],
-    "a": 0,
-    "say": "ear",
-    "ex": "耳朵 的英文是 ear。"
-   },
-   {
-    "t": "mc",
-    "q": "ear 的中文是？",
-    "o": [
-     "耳朵",
-     "臉",
-     "媽媽",
-     "叔叔"
-    ],
-    "a": 0,
-    "say": "ear",
-    "ex": "ear 就是「耳朵」。"
-   },
-   {
-    "t": "mc",
-    "q": "「鼻子」的英文是？",
-    "o": [
-     "nose",
-     "baby",
-     "aunt",
-     "mother"
-    ],
-    "a": 0,
-    "say": "nose",
-    "ex": "鼻子 的英文是 nose。"
-   },
-   {
-    "t": "mc",
-    "q": "nose 的中文是？",
-    "o": [
-     "鼻子",
-     "姊妹",
-     "腿",
-     "腳"
-    ],
-    "a": 0,
-    "say": "nose",
-    "ex": "nose 就是「鼻子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「嘴巴」的英文是？",
-    "o": [
-     "mouth",
-     "face",
-     "father",
-     "brother"
-    ],
-    "a": 0,
-    "say": "mouth",
-    "ex": "嘴巴 的英文是 mouth。"
-   },
-   {
-    "t": "mc",
-    "q": "mouth 的中文是？",
-    "o": [
-     "嘴巴",
-     "腳",
-     "眼睛",
-     "腿"
-    ],
-    "a": 0,
-    "say": "mouth",
-    "ex": "mouth 就是「嘴巴」。"
-   },
-   {
-    "t": "mc",
-    "q": "「手」的英文是？",
-    "o": [
-     "hand",
-     "leg",
-     "baby",
-     "aunt"
-    ],
-    "a": 0,
-    "say": "hand",
-    "ex": "手 的英文是 hand。"
-   },
-   {
-    "t": "mc",
-    "q": "hand 的中文是？",
-    "o": [
-     "手",
-     "腳",
-     "腿",
-     "手臂"
-    ],
-    "a": 0,
-    "say": "hand",
-    "ex": "hand 就是「手」。"
-   },
-   {
-    "t": "mc",
-    "q": "「腳」的英文是？",
-    "o": [
-     "foot",
-     "leg",
-     "uncle",
-     "hair"
-    ],
-    "a": 0,
-    "say": "foot",
-    "ex": "腳 的英文是 foot。"
-   },
-   {
-    "t": "mc",
-    "q": "foot 的中文是？",
-    "o": [
-     "腳",
-     "阿姨",
-     "臉",
-     "嬰兒"
-    ],
-    "a": 0,
-    "say": "foot",
-    "ex": "foot 就是「腳」。"
-   },
-   {
-    "t": "mc",
-    "q": "「手臂」的英文是？",
-    "o": [
-     "arm",
-     "hand",
-     "grandfather",
-     "mouth"
-    ],
-    "a": 0,
-    "say": "arm",
-    "ex": "手臂 的英文是 arm。"
-   },
-   {
-    "t": "mc",
-    "q": "arm 的中文是？",
-    "o": [
-     "手臂",
-     "姊妹",
-     "鼻子",
-     "手"
-    ],
-    "a": 0,
-    "say": "arm",
-    "ex": "arm 就是「手臂」。"
-   },
-   {
-    "t": "mc",
-    "q": "「腿」的英文是？",
-    "o": [
-     "leg",
-     "eye",
-     "brother",
-     "uncle"
-    ],
-    "a": 0,
-    "say": "leg",
-    "ex": "腿 的英文是 leg。"
-   },
-   {
-    "t": "mc",
-    "q": "leg 的中文是？",
-    "o": [
-     "腿",
-     "嘴巴",
-     "兄弟",
-     "嬰兒"
-    ],
-    "a": 0,
-    "say": "leg",
-    "ex": "leg 就是「腿」。"
-   },
-   {
-    "t": "mc",
-    "q": "「臉」的英文是？",
-    "o": [
-     "face",
-     "head",
-     "sister",
-     "grandfather"
-    ],
-    "a": 0,
-    "say": "face",
-    "ex": "臉 的英文是 face。"
-   },
-   {
-    "t": "mc",
-    "q": "face 的中文是？",
-    "o": [
-     "臉",
-     "耳朵",
-     "爺爺",
-     "阿姨"
-    ],
-    "a": 0,
-    "say": "face",
-    "ex": "face 就是「臉」。"
-   },
-   {
-    "t": "mc",
-    "q": "「頭髮」的英文是？",
-    "o": [
-     "hair",
-     "grandfather",
-     "hand",
-     "uncle"
-    ],
-    "a": 0,
-    "say": "hair",
-    "ex": "頭髮 的英文是 hair。"
-   },
-   {
-    "t": "mc",
-    "q": "hair 的中文是？",
-    "o": [
-     "頭髮",
-     "姊妹",
-     "鼻子",
-     "腳"
-    ],
-    "a": 0,
-    "say": "hair",
-    "ex": "hair 就是「頭髮」。"
-   }
-  ]
- },
- {
-  "id": "w5",
-  "grade": 4,
-  "name": "數字・星期・天氣",
-  "tag": "暫用題・中英互選",
-  "qs": [
-   {
-    "t": "mc",
-    "q": "「一」的英文是？",
-    "o": [
-     "one",
-     "seven",
-     "cold",
-     "nine"
-    ],
-    "a": 0,
-    "say": "one",
-    "ex": "一 的英文是 one。"
-   },
-   {
-    "t": "mc",
-    "q": "one 的中文是？",
-    "o": [
-     "一",
-     "七",
-     "星期五",
-     "晴朗的"
-    ],
-    "a": 0,
-    "say": "one",
-    "ex": "one 就是「一」。"
-   },
-   {
-    "t": "mc",
-    "q": "「二」的英文是？",
-    "o": [
-     "two",
-     "Thursday",
-     "Tuesday",
-     "Friday"
-    ],
-    "a": 0,
-    "say": "two",
-    "ex": "二 的英文是 two。"
-   },
-   {
-    "t": "mc",
-    "q": "two 的中文是？",
-    "o": [
-     "二",
-     "八",
-     "星期三",
-     "星期二"
-    ],
-    "a": 0,
-    "say": "two",
-    "ex": "two 就是「二」。"
-   },
-   {
-    "t": "mc",
-    "q": "「三」的英文是？",
-    "o": [
-     "three",
-     "four",
-     "Wednesday",
-     "one"
-    ],
-    "a": 0,
-    "say": "three",
-    "ex": "三 的英文是 three。"
-   },
-   {
-    "t": "mc",
-    "q": "three 的中文是？",
-    "o": [
-     "三",
-     "星期二",
-     "下雨的",
-     "星期六"
-    ],
-    "a": 0,
-    "say": "three",
-    "ex": "three 就是「三」。"
-   },
-   {
-    "t": "mc",
-    "q": "「四」的英文是？",
-    "o": [
-     "four",
-     "Saturday",
-     "one",
-     "Thursday"
-    ],
-    "a": 0,
-    "say": "four",
-    "ex": "四 的英文是 four。"
-   },
-   {
-    "t": "mc",
-    "q": "four 的中文是？",
-    "o": [
-     "四",
-     "星期二",
-     "晴朗的",
-     "有風的"
-    ],
-    "a": 0,
-    "say": "four",
-    "ex": "four 就是「四」。"
-   },
-   {
-    "t": "mc",
-    "q": "「五」的英文是？",
-    "o": [
-     "five",
-     "Monday",
-     "sunny",
-     "three"
-    ],
-    "a": 0,
-    "say": "five",
-    "ex": "五 的英文是 five。"
-   },
-   {
-    "t": "mc",
-    "q": "five 的中文是？",
-    "o": [
-     "五",
-     "四",
-     "九",
-     "三"
-    ],
-    "a": 0,
-    "say": "five",
-    "ex": "five 就是「五」。"
-   },
-   {
-    "t": "mc",
-    "q": "「六」的英文是？",
-    "o": [
-     "six",
-     "ten",
-     "two",
-     "seven"
-    ],
-    "a": 0,
-    "say": "six",
-    "ex": "六 的英文是 six。"
-   },
-   {
-    "t": "mc",
-    "q": "six 的中文是？",
-    "o": [
-     "六",
-     "十",
-     "五",
-     "星期五"
-    ],
-    "a": 0,
-    "say": "six",
-    "ex": "six 就是「六」。"
-   },
-   {
-    "t": "mc",
-    "q": "「七」的英文是？",
-    "o": [
-     "seven",
-     "cold",
-     "ten",
-     "Thursday"
-    ],
-    "a": 0,
-    "say": "seven",
-    "ex": "七 的英文是 seven。"
-   },
-   {
-    "t": "mc",
-    "q": "seven 的中文是？",
-    "o": [
-     "七",
-     "五",
-     "下雨的",
-     "晴朗的"
-    ],
-    "a": 0,
-    "say": "seven",
-    "ex": "seven 就是「七」。"
-   },
-   {
-    "t": "mc",
-    "q": "「八」的英文是？",
-    "o": [
-     "eight",
-     "cloudy",
-     "Sunday",
-     "Tuesday"
-    ],
-    "a": 0,
-    "say": "eight",
-    "ex": "八 的英文是 eight。"
-   },
-   {
-    "t": "mc",
-    "q": "eight 的中文是？",
-    "o": [
-     "八",
-     "三",
-     "十",
-     "二"
-    ],
-    "a": 0,
-    "say": "eight",
-    "ex": "eight 就是「八」。"
-   },
-   {
-    "t": "mc",
-    "q": "「九」的英文是？",
-    "o": [
-     "nine",
-     "six",
-     "Friday",
-     "three"
-    ],
-    "a": 0,
-    "say": "nine",
-    "ex": "九 的英文是 nine。"
-   },
-   {
-    "t": "mc",
-    "q": "nine 的中文是？",
-    "o": [
-     "九",
-     "十",
-     "一",
-     "熱的"
-    ],
-    "a": 0,
-    "say": "nine",
-    "ex": "nine 就是「九」。"
-   },
-   {
-    "t": "mc",
-    "q": "「十」的英文是？",
-    "o": [
-     "ten",
-     "three",
-     "nine",
-     "windy"
-    ],
-    "a": 0,
-    "say": "ten",
-    "ex": "十 的英文是 ten。"
-   },
-   {
-    "t": "mc",
-    "q": "ten 的中文是？",
-    "o": [
-     "十",
-     "八",
-     "三",
-     "九"
-    ],
-    "a": 0,
-    "say": "ten",
-    "ex": "ten 就是「十」。"
-   },
-   {
-    "t": "mc",
-    "q": "「星期一」的英文是？",
-    "o": [
-     "Monday",
-     "four",
-     "Saturday",
-     "one"
-    ],
-    "a": 0,
-    "say": "Monday",
-    "ex": "星期一 的英文是 Monday。"
-   },
-   {
-    "t": "mc",
-    "q": "Monday 的中文是？",
-    "o": [
-     "星期一",
-     "星期二",
-     "下雨的",
-     "星期五"
-    ],
-    "a": 0,
-    "say": "Monday",
-    "ex": "Monday 就是「星期一」。"
-   },
-   {
-    "t": "mc",
-    "q": "「星期二」的英文是？",
-    "o": [
-     "Tuesday",
-     "nine",
-     "windy",
-     "five"
-    ],
-    "a": 0,
-    "say": "Tuesday",
-    "ex": "星期二 的英文是 Tuesday。"
-   },
-   {
-    "t": "mc",
-    "q": "Tuesday 的中文是？",
-    "o": [
-     "星期二",
-     "二",
-     "晴朗的",
-     "八"
-    ],
-    "a": 0,
-    "say": "Tuesday",
-    "ex": "Tuesday 就是「星期二」。"
-   },
-   {
-    "t": "mc",
-    "q": "「星期三」的英文是？",
-    "o": [
-     "Wednesday",
-     "four",
-     "six",
-     "nine"
-    ],
-    "a": 0,
-    "say": "Wednesday",
-    "ex": "星期三 的英文是 Wednesday。"
-   },
-   {
-    "t": "mc",
-    "q": "Wednesday 的中文是？",
-    "o": [
-     "星期三",
-     "二",
-     "六",
-     "七"
-    ],
-    "a": 0,
-    "say": "Wednesday",
-    "ex": "Wednesday 就是「星期三」。"
-   },
-   {
-    "t": "mc",
-    "q": "「星期四」的英文是？",
-    "o": [
-     "Thursday",
-     "ten",
-     "hot",
-     "sunny"
-    ],
-    "a": 0,
-    "say": "Thursday",
-    "ex": "星期四 的英文是 Thursday。"
-   },
-   {
-    "t": "mc",
-    "q": "Thursday 的中文是？",
-    "o": [
-     "星期四",
-     "七",
-     "十",
-     "星期六"
-    ],
-    "a": 0,
-    "say": "Thursday",
-    "ex": "Thursday 就是「星期四」。"
-   },
-   {
-    "t": "mc",
-    "q": "「星期五」的英文是？",
-    "o": [
-     "Friday",
-     "sunny",
-     "cold",
-     "six"
-    ],
-    "a": 0,
-    "say": "Friday",
-    "ex": "星期五 的英文是 Friday。"
-   },
-   {
-    "t": "mc",
-    "q": "Friday 的中文是？",
-    "o": [
-     "星期五",
-     "九",
-     "星期二",
-     "一"
-    ],
-    "a": 0,
-    "say": "Friday",
-    "ex": "Friday 就是「星期五」。"
-   },
-   {
-    "t": "mc",
-    "q": "「星期六」的英文是？",
-    "o": [
-     "Saturday",
-     "nine",
-     "two",
-     "one"
-    ],
-    "a": 0,
-    "say": "Saturday",
-    "ex": "星期六 的英文是 Saturday。"
-   },
-   {
-    "t": "mc",
-    "q": "Saturday 的中文是？",
-    "o": [
-     "星期六",
-     "一",
-     "晴朗的",
-     "下雨的"
-    ],
-    "a": 0,
-    "say": "Saturday",
-    "ex": "Saturday 就是「星期六」。"
-   },
-   {
-    "t": "mc",
-    "q": "「星期日」的英文是？",
-    "o": [
-     "Sunday",
-     "seven",
-     "sunny",
-     "Saturday"
-    ],
-    "a": 0,
-    "say": "Sunday",
-    "ex": "星期日 的英文是 Sunday。"
-   },
-   {
-    "t": "mc",
-    "q": "Sunday 的中文是？",
-    "o": [
-     "星期日",
-     "八",
-     "星期五",
-     "四"
-    ],
-    "a": 0,
-    "say": "Sunday",
-    "ex": "Sunday 就是「星期日」。"
-   },
-   {
-    "t": "mc",
-    "q": "「晴朗的」的英文是？",
-    "o": [
-     "sunny",
-     "cold",
-     "hot",
-     "Thursday"
-    ],
-    "a": 0,
-    "say": "sunny",
-    "ex": "晴朗的 的英文是 sunny。"
-   },
-   {
-    "t": "mc",
-    "q": "sunny 的中文是？",
-    "o": [
-     "晴朗的",
-     "冷的",
-     "星期六",
-     "下雨的"
-    ],
-    "a": 0,
-    "say": "sunny",
-    "ex": "sunny 就是「晴朗的」。"
-   },
-   {
-    "t": "mc",
-    "q": "「下雨的」的英文是？",
-    "o": [
-     "rainy",
-     "Wednesday",
-     "Sunday",
-     "ten"
-    ],
-    "a": 0,
-    "say": "rainy",
-    "ex": "下雨的 的英文是 rainy。"
-   },
-   {
-    "t": "mc",
-    "q": "rainy 的中文是？",
-    "o": [
-     "下雨的",
-     "七",
-     "八",
-     "星期一"
-    ],
-    "a": 0,
-    "say": "rainy",
-    "ex": "rainy 就是「下雨的」。"
-   },
    {
     "t": "mc",
     "q": "「多雲的」的英文是？",
     "o": [
      "cloudy",
-     "seven",
-     "hot",
-     "five"
+     "rainy",
+     "sunny",
+     "hot"
     ],
     "a": 0,
     "say": "cloudy",
@@ -2257,9 +420,9 @@
     "q": "cloudy 的中文是？",
     "o": [
      "多雲的",
-     "星期三",
-     "星期二",
-     "二"
+     "下雨的",
+     "寒冷的",
+     "晴朗的"
     ],
     "a": 0,
     "say": "cloudy",
@@ -2267,12 +430,64 @@
    },
    {
     "t": "mc",
+    "q": "「下雨的」的英文是？",
+    "o": [
+     "rainy",
+     "cold",
+     "hot",
+     "cloudy"
+    ],
+    "a": 0,
+    "say": "rainy",
+    "ex": "下雨的 的英文是 rainy。"
+   },
+   {
+    "t": "mc",
+    "q": "rainy 的中文是？",
+    "o": [
+     "下雨的",
+     "炎熱的",
+     "晴朗的",
+     "有風的"
+    ],
+    "a": 0,
+    "say": "rainy",
+    "ex": "rainy 就是「下雨的」。"
+   },
+   {
+    "t": "mc",
+    "q": "「晴朗的」的英文是？",
+    "o": [
+     "sunny",
+     "windy",
+     "hot",
+     "cloudy"
+    ],
+    "a": 0,
+    "say": "sunny",
+    "ex": "晴朗的 的英文是 sunny。"
+   },
+   {
+    "t": "mc",
+    "q": "sunny 的中文是？",
+    "o": [
+     "晴朗的",
+     "有風的",
+     "炎熱的",
+     "多雲的"
+    ],
+    "a": 0,
+    "say": "sunny",
+    "ex": "sunny 就是「晴朗的」。"
+   },
+   {
+    "t": "mc",
     "q": "「有風的」的英文是？",
     "o": [
      "windy",
-     "five",
-     "one",
-     "three"
+     "cold",
+     "cloudy",
+     "hot"
     ],
     "a": 0,
     "say": "windy",
@@ -2283,9 +498,9 @@
     "q": "windy 的中文是？",
     "o": [
      "有風的",
-     "熱的",
-     "九",
-     "星期四"
+     "下雨的",
+     "多雲的",
+     "寒冷的"
     ],
     "a": 0,
     "say": "windy",
@@ -2293,1027 +508,1520 @@
    },
    {
     "t": "mc",
-    "q": "「熱的」的英文是？",
-    "o": [
-     "hot",
-     "six",
-     "two",
-     "three"
-    ],
-    "a": 0,
-    "say": "hot",
-    "ex": "熱的 的英文是 hot。"
-   },
-   {
-    "t": "mc",
-    "q": "hot 的中文是？",
-    "o": [
-     "熱的",
-     "冷的",
-     "星期三",
-     "星期日"
-    ],
-    "a": 0,
-    "say": "hot",
-    "ex": "hot 就是「熱的」。"
-   },
-   {
-    "t": "mc",
-    "q": "「冷的」的英文是？",
+    "q": "「寒冷的」的英文是？",
     "o": [
      "cold",
-     "hot",
-     "ten",
-     "cloudy"
+     "cloudy",
+     "windy",
+     "rainy"
     ],
     "a": 0,
     "say": "cold",
-    "ex": "冷的 的英文是 cold。"
+    "ex": "寒冷的 的英文是 cold。"
    },
    {
     "t": "mc",
     "q": "cold 的中文是？",
     "o": [
-     "冷的",
-     "八",
-     "十",
-     "二"
+     "寒冷的",
+     "下雨的",
+     "炎熱的",
+     "有風的"
     ],
     "a": 0,
     "say": "cold",
-    "ex": "cold 就是「冷的」。"
-   }
-  ]
- },
- {
-  "id": "w6",
-  "grade": 4,
-  "name": "衣服與地點",
-  "tag": "暫用題・中英互選",
-  "qs": [
-   {
-    "t": "mc",
-    "q": "「襯衫」的英文是？",
-    "o": [
-     "shirt",
-     "post office",
-     "hat",
-     "beach"
-    ],
-    "a": 0,
-    "say": "shirt",
-    "ex": "襯衫 的英文是 shirt。"
+    "ex": "cold 就是「寒冷的」。"
    },
    {
     "t": "mc",
-    "q": "shirt 的中文是？",
+    "q": "「炎熱的」的英文是？",
     "o": [
-     "襯衫",
-     "圖書館",
-     "郵局",
-     "長褲"
+     "hot",
+     "cold",
+     "rainy",
+     "sunny"
     ],
     "a": 0,
-    "say": "shirt",
-    "ex": "shirt 就是「襯衫」。"
+    "say": "hot",
+    "ex": "炎熱的 的英文是 hot。"
    },
    {
     "t": "mc",
-    "q": "「長褲」的英文是？",
+    "q": "hot 的中文是？",
     "o": [
-     "pants",
-     "library",
-     "market",
-     "zoo"
+     "炎熱的",
+     "下雨的",
+     "有風的",
+     "晴朗的"
     ],
     "a": 0,
-    "say": "pants",
-    "ex": "長褲 的英文是 pants。"
-   },
-   {
-    "t": "mc",
-    "q": "pants 的中文是？",
-    "o": [
-     "長褲",
-     "海灘",
-     "動物園",
-     "公園"
-    ],
-    "a": 0,
-    "say": "pants",
-    "ex": "pants 就是「長褲」。"
-   },
-   {
-    "t": "mc",
-    "q": "「洋裝」的英文是？",
-    "o": [
-     "dress",
-     "pants",
-     "hospital",
-     "jacket"
-    ],
-    "a": 0,
-    "say": "dress",
-    "ex": "洋裝 的英文是 dress。"
-   },
-   {
-    "t": "mc",
-    "q": "dress 的中文是？",
-    "o": [
-     "洋裝",
-     "市場",
-     "帽子",
-     "襯衫"
-    ],
-    "a": 0,
-    "say": "dress",
-    "ex": "dress 就是「洋裝」。"
-   },
-   {
-    "t": "mc",
-    "q": "「裙子」的英文是？",
-    "o": [
-     "skirt",
-     "zoo",
-     "restaurant",
-     "dress"
-    ],
-    "a": 0,
-    "say": "skirt",
-    "ex": "裙子 的英文是 skirt。"
-   },
-   {
-    "t": "mc",
-    "q": "skirt 的中文是？",
-    "o": [
-     "裙子",
-     "超級市場",
-     "圖書館",
-     "農場"
-    ],
-    "a": 0,
-    "say": "skirt",
-    "ex": "skirt 就是「裙子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「鞋子」的英文是？",
-    "o": [
-     "shoes",
-     "jacket",
-     "park",
-     "farm"
-    ],
-    "a": 0,
-    "say": "shoes",
-    "ex": "鞋子 的英文是 shoes。"
-   },
-   {
-    "t": "mc",
-    "q": "shoes 的中文是？",
-    "o": [
-     "鞋子",
-     "襯衫",
-     "洋裝",
-     "圖書館"
-    ],
-    "a": 0,
-    "say": "shoes",
-    "ex": "shoes 就是「鞋子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「襪子」的英文是？",
-    "o": [
-     "socks",
-     "dress",
-     "shoes",
-     "restaurant"
-    ],
-    "a": 0,
-    "say": "socks",
-    "ex": "襪子 的英文是 socks。"
-   },
-   {
-    "t": "mc",
-    "q": "socks 的中文是？",
-    "o": [
-     "襪子",
-     "家",
-     "長褲",
-     "餐廳"
-    ],
-    "a": 0,
-    "say": "socks",
-    "ex": "socks 就是「襪子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「帽子」的英文是？",
-    "o": [
-     "hat",
-     "shirt",
-     "hospital",
-     "beach"
-    ],
-    "a": 0,
-    "say": "hat",
-    "ex": "帽子 的英文是 hat。"
-   },
-   {
-    "t": "mc",
-    "q": "hat 的中文是？",
-    "o": [
-     "帽子",
-     "公園",
-     "洋裝",
-     "農場"
-    ],
-    "a": 0,
-    "say": "hat",
-    "ex": "hat 就是「帽子」。"
-   },
-   {
-    "t": "mc",
-    "q": "「外套」的英文是？",
-    "o": [
-     "jacket",
-     "shoes",
-     "restaurant",
-     "zoo"
-    ],
-    "a": 0,
-    "say": "jacket",
-    "ex": "外套 的英文是 jacket。"
-   },
-   {
-    "t": "mc",
-    "q": "jacket 的中文是？",
-    "o": [
-     "外套",
-     "超級市場",
-     "鞋子",
-     "醫院"
-    ],
-    "a": 0,
-    "say": "jacket",
-    "ex": "jacket 就是「外套」。"
-   },
-   {
-    "t": "mc",
-    "q": "「公園」的英文是？",
-    "o": [
-     "park",
-     "shoes",
-     "pants",
-     "farm"
-    ],
-    "a": 0,
-    "say": "park",
-    "ex": "公園 的英文是 park。"
-   },
-   {
-    "t": "mc",
-    "q": "park 的中文是？",
-    "o": [
-     "公園",
-     "銀行",
-     "農場",
-     "鞋子"
-    ],
-    "a": 0,
-    "say": "park",
-    "ex": "park 就是「公園」。"
-   },
-   {
-    "t": "mc",
-    "q": "「圖書館」的英文是？",
-    "o": [
-     "library",
-     "farm",
-     "home",
-     "shirt"
-    ],
-    "a": 0,
-    "say": "library",
-    "ex": "圖書館 的英文是 library。"
-   },
-   {
-    "t": "mc",
-    "q": "library 的中文是？",
-    "o": [
-     "圖書館",
-     "家",
-     "外套",
-     "洋裝"
-    ],
-    "a": 0,
-    "say": "library",
-    "ex": "library 就是「圖書館」。"
-   },
-   {
-    "t": "mc",
-    "q": "「醫院」的英文是？",
-    "o": [
-     "hospital",
-     "shirt",
-     "pants",
-     "shoes"
-    ],
-    "a": 0,
-    "say": "hospital",
-    "ex": "醫院 的英文是 hospital。"
-   },
-   {
-    "t": "mc",
-    "q": "hospital 的中文是？",
-    "o": [
-     "醫院",
-     "市場",
-     "裙子",
-     "餐廳"
-    ],
-    "a": 0,
-    "say": "hospital",
-    "ex": "hospital 就是「醫院」。"
-   },
-   {
-    "t": "mc",
-    "q": "「動物園」的英文是？",
-    "o": [
-     "zoo",
-     "post office",
-     "beach",
-     "pants"
-    ],
-    "a": 0,
-    "say": "zoo",
-    "ex": "動物園 的英文是 zoo。"
-   },
-   {
-    "t": "mc",
-    "q": "zoo 的中文是？",
-    "o": [
-     "動物園",
-     "襯衫",
-     "海灘",
-     "外套"
-    ],
-    "a": 0,
-    "say": "zoo",
-    "ex": "zoo 就是「動物園」。"
-   },
-   {
-    "t": "mc",
-    "q": "「市場」的英文是？",
-    "o": [
-     "market",
-     "supermarket",
-     "park",
-     "shirt"
-    ],
-    "a": 0,
-    "say": "market",
-    "ex": "市場 的英文是 market。"
-   },
-   {
-    "t": "mc",
-    "q": "market 的中文是？",
-    "o": [
-     "市場",
-     "郵局",
-     "洋裝",
-     "農場"
-    ],
-    "a": 0,
-    "say": "market",
-    "ex": "market 就是「市場」。"
-   },
-   {
-    "t": "mc",
-    "q": "「餐廳」的英文是？",
-    "o": [
-     "restaurant",
-     "beach",
-     "dress",
-     "farm"
-    ],
-    "a": 0,
-    "say": "restaurant",
-    "ex": "餐廳 的英文是 restaurant。"
-   },
-   {
-    "t": "mc",
-    "q": "restaurant 的中文是？",
-    "o": [
-     "餐廳",
-     "洋裝",
-     "超級市場",
-     "公園"
-    ],
-    "a": 0,
-    "say": "restaurant",
-    "ex": "restaurant 就是「餐廳」。"
-   },
-   {
-    "t": "mc",
-    "q": "「銀行」的英文是？",
-    "o": [
-     "bank",
-     "dress",
-     "park",
-     "jacket"
-    ],
-    "a": 0,
-    "say": "bank",
-    "ex": "銀行 的英文是 bank。"
-   },
-   {
-    "t": "mc",
-    "q": "bank 的中文是？",
-    "o": [
-     "銀行",
-     "帽子",
-     "外套",
-     "郵局"
-    ],
-    "a": 0,
-    "say": "bank",
-    "ex": "bank 就是「銀行」。"
-   },
-   {
-    "t": "mc",
-    "q": "「郵局」的英文是？",
-    "o": [
-     "post office",
-     "supermarket",
-     "market",
-     "dress"
-    ],
-    "a": 0,
-    "say": "post office",
-    "ex": "郵局 的英文是 post office。"
-   },
-   {
-    "t": "mc",
-    "q": "post office 的中文是？",
-    "o": [
-     "郵局",
-     "超級市場",
-     "圖書館",
-     "長褲"
-    ],
-    "a": 0,
-    "say": "post office",
-    "ex": "post office 就是「郵局」。"
-   },
-   {
-    "t": "mc",
-    "q": "「超級市場」的英文是？",
-    "o": [
-     "supermarket",
-     "hat",
-     "dress",
-     "shoes"
-    ],
-    "a": 0,
-    "say": "supermarket",
-    "ex": "超級市場 的英文是 supermarket。"
-   },
-   {
-    "t": "mc",
-    "q": "supermarket 的中文是？",
-    "o": [
-     "超級市場",
-     "醫院",
-     "公園",
-     "圖書館"
-    ],
-    "a": 0,
-    "say": "supermarket",
-    "ex": "supermarket 就是「超級市場」。"
-   },
-   {
-    "t": "mc",
-    "q": "「農場」的英文是？",
-    "o": [
-     "farm",
-     "home",
-     "shoes",
-     "shirt"
-    ],
-    "a": 0,
-    "say": "farm",
-    "ex": "農場 的英文是 farm。"
-   },
-   {
-    "t": "mc",
-    "q": "farm 的中文是？",
-    "o": [
-     "農場",
-     "郵局",
-     "長褲",
-     "家"
-    ],
-    "a": 0,
-    "say": "farm",
-    "ex": "farm 就是「農場」。"
-   },
-   {
-    "t": "mc",
-    "q": "「海灘」的英文是？",
-    "o": [
-     "beach",
-     "park",
-     "skirt",
-     "hat"
-    ],
-    "a": 0,
-    "say": "beach",
-    "ex": "海灘 的英文是 beach。"
-   },
-   {
-    "t": "mc",
-    "q": "beach 的中文是？",
-    "o": [
-     "海灘",
-     "郵局",
-     "圖書館",
-     "超級市場"
-    ],
-    "a": 0,
-    "say": "beach",
-    "ex": "beach 就是「海灘」。"
-   },
-   {
-    "t": "mc",
-    "q": "「家」的英文是？",
-    "o": [
-     "home",
-     "library",
-     "bank",
-     "farm"
-    ],
-    "a": 0,
-    "say": "home",
-    "ex": "家 的英文是 home。"
-   },
-   {
-    "t": "mc",
-    "q": "home 的中文是？",
-    "o": [
-     "家",
-     "銀行",
-     "裙子",
-     "帽子"
-    ],
-    "a": 0,
-    "say": "home",
-    "ex": "home 就是「家」。"
-   }
-  ]
- },
- {
-  "id": "w7",
-  "grade": 4,
-  "name": "基礎句型與問答",
-  "tag": "暫用題・基礎會話",
-  "qs": [
-   {
-    "t": "mc",
-    "q": "What’s this? — It’s a ___.",
-    "o": [
-     "book",
-     "books",
-     "an book",
-     "are book"
-    ],
-    "a": 0,
-    "ex": "This 指一個東西，回答用 It’s a ＋ 單數名詞。"
-   },
-   {
-    "t": "mc",
-    "q": "What are these? — They are ___.",
-    "o": [
-     "pencils",
-     "a pencil",
-     "pencil",
-     "an pencil"
-    ],
-    "a": 0,
-    "ex": "these 是複數，回答用 They are ＋ 複數名詞。"
-   },
-   {
-    "t": "mc",
-    "q": "___ is your name? — My name is Amy.",
-    "o": [
-     "What",
-     "Who",
-     "Where",
-     "How"
-    ],
-    "a": 0,
-    "ex": "問名字用 What。"
-   },
-   {
-    "t": "mc",
-    "q": "How are you? — I’m ___, thank you.",
-    "o": [
-     "fine",
-     "name",
-     "Monday",
-     "red"
-    ],
-    "a": 0,
-    "ex": "How are you? 是問候，回答 I’m fine."
-   },
-   {
-    "t": "mc",
-    "q": "How old are you? — I’m ___ years old.",
-    "o": [
-     "nine",
-     "Monday",
-     "blue",
-     "cat"
-    ],
-    "a": 0,
-    "ex": "問年紀回答數字加 years old。"
-   },
-   {
-    "t": "mc",
-    "q": "Is it a cat? — No, it ___.",
-    "o": [
-     "isn’t",
-     "aren’t",
-     "don’t",
-     "am not"
-    ],
-    "a": 0,
-    "ex": "Is it 的否定回答用 No, it isn’t."
-   },
-   {
-    "t": "mc",
-    "q": "I ___ a student.",
-    "o": [
-     "am",
-     "is",
-     "are",
-     "be"
-    ],
-    "a": 0,
-    "ex": "I 搭配 am。"
-   },
-   {
-    "t": "mc",
-    "q": "She ___ my sister.",
-    "o": [
-     "is",
-     "am",
-     "are",
-     "be"
-    ],
-    "a": 0,
-    "ex": "She 是單數第三人稱，用 is。"
-   },
-   {
-    "t": "mc",
-    "q": "They ___ my friends.",
-    "o": [
-     "are",
-     "is",
-     "am",
-     "be"
-    ],
-    "a": 0,
-    "ex": "They 是複數，用 are。"
-   },
-   {
-    "t": "mc",
-    "q": "I like ___. （我喜歡貓）",
-    "o": [
-     "cats",
-     "a cats",
-     "cat is",
-     "cating"
-    ],
-    "a": 0,
-    "ex": "表示一般的喜好，名詞常用複數。"
-   },
-   {
-    "t": "mc",
-    "q": "Do you like apples? — Yes, I ___.",
-    "o": [
-     "do",
-     "am",
-     "does",
-     "like do"
-    ],
-    "a": 0,
-    "ex": "Do you...? 的回答是 Yes, I do."
-   },
-   {
-    "t": "mc",
-    "q": "Can you swim? — Yes, I ___.",
-    "o": [
-     "can",
-     "do",
-     "am",
-     "swim"
-    ],
-    "a": 0,
-    "ex": "Can you...? 的回答是 Yes, I can."
-   },
-   {
-    "t": "mc",
-    "q": "What color is it? — It’s ___.",
-    "o": [
-     "red",
-     "a red",
-     "reds",
-     "Monday"
-    ],
-    "a": 0,
-    "ex": "問顏色，回答用顏色。"
-   },
-   {
-    "t": "mc",
-    "q": "Where is the cat? — It’s ___ the box.",
-    "o": [
-     "in",
-     "is",
-     "at the",
-     "to"
-    ],
-    "a": 0,
-    "ex": "in 表示在……裡面。"
-   },
-   {
-    "t": "mc",
-    "q": "The book is ___ the desk. （書在桌上）",
-    "o": [
-     "on",
-     "in",
-     "under",
-     "at"
-    ],
-    "a": 0,
-    "ex": "on 表示在……上面並接觸。"
-   },
-   {
-    "t": "mc",
-    "q": "What time is it? — It’s ___ o’clock.",
-    "o": [
-     "five",
-     "Friday",
-     "red",
-     "fine"
-    ],
-    "a": 0,
-    "ex": "問時間回答 It’s ＋ 數字 o’clock。"
-   },
-   {
-    "t": "mc",
-    "q": "What day is it today? — It’s ___.",
-    "o": [
-     "Monday",
-     "March",
-     "morning",
-     "five"
-    ],
-    "a": 0,
-    "ex": "問星期幾，回答用星期。"
+    "say": "hot",
+    "ex": "hot 就是「炎熱的」。"
    },
    {
     "t": "mc",
     "q": "How’s the weather? — It’s ___.",
     "o": [
      "sunny",
-     "Sunday",
-     "seven",
-     "a dog"
+     "Monday",
+     "a cat",
+     "twelve"
     ],
     "a": 0,
-    "ex": "問天氣，回答天氣的形容詞。"
+    "ex": "問天氣：How’s the weather? 回答 It’s ＋ 天氣形容詞。"
    },
    {
     "t": "mc",
-    "q": "Good morning! 是在什麼時候說的？",
+    "q": "How’s the weather? — It’s ___. （下雨）",
     "o": [
-     "早上",
-     "晚上",
-     "睡覺前",
-     "吃午餐時"
+     "rainy",
+     "sunny",
+     "hot",
+     "windy"
     ],
     "a": 0,
-    "ex": "morning 是早上，Good morning 是早安。"
+    "ex": "rainy 是下雨的。"
    },
    {
     "t": "mc",
-    "q": "Good night! 是在什麼時候說的？",
+    "q": "How’s the weather? — It’s ___. （有雲）",
     "o": [
-     "睡覺前、晚上道別時",
-     "早上見面時",
-     "中午吃飯時",
-     "下午放學時"
+     "cloudy",
+     "rainy",
+     "cold",
+     "sunny"
     ],
     "a": 0,
-    "ex": "Good night 是晚安，用在睡前或晚上道別時。"
+    "ex": "cloudy 是多雲的。"
    },
    {
     "t": "mc",
-    "q": "Thank you. — ___",
+    "q": "How’s the weather? — It’s ___. （風很大）",
     "o": [
-     "You’re welcome.",
-     "Good morning.",
-     "Nice to meet you.",
-     "I’m sorry."
+     "windy",
+     "cloudy",
+     "hot",
+     "rainy"
     ],
     "a": 0,
-    "ex": "別人謝謝你，回答 You’re welcome（不客氣）。"
+    "ex": "windy 是有風的。"
    },
    {
     "t": "mc",
-    "q": "Nice to meet you. — ___",
+    "q": "It’s snowing. 天氣很冷。下列哪個字可以形容？",
     "o": [
-     "Nice to meet you, too.",
-     "You’re welcome.",
-     "Good night.",
-     "I’m fine."
+     "cold",
+     "hot",
+     "sunny",
+     "hat"
     ],
     "a": 0,
-    "ex": "初次見面，回答 Nice to meet you, too。"
+    "ex": "冷是 cold，熱是 hot。"
    },
    {
     "t": "mc",
-    "q": "I have two ___.",
+    "q": "夏天中午太陽很大，天氣 ___。",
     "o": [
-     "brothers",
-     "brother",
-     "a brother",
-     "brothering"
+     "hot",
+     "cold",
+     "rainy",
+     "windy"
     ],
     "a": 0,
-    "ex": "two 之後要接複數名詞。"
+    "ex": "熱是 hot。"
    },
    {
     "t": "mc",
-    "q": "She has ___ umbrella.",
+    "q": "How’s the weather? 是什麼意思？",
     "o": [
-     "an",
-     "a",
-     "two",
-     "any"
+     "天氣怎麼樣？",
+     "現在幾點？",
+     "你好嗎？",
+     "你幾歲？"
     ],
     "a": 0,
-    "ex": "umbrella 的第一個音是母音，前面用 an。"
+    "ex": "weather 是天氣。How’s the weather? 用來問天氣。"
    },
    {
     "t": "mc",
-    "q": "This is ___ apple.",
+    "q": "Line up, please. 是什麼意思？",
     "o": [
-     "an",
-     "a",
-     "the one",
-     "two"
-    ],
-    "a": 0,
-    "ex": "apple 的第一個音是母音，用 an。"
-   },
-   {
-    "t": "mc",
-    "q": "Look at ___. （看那個女孩）",
-    "o": [
-     "the girl",
-     "girl are",
-     "girls is",
-     "a girls"
-    ],
-    "a": 0,
-    "ex": "look at 後面接名詞或代名詞。"
-   },
-   {
-    "t": "mc",
-    "q": "Stand up, please. 是什麼意思？",
-    "o": [
-     "請站起來。",
+     "請排隊。",
      "請坐下。",
      "請安靜。",
-     "請開門。"
+     "請出去。"
     ],
     "a": 0,
-    "ex": "stand up 是站起來，sit down 才是坐下。"
+    "ex": "line up 是排隊。"
    },
    {
     "t": "mc",
-    "q": "Open the door, please. 是什麼意思？",
+    "q": "老師說 Let’s go. 是什麼意思？",
     "o": [
-     "請把門打開。",
-     "請把門關上。",
-     "請把窗戶打開。",
-     "請關燈。"
+     "我們走吧。",
+     "我們坐下吧。",
+     "我們吃飯吧。",
+     "我們來唱歌吧。"
     ],
     "a": 0,
-    "ex": "open 是打開，door 是門。"
+    "ex": "Let’s go. 是邀請大家一起出發。"
    },
    {
     "t": "mc",
-    "q": "Close your book. 是什麼意思？",
+    "q": "字母 e 在 pen 裡的發音，和下列哪個字的 e 一樣？",
     "o": [
-     "把你的書闔上。",
-     "把你的書打開。",
-     "把你的書拿給我。",
-     "把你的書放進書包。"
+     "bed",
+     "these",
+     "Pete",
+     "he"
     ],
     "a": 0,
-    "ex": "close 是關上或闔上。"
+    "ex": "pen、bed 的 e 是短音 /ɛ/；these、Pete 的 e_e 是長音 /i/。"
    },
    {
     "t": "mc",
-    "q": "Who is he? — He is my ___.",
+    "q": "下列哪個字的 e_e 念長音 /i/？",
     "o": [
-     "father",
-     "mother",
-     "sister",
-     "grandmother"
+     "these",
+     "pen",
+     "bed",
+     "red"
     ],
     "a": 0,
-    "ex": "he 是男生，所以是 father。"
+    "ex": "these 有 e_e，e 念長音。"
    },
    {
     "t": "mc",
-    "q": "Who is she? — She is my ___.",
+    "q": "It’s sunny. 的 sunny 是什麼意思？",
     "o": [
-     "mother",
-     "father",
-     "brother",
-     "uncle"
+     "晴朗的",
+     "下雨的",
+     "多雲的",
+     "有風的"
     ],
     "a": 0,
-    "ex": "she 是女生，所以是 mother。"
+    "ex": "sun 是太陽，sunny 是晴朗的。"
    },
    {
     "t": "order",
-    "zh": "我喜歡蘋果。",
+    "zh": "今天天氣怎麼樣？",
     "w": [
-     "I",
-     "like",
-     "apples"
-    ],
-    "ex": "I like ＋ 名詞，表示喜歡。"
-   },
-   {
-    "t": "order",
-    "zh": "這是我的書包。",
-    "w": [
-     "This",
-     "is",
-     "my",
-     "bag"
-    ],
-    "ex": "This is ＋ 名詞。"
-   },
-   {
-    "t": "order",
-    "zh": "你今天好嗎？",
-    "w": [
-     "How",
-     "are",
-     "you",
+     "How’s",
+     "the",
+     "weather",
      "today"
     ],
-    "ex": "How are you 是問候語。"
+    "ex": "問天氣：How’s the weather?"
    },
    {
     "t": "order",
-    "zh": "我是一個學生。",
+    "zh": "今天是晴天。",
     "w": [
-     "I",
-     "am",
+     "It’s",
+     "sunny",
+     "today"
+    ],
+    "ex": "It’s ＋ 天氣形容詞。"
+   },
+   {
+    "t": "order",
+    "zh": "請排隊。",
+    "w": [
+     "Line",
+     "up",
+     "please"
+    ],
+    "ex": "line up 是排隊。"
+   }
+  ]
+ },
+ {
+  "id": "w4",
+  "grade": 4,
+  "name": "Unit 2 Going Back Home 時間",
+  "tag": "康軒 Wonder World 3・依課本目次編寫",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "fifteen 是數字幾？",
+    "o": [
+     "15",
+     "50",
+     "20",
+     "30"
+    ],
+    "a": 0,
+    "say": "fifteen",
+    "ex": "fifteen 就是 15。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 15 的英文是？",
+    "o": [
+     "fifteen",
+     "fifty",
+     "thirty",
+     "twenty"
+    ],
+    "a": 0,
+    "say": "fifteen",
+    "ex": "15 的英文是 fifteen。"
+   },
+   {
+    "t": "mc",
+    "q": "twenty 是數字幾？",
+    "o": [
+     "20",
+     "40",
+     "25",
+     "15"
+    ],
+    "a": 0,
+    "say": "twenty",
+    "ex": "twenty 就是 20。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 20 的英文是？",
+    "o": [
+     "twenty",
+     "thirty",
+     "twenty-five",
+     "fifty"
+    ],
+    "a": 0,
+    "say": "twenty",
+    "ex": "20 的英文是 twenty。"
+   },
+   {
+    "t": "mc",
+    "q": "thirty 是數字幾？",
+    "o": [
+     "30",
+     "25",
+     "15",
+     "50"
+    ],
+    "a": 0,
+    "say": "thirty",
+    "ex": "thirty 就是 30。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 30 的英文是？",
+    "o": [
+     "thirty",
+     "twenty",
+     "twenty-five",
+     "fifty"
+    ],
+    "a": 0,
+    "say": "thirty",
+    "ex": "30 的英文是 thirty。"
+   },
+   {
+    "t": "mc",
+    "q": "forty 是數字幾？",
+    "o": [
+     "40",
+     "30",
+     "15",
+     "25"
+    ],
+    "a": 0,
+    "say": "forty",
+    "ex": "forty 就是 40。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 40 的英文是？",
+    "o": [
+     "forty",
+     "thirty",
+     "twenty-five",
+     "twenty"
+    ],
+    "a": 0,
+    "say": "forty",
+    "ex": "40 的英文是 forty。"
+   },
+   {
+    "t": "mc",
+    "q": "fifty 是數字幾？",
+    "o": [
+     "50",
+     "15",
+     "25",
+     "40"
+    ],
+    "a": 0,
+    "say": "fifty",
+    "ex": "fifty 就是 50。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 50 的英文是？",
+    "o": [
+     "fifty",
+     "twenty",
+     "twenty-five",
+     "fifteen"
+    ],
+    "a": 0,
+    "say": "fifty",
+    "ex": "50 的英文是 fifty。"
+   },
+   {
+    "t": "mc",
+    "q": "twenty-five 是數字幾？",
+    "o": [
+     "25",
+     "50",
+     "30",
+     "20"
+    ],
+    "a": 0,
+    "say": "twenty-five",
+    "ex": "twenty-five 就是 25。"
+   },
+   {
+    "t": "mc",
+    "q": "數字 25 的英文是？",
+    "o": [
+     "twenty-five",
+     "fifty",
+     "forty",
+     "fifteen"
+    ],
+    "a": 0,
+    "say": "twenty-five",
+    "ex": "25 的英文是 twenty-five。"
+   },
+   {
+    "t": "mc",
+    "q": "What time is it? 是什麼意思？",
+    "o": [
+     "現在幾點？",
+     "天氣怎麼樣？",
+     "你叫什麼名字？",
+     "那是什麼？"
+    ],
+    "a": 0,
+    "ex": "What time is it? 用來問時間。"
+   },
+   {
+    "t": "mc",
+    "q": "What time is it? — It’s 12:00.",
+    "o": [
+     "It’s twelve o’clock.",
+     "It’s twelve thirty.",
+     "It’s twenty.",
+     "It’s sunny."
+    ],
+    "a": 0,
+    "ex": "整點用 o’clock，12:00 就是 twelve o’clock。"
+   },
+   {
+    "t": "mc",
+    "q": "What time is it? — It’s 12:30.",
+    "o": [
+     "It’s twelve thirty.",
+     "It’s twelve o’clock.",
+     "It’s thirty twelve.",
+     "It’s thirteen."
+    ],
+    "a": 0,
+    "ex": "時間先說小時，再說分鐘：twelve thirty。"
+   },
+   {
+    "t": "mc",
+    "q": "3:00 的英文是？",
+    "o": [
+     "three o’clock",
+     "three thirty",
+     "thirty three",
+     "three fifteen"
+    ],
+    "a": 0,
+    "ex": "整點用 o’clock。"
+   },
+   {
+    "t": "mc",
+    "q": "6:30 的英文是？",
+    "o": [
+     "six thirty",
+     "six o’clock",
+     "thirty six",
+     "six fifty"
+    ],
+    "a": 0,
+    "ex": "小時在前，分鐘在後。"
+   },
+   {
+    "t": "mc",
+    "q": "8:15 的英文是？",
+    "o": [
+     "eight fifteen",
+     "eight fifty",
+     "fifteen eight",
+     "eight o’clock"
+    ],
+    "a": 0,
+    "ex": "fifteen 是 15，fifty 是 50，要分清楚。"
+   },
+   {
+    "t": "mc",
+    "q": "9:45 的英文是？",
+    "o": [
+     "nine forty-five",
+     "nine fifteen",
+     "nine fourteen",
+     "fourteen nine"
+    ],
+    "a": 0,
+    "ex": "forty 是 40，forty-five 是 45。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪一個字是 40？",
+    "o": [
+     "forty",
+     "fourteen",
+     "four",
+     "fourth"
+    ],
+    "a": 0,
+    "ex": "forty 是 40，fourteen 是 14。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪一個字是 15？",
+    "o": [
+     "fifteen",
+     "fifty",
+     "five",
+     "fifth"
+    ],
+    "a": 0,
+    "ex": "fifteen 是 15，fifty 是 50。"
+   },
+   {
+    "t": "mc",
+    "q": "What time is it? — It’s ___. （5:00）",
+    "o": [
+     "five o’clock",
+     "five thirty",
+     "fifty",
+     "fifteen"
+    ],
+    "a": 0,
+    "ex": "整點用 o’clock。"
+   },
+   {
+    "t": "mc",
+    "q": "Listen! 是什麼意思？",
+    "o": [
+     "聽！",
+     "看！",
+     "說！",
+     "走！"
+    ],
+    "a": 0,
+    "ex": "listen 是聽。"
+   },
+   {
+    "t": "mc",
+    "q": "老師稱讚你時說 Great! 是什麼意思？",
+    "o": [
+     "太棒了！",
+     "小心！",
+     "不要！",
+     "請坐！"
+    ],
+    "a": 0,
+    "ex": "Great! 表示很棒。"
+   },
+   {
+    "t": "mc",
+    "q": "字母 i 在 big 裡的發音，和下列哪個字的 i 一樣？",
+    "o": [
+     "sit",
+     "bike",
+     "kite",
+     "five"
+    ],
+    "a": 0,
+    "ex": "big、sit 的 i 是短音 /ɪ/；bike、kite、five 的 i_e 是長音 /aɪ/。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪個字的 i_e 念長音 /aɪ/？",
+    "o": [
+     "bike",
+     "big",
+     "sit",
+     "pig"
+    ],
+    "a": 0,
+    "ex": "bike 有 i_e，i 念長音。"
+   },
+   {
+    "t": "order",
+    "zh": "現在幾點？",
+    "w": [
+     "What",
+     "time",
+     "is",
+     "it"
+    ],
+    "ex": "問時間：What time is it?"
+   },
+   {
+    "t": "order",
+    "zh": "現在是十二點整。",
+    "w": [
+     "It’s",
+     "twelve",
+     "o’clock"
+    ],
+    "ex": "整點：It’s ＋ 數字 o’clock。"
+   },
+   {
+    "t": "order",
+    "zh": "現在是十二點三十分。",
+    "w": [
+     "It’s",
+     "twelve",
+     "thirty"
+    ],
+    "ex": "小時在前，分鐘在後。"
+   }
+  ]
+ },
+ {
+  "id": "w5",
+  "grade": 4,
+  "name": "Unit 3 Be Honest 文具",
+  "tag": "康軒 Wonder World 3・依課本目次編寫",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "「書」的英文是？",
+    "o": [
+     "book",
+     "ruler",
+     "pencil",
+     "pen"
+    ],
+    "a": 0,
+    "say": "book",
+    "ex": "書 的英文是 book。"
+   },
+   {
+    "t": "mc",
+    "q": "book 的中文是？",
+    "o": [
+     "書",
+     "白板筆／彩色筆",
+     "鉛筆",
+     "橡皮擦"
+    ],
+    "a": 0,
+    "say": "book",
+    "ex": "book 就是「書」。"
+   },
+   {
+    "t": "mc",
+    "q": "「橡皮擦」的英文是？",
+    "o": [
+     "eraser",
+     "marker",
+     "pen",
+     "book"
+    ],
+    "a": 0,
+    "say": "eraser",
+    "ex": "橡皮擦 的英文是 eraser。"
+   },
+   {
+    "t": "mc",
+    "q": "eraser 的中文是？",
+    "o": [
+     "橡皮擦",
+     "尺",
+     "白板筆／彩色筆",
+     "原子筆"
+    ],
+    "a": 0,
+    "say": "eraser",
+    "ex": "eraser 就是「橡皮擦」。"
+   },
+   {
+    "t": "mc",
+    "q": "「白板筆／彩色筆」的英文是？",
+    "o": [
+     "marker",
+     "eraser",
+     "ruler",
+     "pen"
+    ],
+    "a": 0,
+    "say": "marker",
+    "ex": "白板筆／彩色筆 的英文是 marker。"
+   },
+   {
+    "t": "mc",
+    "q": "marker 的中文是？",
+    "o": [
+     "白板筆／彩色筆",
+     "尺",
+     "橡皮擦",
+     "原子筆"
+    ],
+    "a": 0,
+    "say": "marker",
+    "ex": "marker 就是「白板筆／彩色筆」。"
+   },
+   {
+    "t": "mc",
+    "q": "「原子筆」的英文是？",
+    "o": [
+     "pen",
+     "pencil",
+     "ruler",
+     "marker"
+    ],
+    "a": 0,
+    "say": "pen",
+    "ex": "原子筆 的英文是 pen。"
+   },
+   {
+    "t": "mc",
+    "q": "pen 的中文是？",
+    "o": [
+     "原子筆",
+     "書",
+     "鉛筆",
+     "尺"
+    ],
+    "a": 0,
+    "say": "pen",
+    "ex": "pen 就是「原子筆」。"
+   },
+   {
+    "t": "mc",
+    "q": "「鉛筆」的英文是？",
+    "o": [
+     "pencil",
+     "book",
+     "ruler",
+     "pen"
+    ],
+    "a": 0,
+    "say": "pencil",
+    "ex": "鉛筆 的英文是 pencil。"
+   },
+   {
+    "t": "mc",
+    "q": "pencil 的中文是？",
+    "o": [
+     "鉛筆",
+     "尺",
+     "白板筆／彩色筆",
+     "書"
+    ],
+    "a": 0,
+    "say": "pencil",
+    "ex": "pencil 就是「鉛筆」。"
+   },
+   {
+    "t": "mc",
+    "q": "「尺」的英文是？",
+    "o": [
+     "ruler",
+     "pen",
+     "marker",
+     "eraser"
+    ],
+    "a": 0,
+    "say": "ruler",
+    "ex": "尺 的英文是 ruler。"
+   },
+   {
+    "t": "mc",
+    "q": "ruler 的中文是？",
+    "o": [
+     "尺",
+     "鉛筆",
+     "原子筆",
+     "橡皮擦"
+    ],
+    "a": 0,
+    "say": "ruler",
+    "ex": "ruler 就是「尺」。"
+   },
+   {
+    "t": "mc",
+    "q": "Is this your pencil? 是什麼意思？",
+    "o": [
+     "這是你的鉛筆嗎？",
+     "那是我的鉛筆。",
+     "這是一隻筆。",
+     "你有一枝鉛筆。"
+    ],
+    "a": 0,
+    "ex": "Is this your...? 用來問「這是你的……嗎」。"
+   },
+   {
+    "t": "mc",
+    "q": "Is this your pencil? — Yes, ___.",
+    "o": [
+     "it is",
+     "it not",
+     "I am",
+     "you are"
+    ],
+    "a": 0,
+    "ex": "肯定回答：Yes, it is."
+   },
+   {
+    "t": "mc",
+    "q": "Is this your ruler? — No, ___.",
+    "o": [
+     "it’s not",
+     "it is",
+     "I am",
+     "you are"
+    ],
+    "a": 0,
+    "ex": "否定回答：No, it’s not."
+   },
+   {
+    "t": "mc",
+    "q": "Is this your eraser? — Yes, it ___.",
+    "o": [
+     "is",
+     "are",
+     "not",
+     "am"
+    ],
+    "a": 0,
+    "ex": "Is this...? 的肯定回答是 Yes, it is."
+   },
+   {
+    "t": "mc",
+    "q": "Is this your book? 的肯定回答是？",
+    "o": [
+     "Yes, it is.",
+     "Yes, I am.",
+     "Yes, it’s not.",
+     "No, it is."
+    ],
+    "a": 0,
+    "ex": "問 Is this...? 就用 it is 或 it’s not 回答。"
+   },
+   {
+    "t": "mc",
+    "q": "Is this your pen? 的否定回答是？",
+    "o": [
+     "No, it’s not.",
+     "No, it is.",
+     "Yes, it’s not.",
+     "No, I’m not."
+    ],
+    "a": 0,
+    "ex": "否定回答是 No, it’s not."
+   },
+   {
+    "t": "mc",
+    "q": "What happened? 是什麼意思？",
+    "o": [
+     "發生什麼事了？",
+     "現在幾點？",
+     "天氣怎麼樣？",
+     "這是什麼？"
+    ],
+    "a": 0,
+    "ex": "What happened? 用來問發生了什麼事。"
+   },
+   {
+    "t": "mc",
+    "q": "朋友幫你撿起東西，你說 Nice! 是想表達什麼？",
+    "o": [
+     "很棒、很好",
+     "糟糕",
+     "對不起",
+     "再見"
+    ],
+    "a": 0,
+    "ex": "Nice! 表示讚賞。"
+   },
+   {
+    "t": "mc",
+    "q": "用來擦掉鉛筆字的是？",
+    "o": [
+     "eraser",
+     "ruler",
+     "marker",
+     "book"
+    ],
+    "a": 0,
+    "ex": "eraser 是橡皮擦。"
+   },
+   {
+    "t": "mc",
+    "q": "用來量長度、畫直線的是？",
+    "o": [
+     "ruler",
+     "eraser",
+     "pencil",
+     "pen"
+    ],
+    "a": 0,
+    "ex": "ruler 是尺。"
+   },
+   {
+    "t": "mc",
+    "q": "字母 o 在 box 裡的發音，和下列哪個字的 o 一樣？",
+    "o": [
+     "dog",
+     "note",
+     "nose",
+     "home"
+    ],
+    "a": 0,
+    "ex": "box、dog 的 o 是短音 /ɑ/；note、nose、home 的 o_e 是長音 /oʊ/。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪個字的 o_e 念長音 /oʊ/？",
+    "o": [
+     "home",
+     "box",
+     "dog",
+     "hot"
+    ],
+    "a": 0,
+    "ex": "home 有 o_e，o 念長音。"
+   },
+   {
+    "t": "mc",
+    "q": "Be Honest 的意思是？",
+    "o": [
+     "要誠實",
+     "要安靜",
+     "要小心",
+     "要整齊"
+    ],
+    "a": 0,
+    "ex": "honest 是誠實的。"
+   },
+   {
+    "t": "order",
+    "zh": "這是你的橡皮擦嗎？",
+    "w": [
+     "Is",
+     "this",
+     "your",
+     "eraser"
+    ],
+    "ex": "Is this your...? 是問句。"
+   },
+   {
+    "t": "order",
+    "zh": "是的，它是。",
+    "w": [
+     "Yes",
+     "it",
+     "is"
+    ],
+    "ex": "肯定回答：Yes, it is."
+   },
+   {
+    "t": "order",
+    "zh": "不，它不是。",
+    "w": [
+     "No",
+     "it’s",
+     "not"
+    ],
+    "ex": "否定回答：No, it’s not."
+   }
+  ]
+ },
+ {
+  "id": "w6",
+  "grade": 4,
+  "name": "Unit 4 Earthquake Drill 位置",
+  "tag": "康軒 Wonder World 3・依課本目次編寫",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "「在……裡面」的英文是？",
+    "o": [
+     "in",
+     "desk",
+     "under",
+     "box"
+    ],
+    "a": 0,
+    "say": "in",
+    "ex": "在……裡面 的英文是 in。"
+   },
+   {
+    "t": "mc",
+    "q": "in 的中文是？",
+    "o": [
+     "在……裡面",
+     "在……上面",
+     "在……下面",
+     "書桌"
+    ],
+    "a": 0,
+    "say": "in",
+    "ex": "in 就是「在……裡面」。"
+   },
+   {
+    "t": "mc",
+    "q": "「在……上面」的英文是？",
+    "o": [
+     "on",
+     "chair",
+     "in",
+     "under"
+    ],
+    "a": 0,
+    "say": "on",
+    "ex": "在……上面 的英文是 on。"
+   },
+   {
+    "t": "mc",
+    "q": "on 的中文是？",
+    "o": [
+     "在……上面",
+     "在……下面",
+     "書桌",
+     "盒子；箱子"
+    ],
+    "a": 0,
+    "say": "on",
+    "ex": "on 就是「在……上面」。"
+   },
+   {
+    "t": "mc",
+    "q": "「在……下面」的英文是？",
+    "o": [
+     "under",
+     "in",
+     "desk",
+     "on"
+    ],
+    "a": 0,
+    "say": "under",
+    "ex": "在……下面 的英文是 under。"
+   },
+   {
+    "t": "mc",
+    "q": "under 的中文是？",
+    "o": [
+     "在……下面",
+     "椅子",
+     "書桌",
+     "在……裡面"
+    ],
+    "a": 0,
+    "say": "under",
+    "ex": "under 就是「在……下面」。"
+   },
+   {
+    "t": "mc",
+    "q": "「盒子；箱子」的英文是？",
+    "o": [
+     "box",
+     "in",
+     "desk",
+     "chair"
+    ],
+    "a": 0,
+    "say": "box",
+    "ex": "盒子；箱子 的英文是 box。"
+   },
+   {
+    "t": "mc",
+    "q": "box 的中文是？",
+    "o": [
+     "盒子；箱子",
+     "在……下面",
+     "書桌",
+     "椅子"
+    ],
+    "a": 0,
+    "say": "box",
+    "ex": "box 就是「盒子；箱子」。"
+   },
+   {
+    "t": "mc",
+    "q": "「椅子」的英文是？",
+    "o": [
+     "chair",
+     "desk",
+     "on",
+     "in"
+    ],
+    "a": 0,
+    "say": "chair",
+    "ex": "椅子 的英文是 chair。"
+   },
+   {
+    "t": "mc",
+    "q": "chair 的中文是？",
+    "o": [
+     "椅子",
+     "在……下面",
+     "在……上面",
+     "盒子；箱子"
+    ],
+    "a": 0,
+    "say": "chair",
+    "ex": "chair 就是「椅子」。"
+   },
+   {
+    "t": "mc",
+    "q": "「書桌」的英文是？",
+    "o": [
+     "desk",
+     "under",
+     "on",
+     "chair"
+    ],
+    "a": 0,
+    "say": "desk",
+    "ex": "書桌 的英文是 desk。"
+   },
+   {
+    "t": "mc",
+    "q": "desk 的中文是？",
+    "o": [
+     "書桌",
+     "在……裡面",
+     "椅子",
+     "在……上面"
+    ],
+    "a": 0,
+    "say": "desk",
+    "ex": "desk 就是「書桌」。"
+   },
+   {
+    "t": "mc",
+    "q": "Where’s the eraser? 是什麼意思？",
+    "o": [
+     "橡皮擦在哪裡？",
+     "橡皮擦是誰的？",
+     "這是橡皮擦嗎？",
+     "橡皮擦多少錢？"
+    ],
+    "a": 0,
+    "ex": "Where’s... 用來問東西在哪裡。"
+   },
+   {
+    "t": "mc",
+    "q": "Where’s the eraser? — It’s ___ the chair. （在椅子下面）",
+    "o": [
+     "under",
+     "on",
+     "in",
+     "desk"
+    ],
+    "a": 0,
+    "ex": "under 是在……下面。"
+   },
+   {
+    "t": "mc",
+    "q": "Where’s the pen? — It’s ___ the desk. （在桌上）",
+    "o": [
+     "on",
+     "in",
+     "under",
+     "box"
+    ],
+    "a": 0,
+    "ex": "on 是在……上面。"
+   },
+   {
+    "t": "mc",
+    "q": "Where’s the ruler? — It’s ___ the box. （在盒子裡）",
+    "o": [
+     "in",
+     "on",
+     "under",
+     "chair"
+    ],
+    "a": 0,
+    "ex": "in 是在……裡面。"
+   },
+   {
+    "t": "mc",
+    "q": "The book is ___ the desk. （書在桌子下面）",
+    "o": [
+     "under",
+     "on",
+     "in",
+     "at"
+    ],
+    "a": 0,
+    "ex": "under 是在……下面。"
+   },
+   {
+    "t": "mc",
+    "q": "The cat is ___ the box. （貓在箱子裡面）",
+    "o": [
+     "in",
+     "on",
+     "under",
+     "of"
+    ],
+    "a": 0,
+    "ex": "in 是在……裡面。"
+   },
+   {
+    "t": "mc",
+    "q": "The cup is ___ the table. （杯子在桌上）",
+    "o": [
+     "on",
+     "in",
+     "under",
+     "to"
+    ],
+    "a": 0,
+    "ex": "on 是在……上面。"
+   },
+   {
+    "t": "mc",
+    "q": "Where’s the pencil? — It’s ___ the desk.",
+    "o": [
+     "on",
      "a",
-     "student"
+     "at the",
+     "to"
     ],
-    "ex": "I am a ＋ 單數名詞。"
+    "a": 0,
+    "ex": "回答位置用介系詞 ＋ the ＋ 名詞。"
+   },
+   {
+    "t": "mc",
+    "q": "Watch out! 是什麼意思？",
+    "o": [
+     "小心！",
+     "快跑！",
+     "加油！",
+     "安靜！"
+    ],
+    "a": 0,
+    "ex": "watch out 是提醒對方小心。"
+   },
+   {
+    "t": "mc",
+    "q": "Give me a hand, please. 是什麼意思？",
+    "o": [
+     "請幫我一下。",
+     "請給我一隻手。",
+     "請握我的手。",
+     "請拍手。"
+    ],
+    "a": 0,
+    "ex": "give me a hand 是請別人幫忙。"
+   },
+   {
+    "t": "mc",
+    "q": "地震時，我們要躲在哪裡？",
+    "o": [
+     "在桌子下面",
+     "在窗戶旁邊",
+     "在電梯裡",
+     "在樓梯上"
+    ],
+    "a": 0,
+    "ex": "Earthquake Drill 是地震演習，要躲在堅固的桌子下面保護頭部。"
+   },
+   {
+    "t": "mc",
+    "q": "Earthquake Drill 的意思是？",
+    "o": [
+     "地震演習",
+     "地震新聞",
+     "地震故事",
+     "地震工具"
+    ],
+    "a": 0,
+    "ex": "drill 是演習。"
+   },
+   {
+    "t": "mc",
+    "q": "字母 u 在 cup 裡的發音，和下列哪個字的 u 一樣？",
+    "o": [
+     "bus",
+     "cute",
+     "use",
+     "cube"
+    ],
+    "a": 0,
+    "ex": "cup、bus 的 u 是短音 /ʌ/；cute、use、cube 的 u_e 是長音 /ju/。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪個字的 u_e 念長音 /ju/？",
+    "o": [
+     "cute",
+     "cup",
+     "bus",
+     "sun"
+    ],
+    "a": 0,
+    "ex": "cute 有 u_e，u 念長音。"
    },
    {
     "t": "order",
-    "zh": "他有一隻貓。",
+    "zh": "橡皮擦在哪裡？",
     "w": [
-     "He",
-     "has",
-     "a",
-     "cat"
+     "Where’s",
+     "the",
+     "eraser"
     ],
-    "ex": "He 是第三人稱單數，動詞用 has。"
+    "ex": "Where’s the...? 問東西在哪裡。"
    },
    {
     "t": "order",
-    "zh": "你會游泳嗎？",
+    "zh": "它在椅子下面。",
     "w": [
-     "Can",
-     "you",
-     "swim"
+     "It’s",
+     "under",
+     "the",
+     "chair"
     ],
-    "ex": "Can 放句首組成問句。"
+    "ex": "It’s ＋ 介系詞 ＋ the ＋ 名詞。"
+   },
+   {
+    "t": "order",
+    "zh": "書在桌子上。",
+    "w": [
+     "The",
+     "book",
+     "is",
+     "on",
+     "the",
+     "desk"
+    ],
+    "ex": "on 是在……上面。"
+   }
+  ]
+ },
+ {
+  "id": "w7",
+  "grade": 4,
+  "name": "Culture 萬聖節 Halloween",
+  "tag": "康軒 Wonder World 3・依課本目次編寫",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "「鬼」的英文是？",
+    "o": [
+     "ghost",
+     "vampire",
+     "witch",
+     "mummy"
+    ],
+    "a": 0,
+    "say": "ghost",
+    "ex": "鬼 的英文是 ghost。"
+   },
+   {
+    "t": "mc",
+    "q": "ghost 的中文是？",
+    "o": [
+     "鬼",
+     "南瓜燈",
+     "女巫",
+     "吸血鬼"
+    ],
+    "a": 0,
+    "say": "ghost",
+    "ex": "ghost 就是「鬼」。"
+   },
+   {
+    "t": "mc",
+    "q": "「南瓜燈」的英文是？",
+    "o": [
+     "jack-o’-lantern",
+     "witch",
+     "ghost",
+     "mummy"
+    ],
+    "a": 0,
+    "say": "jack-o’-lantern",
+    "ex": "南瓜燈 的英文是 jack-o’-lantern。"
+   },
+   {
+    "t": "mc",
+    "q": "jack-o’-lantern 的中文是？",
+    "o": [
+     "南瓜燈",
+     "吸血鬼",
+     "鬼",
+     "女巫"
+    ],
+    "a": 0,
+    "say": "jack-o’-lantern",
+    "ex": "jack-o’-lantern 就是「南瓜燈」。"
+   },
+   {
+    "t": "mc",
+    "q": "「木乃伊」的英文是？",
+    "o": [
+     "mummy",
+     "ghost",
+     "jack-o’-lantern",
+     "vampire"
+    ],
+    "a": 0,
+    "say": "mummy",
+    "ex": "木乃伊 的英文是 mummy。"
+   },
+   {
+    "t": "mc",
+    "q": "mummy 的中文是？",
+    "o": [
+     "木乃伊",
+     "鬼",
+     "吸血鬼",
+     "女巫"
+    ],
+    "a": 0,
+    "say": "mummy",
+    "ex": "mummy 就是「木乃伊」。"
+   },
+   {
+    "t": "mc",
+    "q": "「吸血鬼」的英文是？",
+    "o": [
+     "vampire",
+     "mummy",
+     "jack-o’-lantern",
+     "ghost"
+    ],
+    "a": 0,
+    "say": "vampire",
+    "ex": "吸血鬼 的英文是 vampire。"
+   },
+   {
+    "t": "mc",
+    "q": "vampire 的中文是？",
+    "o": [
+     "吸血鬼",
+     "女巫",
+     "鬼",
+     "南瓜燈"
+    ],
+    "a": 0,
+    "say": "vampire",
+    "ex": "vampire 就是「吸血鬼」。"
+   },
+   {
+    "t": "mc",
+    "q": "「女巫」的英文是？",
+    "o": [
+     "witch",
+     "ghost",
+     "jack-o’-lantern",
+     "vampire"
+    ],
+    "a": 0,
+    "say": "witch",
+    "ex": "女巫 的英文是 witch。"
+   },
+   {
+    "t": "mc",
+    "q": "witch 的中文是？",
+    "o": [
+     "女巫",
+     "吸血鬼",
+     "南瓜燈",
+     "鬼"
+    ],
+    "a": 0,
+    "say": "witch",
+    "ex": "witch 就是「女巫」。"
+   },
+   {
+    "t": "mc",
+    "q": "Happy Halloween! 是什麼意思？",
+    "o": [
+     "萬聖節快樂！",
+     "聖誕快樂！",
+     "生日快樂！",
+     "新年快樂！"
+    ],
+    "a": 0,
+    "ex": "Halloween 是萬聖節。"
+   },
+   {
+    "t": "mc",
+    "q": "Halloween 是什麼節日？",
+    "o": [
+     "萬聖節",
+     "聖誕節",
+     "端午節",
+     "中秋節"
+    ],
+    "a": 0,
+    "ex": "Halloween 是十月三十一日的萬聖節。"
+   },
+   {
+    "t": "mc",
+    "q": "萬聖節常見的南瓜燈，英文是？",
+    "o": [
+     "jack-o’-lantern",
+     "witch",
+     "mummy",
+     "ghost"
+    ],
+    "a": 0,
+    "ex": "jack-o’-lantern 是用南瓜雕刻成的燈。"
+   },
+   {
+    "t": "mc",
+    "q": "用繃帶包起來的怪物是？",
+    "o": [
+     "mummy",
+     "ghost",
+     "witch",
+     "vampire"
+    ],
+    "a": 0,
+    "ex": "mummy 是木乃伊。"
+   },
+   {
+    "t": "mc",
+    "q": "騎著掃帚、戴尖帽子的是？",
+    "o": [
+     "a witch",
+     "a ghost",
+     "a mummy",
+     "a vampire"
+    ],
+    "a": 0,
+    "ex": "witch 是女巫。"
+   },
+   {
+    "t": "mc",
+    "q": "a ghost 的 a 要不要改成 an？",
+    "o": [
+     "不用，因為 ghost 不是母音開頭",
+     "要，改成 an",
+     "要，改成 the",
+     "要，改成 some"
+    ],
+    "a": 0,
+    "ex": "ghost 以子音 /g/ 開頭，前面用 a。"
    }
   ]
  }
