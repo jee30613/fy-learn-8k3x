@@ -1,0 +1,82 @@
+import os
+H=os.path.dirname(os.path.abspath(__file__))
+import os as _o;_o.makedirs(H+'/../build',exist_ok=True)
+import base64
+old=open(H+'/base-math-farm.html',encoding='utf8').read()
+a=old.index('const KEY=');b=old.index('function nav()')
+logic=old[a:b]
+def rep(s,x,y):
+    assert x in s,x
+    return s.replace(x,y,1)
+logic=rep(logic,'S.cur=S.cur%n;S.growth[S.cur]++;','S.cur=S.cur%n;Q.plot=S.cur;Q.harv=0;S.growth[S.cur]++;')
+logic=rep(logic,'const g=bonus();S.coins+=g;Q.earned+=g;Q.msg="資源 +"+g;','const g=gain(bonus());LG=g;S.coins+=g;Q.earned+=g;Q.msg=g?"資源 +"+g:"今天的金幣領滿了，但答對還是有進步！";')
+logic=rep(logic,'const h=S.tech.irr?10:5;S.coins+=h;','const h=gain(S.tech.irr?10:5);S.coins+=h;')
+logic=rep(logic,'S.growth[S.cur]=0;','S.growth[S.cur]=0;Q.harv=h||-1;')
+logic=rep(logic,'Q.msg+="，🍍 收成 +"+h','Q.msg+=(h?"，🍍 收成 +"+h:"，🍍 收成了")+(()=>{const ex=farmExtras();if(ex.sum){S.coins+=ex.sum;Q.earned+=ex.sum;Q.harv+=ex.sum}return ex.txt})()')
+logic=rep(logic,' save();render();\n}\nfunction flag','afterAns("m:"+it.type,ok);save();render();if(ok)Scene.water(Q.plot,Q.harv);\n}\nfunction flag')
+logic=rep(logic,'flags:[],sessions:0}','flags:[],sessions:0,shop:null,qstat:{},ustat:{}}')
+logic=rep(logic,'function start(){Q={i:0,','function start(subj){Q={subj:subj||"math",i:0,')
+logic=rep(logic,'const t=pickType();Q.item=gen(t,lvOf(t));Q.cur="";Q.done=false;Q.i++;screen="quiz";render();',
+ 'Q.cur="";Q.done=false;Q.i++;if(Q.subj==="en"){Q.item=genEn();Scene.customer()}else{const t=pickType();Q.item=gen(t,lvOf(t))}screen="quiz";render();')
+logic=rep(logic,'{id:"irr",ic:"💧",name:"灌溉渠",cost:60,desc:"每次收成的獎勵加倍"}',
+ '{id:"irr",ic:"💧",name:"灌溉渠",cost:60,desc:"每次收成的獎勵加倍"},\n {id:"sign",ic:"🪧",name:"小店招牌",cost:20,desc:"小店每位客人多付 1 資源"},\n {id:"tables",ic:"🪑",name:"桌子裝飾",cost:40,desc:"桌上擺小花瓶，小店每位客人再多付 1 資源"},\n {id:"plant",ic:"🪴",name:"店內盆栽",cost:15,desc:"【小店】店裡擺上盆栽"},\n {id:"lamp",ic:"💡",name:"店內路燈",cost:20,desc:"【小店】牆邊加上路燈"},\n {id:"rug",ic:"🟥",name:"櫃台地毯",cost:25,desc:"【小店】櫃台前鋪上地毯"}')
+for a2,b2 in [('desc:"每答對一題，多得 1 資源"','desc:"【農場】每答對一題，多得 1 資源"'),('desc:"多開 2 塊田"','desc:"【農場】多開 2 塊田"'),('desc:"每答對一題，再多得 1 資源"','desc:"【農場】每答對一題，再多得 1 資源"'),('desc:"每次收成的獎勵加倍"','desc:"【農場】每次收成的獎勵加倍"'),('desc:"小店每位客人多付 1 資源"','desc:"【小店】每位客人多付 1 資源"'),('desc:"桌上擺小花瓶，小店每位客人再多付 1 資源"','desc:"【小店】桌上擺小花瓶，每位客人再多付 1 資源"')]:
+    logic=rep(logic,a2,b2)
+logic=rep(logic,' {id:"add",name:"加法",w:2},{id:"sub",name:"減法",w:2},{id:"mul",name:"乘除",w:2},\n {id:"mix",name:"混合運算",w:2},{id:"abs",name:"絕對值",w:1.5},{id:"app",name:"情境題",w:.7}',
+ """ {id:"num",u:"1-1",name:"數線與大小",w:2},{id:"abs",u:"1-1",name:"絕對值",w:1.5},{id:"opp",u:"1-1",name:"相反數",w:1.2},
+ {id:"add",u:"1-2",name:"整數加法",w:2},{id:"sub",u:"1-2",name:"整數減法",w:2},{id:"asm",u:"1-2",name:"加減混合",w:2},
+ {id:"mul",u:"1-3",name:"乘除",w:2},{id:"mix",u:"1-3",name:"四則運算",w:2},{id:"app",u:"1-3",name:"情境題",w:.7},
+ {id:"pow",u:"1-4",name:"乘方",w:2},{id:"sci",u:"1-4",name:"科學記號",w:2},
+ {id:"fac",u:"2-1",name:"因數與倍數",w:2},{id:"pf",u:"2-1",name:"質數與質因數",w:2},
+ {id:"gcd",u:"2-2",name:"最大公因數",w:2},{id:"lcm",u:"2-2",name:"最小公倍數",w:2},
+ {id:"fr",u:"2-3",name:"分數四則",w:3},{id:"pl",u:"2-4",name:"指數律",w:3},
+ {id:"alg",u:"3-1",name:"代數式化簡",w:3},{id:"eq",u:"3-2",name:"一元一次方程式",w:3},{id:"eqa",u:"3-3",name:"方程式應用",w:3},
+ {id:"cop",u:"2-1",name:"互質",w:1.5},{id:"pfc",u:"2-1",name:"因數個數",w:1.5},{id:"div",u:"2-1",name:"倍數判別",w:1.5},
+ {id:"mset",u:"2-2",name:"分裝與倍數個數",w:1.5},{id:"lap",u:"2-2",name:"公倍數應用",w:2},
+ {id:"cmp",u:"2-3",name:"分數比大小",w:1.5},{id:"pcmp",u:"2-4",name:"指數比較",w:2},
+ {id:"exp",u:"3-1",name:"列代數式",w:2},{id:"jdg",u:"3-2",name:"方程式判斷與檢驗",w:1.5},{id:"axm",u:"3-2",name:"等量公理",w:1},{id:"mk",u:"3-2",name:"求未知常數",w:1.5},
+ {id:"dis",u:"3-3",name:"折扣與利潤",w:2}""")
+logic=rep(logic,'function submit(){','function submit(val){')
+logic=rep(logic,'if(Q.done||!Q.cur||Q.cur==="-")return;\n const v=parseInt(Q.cur,10),it=Q.item,ok=v===it.ans;','const it=Q.item;if(Q.done||(!it.opts&&(!Q.cur||Q.cur==="-")))return;\n const v=parseInt(Q.cur,10),ok=it.opts?val===it.ansS:v===it.ans;')
+BOOT=open(H+'/boot.js',encoding='utf8').read()
+logic=rep(logic,'const TYPES=[','var TYPES;const TYPES7=[')
+logic=rep(logic,'try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}',BOOT)
+logic=rep(logic,'const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};','')
+logic=rep(logic,'Q.cur.replace("-","").length<4','Q.cur.replace("-","").length<8')
+logic=rep(logic,'function reset(){if(confirm("確定要清除所有進度嗎？")){S=fresh();save();go("home")}}','function reset(){ask("確定要清除目前這位玩家的所有進度嗎？",()=>{S=fresh();save();go("home")})}')
+logic=rep(logic,'function gen(t,lv){','function gen7(t,lv){')
+logic=rep(logic,'S.sessions++;const t=today();','S.sessions++;const t=today();if(Q&&Q.ok>=9){const w=wkWeek();w.perf=1;goalCheck()}')
+logic=rep(logic,'const nPlots=()=>S.tech.plot?6:4;','const nPlots=()=>[4,6,6,6][((S.farm&&S.farm.lv)||1)-1];')
+t=open(H+'/tpl.html',encoding='utf8').read()
+t=rep(t,'/*LOGIC*/',logic)
+t=rep(t,'let FI,DI,cv,ctx,speck=[];','let FI,DI,CI,cv,ctx,speck=[];')
+t=rep(t,'[FI,DI]=await Promise.all([loadImg(IMGS.farm),loadImg(IMGS.dg)]);','[FI,DI,CI]=await Promise.all([loadImg(IMGS.farm),loadImg(IMGS.dg),loadImg(IMGS.ct)]);')
+t=rep(t,' step(){\n  const f=this.f,T=performance.now()/1000;',' drawFarm(){\n  const f=this.f,T=performance.now()/1000;this.syncAn();')
+t=rep(t,'  const act=[];\n  DECOR.forEach(','  const act=[];\n  this.farmDeco(T,false,act);\n  DECOR.forEach(')
+t=rep(t,'  ctx.fillStyle="#74B65B";speck.forEach(s=>ctx.fillRect(s[0],s[1],2,1));\n  const n=nPlots();','  this.applyLayout();this.farmGround(T);\n  const n=nPlots();')
+t=rep(t,'const DECOR=[[2,0,15],[30,2,27],[56,0,39],[84,1,27],[104,0,15],[132,2,39],[144,0,83],[4,94,96],[20,96,98],[124,94,97],[142,96,83]];','const DECOR=[];')
+t=rep(t,'  act.push([30,()=>this.tile(DI,84,128,16+Math.sin(T*2)*1)]);\n','')
+t=rep(t,'this.pop(j.p,"🍍 收成 +"+j.h)','this.pop(j.p,j.h>0?"🍍 收成 +"+j.h:"🍍 收成")')
+t=rep(t,'this.pop(j.p,"+"+bonus())','this.pop(j.p,LG===0?"今日已滿":"+"+(LG==null?bonus():LG))')
+t=rep(t,' an:[{id:121,x:30,y:18,tx:30,ty:18,z:[8,92,14,28]},{id:120,x:100,y:92,tx:100,ty:92,z:[40,100,86,104]},{id:122,x:60,y:98,tx:60,ty:98,z:[30,90,100,106]}],',' an:[],')
+t=rep(t,'this.an.forEach(a=>act.push([a.y+16,()=>this.tile(FI,a.id,','this.an.forEach(a=>a.pet?act.push([a.y+16,()=>this.pet(a,T)]):act.push([a.y+16,()=>this.tile(FI,a.id,')
+NEWM=open(H+'/newscene.js',encoding='utf8').read()
+t=rep(t,"  act.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());\n  requestAnimationFrame(()=>this.step());\n }\n};","  act.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());\n },\n"+NEWM+"\n};")
+i=t.index('/* ---------- 畫面 ---------- */');j=t.index('</script>')
+UI=open(H+'/newui.js',encoding='utf8').read()
+t=t[:i]+UI+"\n"+t[j:]
+t=rep(t,'.item .t{flex:1}','.item .t{flex:1}\n.card{display:block;width:100%;padding:0;overflow:hidden;text-align:left;margin:0 0 16px;position:relative;font-weight:500}\n.card canvas{width:100%;display:block;image-rendering:pixelated;border-bottom:3px solid var(--edge);aspect-ratio:160/72;background:#84C669}\n.card .cap{padding:8px 12px 10px;background:var(--panel)}\n.card .cap b{display:block;font-size:19px;font-weight:900}\n.card .cap span{display:block;font-size:13px;color:var(--sub);line-height:1.5}\n.card .bd{right:10px;top:8px}\n.card:disabled{opacity:1}\n\n#plates{position:absolute;inset:0;pointer-events:none}\n.plate{position:absolute;transform:translate(-50%,-50%);font-size:15px;line-height:1}\n.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}\n.dish{background:var(--panel);border:3px solid var(--edge);border-radius:8px;box-shadow:0 3px 0 var(--edge);padding:6px 2px;text-align:center;font-size:12px;line-height:1.35;font-weight:700}\n.dish b{display:block;font-size:24px;line-height:1.2}\n.dish.lock{opacity:.5;font-weight:500;display:flex;flex-direction:column;justify-content:center}\n.units{display:grid;gap:8px}\n.units button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 14px;min-height:56px}\n.units button.sel{background:var(--go)}\n.choices.one{grid-template-columns:1fr}\n\nbody{background-image:radial-gradient(rgba(60,120,50,.35) 2px,transparent 2px);background-size:22px 22px}\n.panel{box-shadow:0 4px 0 var(--edge),inset 0 0 0 3px #ffffff40}\n.chip{display:inline-flex;align-items:center;box-shadow:0 3px 0 var(--edge)}\n.coin{display:inline-block;width:14px;height:14px;border-radius:50%;background:#F2B33D;border:2px solid #3B2A2D;margin-right:5px;box-shadow:inset -2px -2px 0 #D18C1F}\nbutton.main{box-shadow:inset 0 4px 0 #ffffff55,inset 0 -4px 0 #00000022,0 4px 0 var(--edge)}\n.who .t{background:#ffffff66;border:3px solid var(--edge);border-radius:8px;padding:6px 10px}\n.nav{background:linear-gradient(#7B5842,#5A3F30);border-top:4px solid var(--edge);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}\n.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;max-width:150px;background:#9B7860;color:#F7E2B8;font-size:14px;padding:4px 6px;box-shadow:inset 0 3px 0 #ffffff30,0 4px 0 #0007}\n.nav button.on{background:var(--go);color:#2B1F20;transform:translateY(-5px);box-shadow:inset 0 3px 0 #ffffff66,0 6px 0 #0007}\n#zones{position:absolute;inset:0;pointer-events:none}\n#zones .zone{pointer-events:auto}\n.zone{border-radius:14px}\n.zl{font-size:12.5px;line-height:20px;padding:0 7px;box-shadow:0 2px 0 var(--edge)}\n.zone:disabled .zl{opacity:.85}\n\n.zone{position:absolute;background:transparent;border:0;box-shadow:none;min-height:0;padding:0;border-radius:12px}\n.zone:active{transform:none;box-shadow:none;background:#fff3}\n.zl{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);background:var(--panel);border:3px solid var(--edge);border-radius:8px;padding:0 8px;font-size:13px;line-height:22px;white-space:nowrap;font-weight:900}\n.bd{position:absolute;right:2px;top:-4px;background:var(--bad);color:#fff;border:3px solid var(--edge);border-radius:50%;width:26px;height:26px;line-height:20px;text-align:center;font-size:14px;animation:bump 1s infinite}\n@keyframes bump{50%{transform:translateY(-4px)}}\n.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.choices button{min-height:64px;font-size:20px;line-height:1.3}\n.lt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}\n.lt button{min-width:52px;min-height:52px;font-size:20px;padding:0 10px}')
+t=rep(t,'</style>','#stage{position:relative}.nav .aunav{flex:0 0 64px;padding:0 4px}.nav .auic{display:block;font-size:24px;line-height:32px}#aubtn{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:3px solid var(--edge);background:rgba(247,226,184,.88);font-size:17px;line-height:1;padding:0;min-height:0;z-index:5;cursor:pointer}</style>')
+t=rep(t,'</style>','.item .eic{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:34px;flex:none}</style>')
+t=rep(t,'</style>','.units.u2{grid-template-columns:1fr 1fr}.units.u2 button{min-height:50px;padding:6px 10px}.units.u2 .sub{display:none}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px;font-size:.9em}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}</style>')
+t=rep(t,'</style>','.inp{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px solid var(--edge);border-radius:8px;background:#fff;color:#3B2A2D;margin-top:4px}\n.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:4px}\n.avs button{min-height:56px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden}\n.avs button.sel{background:var(--go)}\n.chip.pf{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;font-size:15px}\n'+'</style>')
+t=rep(t,'<canvas id="cv" width="160" height="112"></canvas>','<canvas id="cv" width="160" height="112"></canvas><div id="zones"></div><div id="plates"></div>')
+def uri(p):return 'data:image/png;base64,'+base64.b64encode(open(p,'rb').read()).decode()
+t=rep(t,'__FARM__',uri(H+'/tiles/farm/Tilemap/tilemap_packed.png'))
+t=rep(t,'__DG__',uri(H+'/tiles/dungeon/Tilemap/tilemap_packed.png'))
+t=rep(t,'__CT__',uri(H+'/tiles/city/Tilemap/tilemap_packed.png'))
+t=t.replace("用資源研發，讓村莊成長。農場和小店共用資源。","用金幣買東西，讓村莊更好。農場和小店共用金幣。")
+for x,y in [("科技樹","商城"),("已研發","已購買"),("研發","購買"),("資源","金幣"),("\"科技\"","\"商城\""),("🔧 科技","🛒 商城")]:
+    t=t.replace(x,y)
+open(H+'/../build/island.html','w',encoding='utf8').write(t)
+print(len(t))

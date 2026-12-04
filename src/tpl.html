@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>知識村</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#84C669;--edge:#3B2A2D;--panel:#F7E2B8;--ink:#3B2A2D;--sub:#7A5C4A;--btn:#fff3d6;--go:#84C669;--bad:#C2493D;--badbg:#F6C9BF;--okbg:#CDEBB8;--bar:#E5A66B;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2E4A2F;--edge:#120C0D;--panel:#4A3A38;--ink:#F7E2B8;--sub:#CBB08F;--btn:#5E4A46;--go:#5FA24A;--bad:#F08C84;--badbg:#5A2E2A;--okbg:#2F4F2C;--bar:#B9824E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2E4A2F;--edge:#120C0D;--panel:#4A3A38;--ink:#F7E2B8;--sub:#CBB08F;--btn:#5E4A46;--go:#5FA24A;--bad:#F08C84;--badbg:#5A2E2A;--okbg:#2F4F2C;--bar:#B9824E;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:17px;line-height:1.55}
+#app{max-width:520px;margin:0 auto;padding:12px 12px 92px}
+h1{font-size:24px;font-weight:900;margin:0}
+h2{font-size:19px;margin:16px 0 8px}
+.sub{color:var(--sub);font-size:14px;margin:0}
+.panel{background:var(--panel);border:3px solid var(--edge);border-radius:8px;box-shadow:0 4px 0 var(--edge);padding:12px;margin:10px 0 14px}
+.hud{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.chip{background:var(--panel);border:3px solid var(--edge);border-radius:8px;padding:0 10px;font-weight:900;font-size:15px;line-height:28px}
+#stage{position:relative;width:100%;aspect-ratio:160/112;border:3px solid var(--edge);border-radius:8px;box-shadow:0 4px 0 var(--edge);overflow:hidden;margin-bottom:12px;background:var(--bg)}
+#cv{width:100%;height:100%;display:block;image-rendering:pixelated}
+.pop{position:absolute;transform:translate(-50%,0);font-weight:900;font-size:17px;color:#fff;text-shadow:-1px 0 var(--edge),1px 0 var(--edge),0 -1px var(--edge),0 1px var(--edge),0 2px var(--edge);animation:up 1.3s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes up{to{transform:translate(-50%,-34px);opacity:0}}
+.spw{display:inline-block;flex:none;overflow:hidden}
+.sp{display:block;width:16px;height:16px;transform-origin:0 0;image-rendering:pixelated;background-repeat:no-repeat}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--btn);border:3px solid var(--edge);border-radius:8px;box-shadow:0 4px 0 var(--edge);min-height:52px;padding:0 16px;font-weight:900}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.45}
+button.main{background:var(--go);width:100%;font-size:19px}
+button.link{background:none;border:0;box-shadow:none;min-height:40px;font-weight:500;text-decoration:underline;color:var(--sub);padding:0 8px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--edge)}
+.nav button{flex:1;max-width:160px;min-height:44px;box-shadow:0 3px 0 #0006}
+.nav button.on{background:var(--go)}
+.who{display:flex;gap:10px;align-items:center}
+.who .t{flex:1}
+.bar{height:14px;background:var(--btn);border:3px solid var(--edge);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--bar)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.q{font-size:30px;font-weight:900;text-align:center;letter-spacing:.03em;line-height:1.4;padding:6px 0}
+.q.txt{font-size:19px;text-align:left;letter-spacing:0}
+.ans{text-align:center;font-size:34px;font-weight:900;min-height:56px;border-bottom:4px solid var(--edge);margin:4px 28px 12px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{font-size:24px;min-height:56px}
+.fb{border:3px solid var(--edge);border-radius:8px;padding:10px 12px;margin:0 0 12px;display:flex;gap:10px;align-items:flex-start}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.big{font-size:52px;font-weight:900;text-align:center;line-height:1.2}
+.item{display:flex;gap:12px;align-items:center}
+.item .t{flex:1}
+</style>
+</head>
+<body>
+<div id="app"><div id="hud"></div><div id="stage"><canvas id="cv" width="160" height="112"></canvas></div><div id="ui"></div></div>
+<script>
+const IMGS={farm:"__FARM__",dg:"__DG__",ct:"__CT__"};
+for(const k in IMGS)document.documentElement.style.setProperty("--"+k,"url("+IMGS[k]+")");
+/*LOGIC*/
+
+const sp=(sh,i,s)=>'<span class="spw" style="width:'+16*s+'px;height:'+16*s+'px"><i class="sp" style="background-image:var(--'+sh+');background-position:-'+(i%12)*16+'px -'+Math.floor(i/12)*16+'px;transform:scale('+s+')"></i></span>';
+const wiz=()=>sp("dg",84,3);
+
+/* ---------- 場景 ---------- */
+const CROPS=[[4,5,6,8],[16,17,18,20],[28,29,30,32],[40,41,42,44],[52,53,54,56],[64,65,66,68]];
+const PX=[16,64,112,16,64,112],PY=[32,32,32,64,64,64],HOME=[72,92];
+const DECOR=[[2,0,15],[30,2,27],[56,0,39],[84,1,27],[104,0,15],[132,2,39],[144,0,83],[4,94,96],[20,96,98],[124,94,97],[142,96,83]];
+let FI,DI,cv,ctx,speck=[];
+const Scene={
+ dg:[0,0,0,0,0,0],flash:[0,0,0,0,0,0],q:[],job:null,cheer:0,
+ f:{x:HOME[0],y:HOME[1],flip:false,st:"idle",t:0},
+ an:[{id:121,x:30,y:18,tx:30,ty:18,z:[8,92,14,28]},{id:120,x:100,y:92,tx:100,ty:92,z:[40,100,86,104]},{id:122,x:60,y:98,tx:60,ty:98,z:[30,90,100,106]}],
+ sync(){this.dg=S.growth.slice()},
+ water(p,h){this.q.push({p,h});if(!this.job)this.nextJob()},
+ nextJob(){const j=this.q.shift();this.job=j||null;if(j){this.f.st="walk";this.f.tx=PX[j.p];this.f.ty=PY[j.p]+(j.p<3?16:17)}},
+ pop(p,txt){const d=document.createElement("div");d.className="pop";d.textContent=txt;d.style.left=(PX[p]+8)/1.6+"%";d.style.top=PY[p]/1.12+"%";$("#stage").appendChild(d);setTimeout(()=>d.remove(),1300)},
+ tile(im,i,x,y,flip){const sx=(i%12)*16,sy=Math.floor(i/12)*16;x=Math.round(x);y=Math.round(y);
+  if(flip){ctx.save();ctx.translate(x+16,y);ctx.scale(-1,1);ctx.drawImage(im,sx,sy,16,16,0,0,16,16);ctx.restore()}else ctx.drawImage(im,sx,sy,16,16,x,y,16,16)},
+ step(){
+  const f=this.f,T=performance.now()/1000;
+  if(f.st==="walk"||f.st==="back"){
+   const tx=f.st==="walk"?f.tx:HOME[0],ty=f.st==="walk"?f.ty:HOME[1],dx=tx-f.x,dy=ty-f.y,d=Math.hypot(dx,dy);
+   if(d<1.6){f.x=tx;f.y=ty;f.t=0;if(f.st==="walk")f.st="water";else{f.st="idle";if(this.q.length)this.nextJob();else this.job=null}}
+   else{f.x+=dx/d*1.5;f.y+=dy/d*1.5;if(Math.abs(dx)>1)f.flip=dx<0}
+  }else if(f.st==="water"){
+   f.t++;
+   if(f.t===30){const j=this.job;if(j.h){this.flash[j.p]=34;this.dg[j.p]=0;this.pop(j.p,"🍍 收成 +"+j.h)}else{this.dg[j.p]=S.growth[j.p];this.pop(j.p,"+"+bonus())}}
+   if(f.t>46)f.st="back";
+  }
+  this.an.forEach((a,i)=>{
+   if(Math.hypot(a.tx-a.x,a.ty-a.y)<1){if(Math.random()<.01){a.tx=a.z[0]+Math.random()*(a.z[2]-a.z[0]);a.ty=a.z[1]+Math.random()*(a.z[3]-a.z[1])}}
+   else{const dx=a.tx-a.x,dy=a.ty-a.y,d=Math.hypot(dx,dy);a.x+=dx/d*.25;a.y+=dy/d*.25;a.flip=dx<0}
+  });
+  ctx.fillStyle="#84C669";ctx.fillRect(0,0,160,112);
+  ctx.fillStyle="#74B65B";speck.forEach(s=>ctx.fillRect(s[0],s[1],2,1));
+  const n=nPlots();
+  for(let i=0;i<6;i++){
+   if(i>=n){ctx.globalAlpha=.35;this.tile(FI,0,PX[i],PY[i]);ctx.globalAlpha=1;continue}
+   this.tile(FI,0,PX[i],PY[i]);
+   const g=this.flash[i]>0?3:Math.min(this.dg[i],2);if(this.flash[i]>0)this.flash[i]--;
+   this.tile(FI,CROPS[i][g],PX[i],PY[i]);
+  }
+  const act=[];
+  DECOR.forEach(d=>act.push([d[1]+16,()=>this.tile(FI,d[2],d[0],d[1])]));
+  act.push([30,()=>this.tile(DI,84,128,16+Math.sin(T*2)*1)]);
+  this.an.forEach(a=>act.push([a.y+16,()=>this.tile(FI,a.id,a.x,a.y+Math.abs(Math.sin(T*6+a.x))*(Math.hypot(a.tx-a.x,a.ty-a.y)>1?-1.5:0),a.flip)]));
+  act.push([f.y+16,()=>{
+   const moving=f.st==="walk"||f.st==="back";let by=moving?-Math.abs(Math.sin(T*14))*2:Math.sin(T*3)*.5;
+   if(this.cheer>0){by=-Math.abs(Math.sin(T*9))*7;this.cheer--}
+   this.tile(FI,109,f.x,f.y+by,f.flip);
+   if(f.st==="water")this.tile(FI,84,f.x+(f.flip?-9:9),f.y-8+Math.sin(f.t*.5)*2,f.flip);
+  }]);
+  act.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
+  requestAnimationFrame(()=>this.step());
+ }
+};
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(i);i.src=src})}
+const css=n=>(getComputedStyle(document.documentElement).getPropertyValue(n).match(/data:image\/png;base64,[A-Za-z0-9+\/=]+/)||[""])[0];
+(async()=>{
+ cv=$("#cv");ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
+ let s=7;for(let i=0;i<46;i++){s=(s*9301+49297)%233280;speck.push([s%158,Math.floor(s/233280*110+(s%7))%112])}
+ [FI,DI]=await Promise.all([loadImg(IMGS.farm),loadImg(IMGS.dg)]);
+ Scene.sync();Scene.step();
+})();
+
+/* ---------- 畫面 ---------- */
+const bubble=(txt)=>'<div class="panel who">'+wiz()+'<div class="t">'+txt+'</div></div>';
+function hud(){
+ if(screen==="quiz"){$("#hud").innerHTML='<div class="row" style="margin-bottom:8px"><span class="chip">第 '+Q.i+' / 10 題</span><button class="link" onclick="if(confirm(\'要離開這回練習嗎？\')){go(\'home\')}">離開</button></div><div class="bar" style="margin-bottom:10px"><i style="width:'+(Q.i-1+(Q.done?1:0))*10+'%"></i></div>';return}
+ const st=screen==="home"||screen==="result";
+ $("#hud").innerHTML=(st?'':'')+'<div class="hud"><span class="chip">🪙 '+S.coins+'</span><span class="chip">🔥 連續 '+(S.last===today()||S.last===yest()?S.streak:0)+' 天</span><span class="chip">✔ 答對 '+S.total+'</span></div>';
+}
+function nav(){return '<div class="nav">'+[["home","🌾 農場"],["tech","🔧 科技"],["weak","📊 弱項"]].map(x=>'<button class="'+(screen===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>').join("")+'</div>'}
+const weakest=()=>{let b=null,r=0;TYPES.forEach(t=>{const s=S.stats[t.id];if(s&&s.a>=3){const e=(s.a-s.c)/s.a;if(e>r&&e>=.3){r=e;b=t.name}}});return b};
+
+const V={
+ home(){
+  const done=S.last===today(),w=weakest();
+  return bubble(w?"我發現你在「"+w+"」比較容易錯，今天多練一點吧！":done?"今天的任務完成了！想多練一回也可以。":"早安！今天的任務是 10 題，讓田地長大吧。")+
+   '<button class="main" onclick="start()">開始練習（10 題）</button>'+nav();
+ },
+ quiz(){
+  const it=Q.item,nm=Object.fromEntries(TYPES.map(t=>[t.id,t.name]));
+  let h='<div class="panel"><div class="sub">'+nm[it.type]+' · 第 '+it.lv+' 級</div><div class="q'+(it.txt?" txt":"")+'">'+it.q+'</div></div>';
+  if(!Q.done){
+   h+='<div class="ans">'+(Q.cur===""?"　":Q.cur==="-"?"−":N(parseInt(Q.cur,10)))+'</div><div class="pad">';
+   for(let k=1;k<=9;k++)h+='<button onclick="key(\''+k+'\')">'+k+'</button>';
+   h+='<button onclick="key(\'n\')">＋／−</button><button onclick="key(\'0\')">0</button><button onclick="key(\'b\')">⌫</button><button class="main" style="grid-column:1/-1" onclick="submit()">送出答案</button></div>';
+  }else{
+   h+=Q.ok_?'<div class="fb ok"><div><b>答對了！</b> '+Q.msg+'</div></div>':
+    '<div class="fb no">'+wiz()+'<div><b>正確答案是 '+N(it.ans)+'</b><div style="margin-top:4px">'+it.steps+'</div></div></div>';
+   h+='<button class="main" onclick="next()">'+(Q.i>=10?"看結果":"下一題")+'</button><div style="text-align:center;margin-top:8px">'+(Q.flagged?'<span class="sub">已標記，請家長檢查這題</span>':'<button class="link" onclick="flag()">這題怪怪的</button>')+'</div>';
+  }
+  return h;
+ },
+ result(){
+  const m=Q.ok>=9?"太厲害了！":Q.ok>=6?"不錯喔，繼續保持！":"沒關係，錯的題型我會再讓你多練幾次。";
+  return '<div class="panel"><div class="big">'+Q.ok+' / 10</div><p class="sub" style="text-align:center">本回得到資源 '+Q.earned+'，連續 '+S.streak+' 天</p></div>'+bubble(m)+
+   '<button class="main" onclick="go(\'home\')">回農場</button><div style="text-align:center;margin-top:10px"><button onclick="start()">再練一回</button></div>';
+ },
+ tech(){
+  const ic={axe:sp("farm",87,3),plot:sp("farm",0,3),wheel:sp("farm",73,3),irr:sp("farm",110,3)};
+  let h='<h1>科技樹</h1><p class="sub" style="margin-bottom:10px">用資源研發，讓村莊成長。</p>';
+  TECH.forEach(t=>{h+='<div class="panel item">'+ic[t.id]+'<div class="t"><b>'+t.name+'</b><div class="sub">'+t.desc+'</div></div>'+
+   (S.tech[t.id]?'<span class="chip">已研發</span>':'<button '+(S.coins<t.cost?"disabled":"")+' onclick="buy(\''+t.id+'\')">🪙 '+t.cost+'</button>')+'</div>'});
+  return h+nav();
+ },
+ weak(){
+  let h='<h1>本週弱項</h1><p class="sub" style="margin-bottom:10px">正確率越低的題型，出現得越頻繁。</p>';
+  TYPES.forEach(t=>{const s=S.stats[t.id],r=s&&s.a?Math.round(s.c/s.a*100):null;
+   h+='<div class="panel"><div class="row"><b>'+t.name+'</b><span class="sub">第 '+lvOf(t.id)+' 級 · '+(s?s.a:0)+' 題</span></div><div class="bar" style="margin:8px 0 4px"><i style="width:'+(r||0)+'%"></i></div><div class="sub">'+(r===null?"還沒練習":"正確率 "+r+"%")+'</div></div>'});
+  if(S.flags.length)h+='<h2>被標記的題目</h2><div class="panel">'+S.flags.slice(-8).map(f=>'<div>'+f.q+' <span class="sub">'+f.t+'</span></div>').join("")+'</div>';
+  return h+'<div style="text-align:center"><button class="link" onclick="reset()">清除所有進度</button></div>'+nav();
+ }
+};
+function render(){
+ const showStage=screen==="home"||screen==="quiz"||screen==="result";
+ $("#stage").style.display=showStage?"block":"none";
+ if(screen==="home"||screen==="tech")Scene.sync();
+ if(screen==="result")Scene.cheer=120;
+ hud();$("#ui").innerHTML=V[screen]();window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>
