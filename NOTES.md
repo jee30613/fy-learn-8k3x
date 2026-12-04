@@ -5,6 +5,7 @@
 - 姊姊：國一 豐陽國中（國語翰林／英文康軒／數學康軒／社會翰林／自然南一）
 - 弟弟：國小四上 土牛國小（國語翰林／數學康軒／社會南一／自然康軒；英文版本未確認，暫猜何嘉仁，書帶回家再確認）
 - 網址：https://jee30613.github.io/fy-learn-8k3x/ （GitHub Pages，main 分支，根目錄 index.html）
+- 試玩版（尚未上線的新功能先放這裡，與正式版共用同一份進度）：…/fy-learn-8k3x/preview/
 - 兩個孩子各自檔案，進度存在各自手機 localStorage，不同步。網址與進度必須永遠保持不變。
 
 ## 家長的硬性規則
@@ -44,3 +45,9 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 ## 已知小問題
 - 小圍欄（L3/L4）動物偶爾重疊；寵物靠近農夫時可能重疊。
 - 自然題庫在 src/banks/*.json（格式：單元物件 {id,grade,subj,name,tag,qs:[{t:"mc",q,o,a,ex}]}），檢查用 node src/tools/checkbank.js 與 lenflag.js；尚未接入遊戲（等打怪示意圖通過）。
+
+## 自然洞穴・打怪（試玩中）
+- 程式：src/cave.js（build.py 嵌入 newui.js 結尾前）。題庫 src/banks/sci*.json 依年級載入。
+- 30 層＝5 關×（5 小怪＋1 Boss）；每場 10 題（Boss 12 題）；答對攻擊、答錯扣愛心、盾牌可擋；愛心歸零有一次救援題；藥水每場治療 1 瓶。
+- 金幣走 gain()（每日上限）。狀態存在 S.cave。
+- 預覽：preview/index.html（build 後手動複製並加 noindex）。確認沒問題再 python3 src/deploy.py 上線。
