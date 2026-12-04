@@ -67,7 +67,10 @@ UI=open(H+'/newui.js',encoding='utf8').read()
 import json,glob
 SCI={4:[],7:[]}
 for f in sorted(glob.glob(H+'/banks/sci*.json')):
-    for u in json.load(open(f,encoding='utf8')):SCI[u['grade']].append(u)
+    for u in json.load(open(f,encoding='utf8')):
+        ex=[x for x in SCI[u['grade']] if x['id']==u['id']]
+        if ex:ex[0]['qs'].extend(u['qs'])
+        else:SCI[u['grade']].append(u)
 CAVE=open(H+'/cave.js',encoding='utf8').read().replace('__SCIDATA__',json.dumps(SCI,ensure_ascii=False))
 k=UI.rindex('render();')
 UI=UI[:k]+CAVE+"\n"+UI[k:]

@@ -84,17 +84,17 @@ window.cvPick=function(i){if(!C||C.phase!=="ask")return;const q=curQ(),o=q.opts[
  [[S.qstat,q.id],[S.ustat,q.uid]].forEach(p=>{const s=p[0][p[1]]||(p[0][p[1]]={a:0,c:0});s.a++;if(ok)s.c++});
  try{const w=wkWeek();if(w.days.indexOf(today())<0)w.days.push(today());if(ok)w.ans++}catch(e){}
  const wasWeak=C.wasWeakNow;let fb={ok,q,pick:i};
- if(C.rescue){C.rescue=false;C.rescued=true;if(ok){S.total++;C.hearts=Math.ceil(C.maxH/2);fb.rescued=true;AU.sfx("level");C.anim={t:"heal",t0:performance.now()};C.res=null}else{C.res="lose";fb.lost=true;C.anim={t:"hurt",t0:performance.now(),blocked:false};AU.sfx("no")}
+ if(C.rescue){C.rescue=false;C.rescued=true;if(ok){S.total++;C.hearts=Math.ceil(C.maxH/2);fb.rescued=true;AU.sfx("cvheal");C.anim={t:"heal",t0:performance.now()};C.res=null}else{C.res="lose";fb.lost=true;C.anim={t:"hurt",t0:performance.now(),blocked:false};AU.sfx("cvno")}
   C.fb=fb;try{goalCheck()}catch(e){}save();cvPaint();return}
  if(ok){S.total++;C.hits++;const c=CV(),w=WPN[c.wpn],weakQ=C.weakMap&&C.weakMap[q.id];
   const comboBonus=Math.min(C.combo,5)*(c.wpn>=3?.15:.1);let mult=w.m*(1+comboBonus);
   if(weakQ){mult*=C.focus?2:1.5;fb.weak=true}
   let crit=false;if(c.wpn===4&&Math.random()<.25){mult*=1.5;crit=true}
   const dmg=Math.round(10*mult);C.hp=Math.max(0,C.hp-dmg);C.dmgSum+=dmg;C.combo++;if(C.combo>C.best)C.best=C.combo;
-  fb.dmg=dmg;fb.crit=crit;fb.combo=C.combo;C.anim={t:"atk",t0:performance.now(),dmg,crit,weak:!!weakQ,hit:false};AU.sfx("ok");
+  fb.dmg=dmg;fb.crit=crit;fb.combo=C.combo;C.anim={t:"atk",t0:performance.now(),dmg,crit,weak:!!weakQ,hit:false};AU.sfx("cvok");
   if(C.hp<=0){C.res="win"}}
  else{C.combo=0;C.miss.push(q);const c=CV(),sh=c.shd>=0?SHD[c.shd].p:0;let blocked=Math.random()<sh;if(!blocked){C.hearts=Math.max(0,C.hearts-1)}
-  fb.blocked=blocked;C.anim={t:"hurt",t0:performance.now(),blocked,hit:false};AU.sfx("no");
+  fb.blocked=blocked;C.anim={t:"hurt",t0:performance.now(),blocked,hit:false};AU.sfx(blocked?"cvblock":"cvno");
   if(C.hearts<=0){if(C.rescued)C.res="lose";else{C.needRescue=true}}}
  if(!C.res&&!C.needRescue&&!ok&&C.qi+1>=C.rq)C.res="fail";else if(!C.res&&ok&&C.qi+1>=C.rq)C.res="fail";
  C.fb=fb;try{goalCheck()}catch(e){}save();cvPaint()};
@@ -103,13 +103,14 @@ window.cvNext=function(){if(!C||C.phase!=="fb")return;
  if(C.needRescue){C.needRescue=false;C.rescue=true;C.phase="ask";C.fb=null;cvPaint();return}
  C.qi++;C.phase="ask";C.fb=null;cvPaint()};
 function cvFinish(){const c=CV(),I=C.I;const r=C.res;let coins=0,note="";
- if(r==="win"){c.wins++;const base=I.boss?30+6*I.th:8+2*I.f;coins=gain(base);S.coins+=coins;if(I.f>c.best){c.best=I.f;if(I.boss){c.medals++;C.medal=true}C.newBest=true}AU.sfx("level");if(coins<base)note="今天的金幣快領滿了"}
- else{const base=Math.min(3,C.hits);coins=gain(base);S.coins+=coins}
+ if(r==="win"){c.wins++;const base=I.boss?30+6*I.th:8+2*I.f;coins=gain(base);S.coins+=coins;if(I.f>c.best){c.best=I.f;if(I.boss){c.medals++;C.medal=true}C.newBest=true}AU.sfx("cvwin");if(coins<base)note="今天的金幣快領滿了"}
+ else{const base=Math.min(3,C.hits);coins=gain(base);S.coins+=coins;AU.sfx("cvlose")}
  C.coins=coins;C.note=note;C.phase="done";save();go("cvres")}
 window.cvPotion=function(id){if(!C||C.phase!=="ask"||C.rescue)return;const c=CV();if(!c.pot[id])return;
- if(id==="h"){if(C.healUsed||C.hearts>=C.maxH)return;C.healUsed=true;c.pot.h--;C.hearts=Math.min(C.maxH,C.hearts+2);C.anim={t:"heal",t0:performance.now()};AU.sfx("coin")}
- else{if(C.focus)return;C.focus=true;c.pot.f--;AU.sfx("coin")}
+ if(id==="h"){if(C.healUsed||C.hearts>=C.maxH)return;C.healUsed=true;c.pot.h--;C.hearts=Math.min(C.maxH,C.hearts+2);C.anim={t:"heal",t0:performance.now()};AU.sfx("cvheal")}
+ else{if(C.focus)return;C.focus=true;c.pot.f--;AU.sfx("cvheal")}
  save();cvPaint()};
+window.cvBossNow=()=>!!(C&&C.I&&C.I.boss);
 window.cvDbg=()=>({q:C&&curQ(),phase:C&&C.phase,C});
 window.cvQuit=function(){C=null;go("cvmap")};
 window.cvUnit=function(id){CV().unit=id;save();render()};
@@ -216,10 +217,10 @@ function drawFrame(now){if(!C||!cvEl)return;const g=cvEl.getContext("2d");g.imag
 }
 function coinBurst(){const I=C.I,now=performance.now();for(let i=0;i<16;i++)partsA.push({x:100,y:60,vx:(Math.random()-.5)*2,vy:-1-Math.random(),c:i%3?"#ffd24a":"#fff6b0",t0:now,life:900+Math.random()*400})}
 function popTxt(txt,x,y,css){const w=document.getElementById("cvfx");if(!w)return;const d=document.createElement("div");d.className="pop";d.textContent=txt;d.style.cssText="left:"+x+"%;top:"+y+"%;"+(css||"");w.appendChild(d);setTimeout(()=>d.remove(),1300)}
-function hitFx(A){AU.sfx("hit");const m=C.I.boss?58:66;popTxt("-"+A.dmg+(A.crit?" 暴擊!":""),m,36,"font-size:"+(A.crit?26:21)+"px;color:"+(A.crit?"#ffe27a":"#fff"));
+function hitFx(A){AU.sfx(A.crit?"cvcrit":"hit");const m=C.I.boss?58:66;popTxt("-"+A.dmg+(A.crit?" 暴擊!":""),m,36,"font-size:"+(A.crit?26:21)+"px;color:"+(A.crit?"#ffe27a":"#fff"));
  if(A.weak)popTxt("弱項加成！",44,24,"font-size:14px;color:#ffd24a");cvPlates()}
 function hurtFx(A){const w=document.getElementById("cvw");if(w){w.classList.remove("cvshake");void w.offsetWidth;w.classList.add("cvshake")}
- if(A.blocked){AU.sfx("coin");popTxt("擋住了！",24,38,"font-size:20px;color:#9fdcff")}else{AU.sfx("hurt");popTxt("-1 ❤️",24,38,"font-size:20px;color:#ff8a7a");const r=document.getElementById("cvred");if(r){r.classList.remove("on");void r.offsetWidth;r.classList.add("on")}}cvPlates()}
+ if(A.blocked){popTxt("擋住了！",24,38,"font-size:20px;color:#9fdcff")}else{popTxt("-1 ❤️",24,38,"font-size:20px;color:#ff8a7a");const r=document.getElementById("cvred");if(r){r.classList.remove("on");void r.offsetWidth;r.classList.add("on")}}cvPlates()}
 function loop(now){if(screen!=="cvfight"||!C){LOOP=0;return}drawFrame(now);LOOP=requestAnimationFrame(loop)}
 function hearts(n,m){return"❤️".repeat(n)+"🖤".repeat(Math.max(0,m-n))}
 function cvPlates(){const I=C.I,mp=document.getElementById("cvmp"),hp=document.getElementById("cvhp"),cb=document.getElementById("cvcb");
@@ -244,7 +245,7 @@ const imgIc=(idx,t,sz)=>'<img src="'+iconURL(idx,t)+'" style="width:'+sz+'px;hei
 function equipLine(){const c=CV();return'<div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">'+imgIc(WPN[c.wpn].ic,WPN[c.wpn].t,32)+"<span>"+WPN[c.wpn].n+"</span>"+(c.shd>=0?imgIc(SHD[c.shd].ic,SHD[c.shd].t,28)+"<span>"+SHD[c.shd].n+"</span>":"")+(c.hel>=0?imgIc(HEL[c.hel].ic,HEL[c.hel].t,28)+"<span>"+HEL[c.hel].n+"</span>":"")+"<span>❤️ "+maxHearts()+"</span><span>🧪 ×"+c.pot.h+"　🎯 ×"+c.pot.f+"</span></div>"}
 const unitName=()=>{const u=CV().unit;return u==="all"?"全部混合":u==="weak"?"只打弱項":(units().find(x=>x.id===u)||{name:"全部"}).name};
 V.cvmap=function(){const c=CV(),us=units();let h='<h1>🕳️ 自然洞穴</h1><p class="sub">答對攻擊怪物，答錯會被反擊。打贏就能往下一層！</p>';
- h+='<div class="panel">'+equipLine()+'<div class="row" style="margin-top:10px;gap:8px"><button onclick="go(\'tech\')" style="min-height:44px;flex:1">🛒 到商城買裝備</button><span class="chip">🏅 獎章 '+c.medals+" / 5</span></div></div>";
+ h+='<div class="panel">'+equipLine()+'<div class="row" style="margin-top:10px;gap:10px"><span class=\"chip\">🏅 獎章 '+c.medals+" / 5</span><span class=\"sub\">裝備請到下方「商城」購買</span></div></div>";
  h+='<h2>今天練哪個範圍？</h2><div class="panel"><select class="inp" onchange="cvUnit(this.value)" style="width:100%;font-size:16px">'+[{id:"all",name:"全部混合"},{id:"weak",name:"只打弱項（目前有 "+weakCount()+" 題）"}].concat(us.map(u=>{const s=S.ustat[u.id];return{id:u.id,name:u.name+(s&&s.a?"（正確率 "+Math.round(s.c/s.a*100)+"%）":"")}})).map(u=>'<option value="'+u.id+'"'+(c.unit===u.id?" selected":"")+">"+esc(u.name)+"</option>").join("")+"</select></div>";
  h+="<h2>選一層挑戰</h2>";
  TH.forEach((t,ti)=>{const first=ti*6+1,unlocked=c.best+1>=first,done=c.best>=first+5;
@@ -270,9 +271,21 @@ V.cvres=function(){if(!C)return"";const I=C.I,r=C.res,win=r==="win";let h='<h1>'
  h+=(win&&I.f<NF?'<button class="main" onclick="cvStart('+(I.f+1)+')">⚔️ 下一層</button>':"")+'<button class="main" style="margin-top:10px;background:var(--btn)" onclick="cvStart('+I.f+')">🔁 再戰這一層</button><button class="main" style="margin-top:10px;background:var(--btn)" onclick="go(\'cvmap\')">回洞穴地圖</button>';return h};
 // ---------- 樣式與音效 ----------
 const st=document.createElement("style");st.textContent=".cvwrap{position:relative;border:3px solid var(--edge);border-radius:8px;box-shadow:0 4px 0 var(--edge);overflow:hidden;background:#000}.cvwrap canvas{display:block;width:100%;image-rendering:pixelated}.cvp{position:absolute;background:#120c18e6;color:#f3e9d2;border:2px solid #5b4670;border-radius:8px;padding:3px 8px;font-size:12px;line-height:1.4;font-weight:700}.cvbar{height:9px;border-radius:5px;background:#3b2a3f;overflow:hidden;border:1px solid #000;margin:3px 0}.cvbar i{display:block;height:100%;background:linear-gradient(#ff7a6a,#c93b2e);transition:width .4s}.cvcb{position:absolute;left:8px;top:8px;font-weight:900;font-size:13px;color:#fff}.cvcb:not(:empty){background:#c2410ce6;border:2px solid #ffb44a;border-radius:16px;padding:2px 10px}.cvred{position:absolute;inset:0;background:#ff0000;opacity:0;pointer-events:none}.cvred.on{animation:cvr .5s}@keyframes cvr{0%{opacity:.35}100%{opacity:0}}.cvshake{animation:cvs .45s}@keyframes cvs{0%,100%{transform:none}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,-1px)}}.cvboss{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:44px;font-weight:900;color:#ff4a3a;letter-spacing:6px;text-shadow:0 0 14px #f00,0 3px 0 #000;animation:cvb 1.4s forwards;pointer-events:none}@keyframes cvb{0%{opacity:0;transform:scale(2)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}.cvdots{display:flex;gap:3px;flex:1}.cvdots i{flex:1;height:8px;border-radius:4px;background:var(--btn);border:2px solid var(--edge)}.cvdots i.on{background:var(--go)}.cvdots i.cur{background:#e8a93a}.cvq b{display:block;font-size:17px;line-height:1.5;margin-bottom:8px}.cvqh{font-size:13px;margin-bottom:4px;font-weight:900;color:var(--bad)}.cvtag{background:#e8a93a;color:#2b1c05;border-radius:6px;padding:1px 8px;font-size:12px}.choices button.cvok{background:var(--okbg);opacity:1}.choices button.cvno{background:var(--badbg);opacity:1}.choices button:disabled{opacity:.9}";document.head.appendChild(st);
-const _sfx=AU.sfx.bind(AU);AU.sfx=function(n){if(n==="hit"||n==="hurt"||n==="boss"){if(this.st.m<1||!this.init()||this.ctx.state!=="running")return;const t=this.ctx.currentTime+.01,m=this.f.bind(this);
-  if(n==="hit"){this.tone(m(64),t,.08,"square",.2,40);this.tone(m(52),t+.06,.14,"sawtooth",.16,30)}
-  else if(n==="hurt"){this.tone(110,t,.22,"sawtooth",.2,50)}
-  else{[48,48,45,43].forEach((x,i)=>this.tone(m(x),t+i*.16,.22,"sawtooth",.16))}return}
+const _sfx=AU.sfx.bind(AU);
+const CVS=["hit","hurt","boss","cvok","cvno","cvblock","cvheal","cvwin","cvlose","cvcrit"];
+AU.sfx=function(n){if(CVS.indexOf(n)>=0){if(this.st.m<1||!this.init()||this.ctx.state!=="running")return;const t=this.ctx.currentTime+.01,m=this.f.bind(this),T=(a,b,c,d,e,f)=>this.tone(a,b,c,d,e,f);
+  if(n==="hit"){T(m(64),t,.08,"square",.2,40);T(m(52),t+.06,.14,"sawtooth",.16,30)}
+  else if(n==="cvcrit"){T(m(88),t,.1,"square",.2,m(60));T(m(64),t+.05,.12,"sawtooth",.2,40);T(m(95),t+.1,.25,"triangle",.14)}
+  else if(n==="cvok"){T(1200,t,.12,"sawtooth",.1,200);T(m(60),t+.1,.1,"square",.14,m(48))}
+  else if(n==="hurt"||n==="cvno"){T(110,t,.24,"sawtooth",.2,50);T(70,t+.05,.2,"square",.14,40)}
+  else if(n==="cvblock"){T(m(76),t,.06,"square",.18);T(m(83),t+.05,.18,"triangle",.16)}
+  else if(n==="cvheal"){[67,71,74,79].forEach((x,i)=>T(m(x),t+i*.07,.2,"sine",.16))}
+  else if(n==="cvwin"){[60,64,67,72,67,72,76,79].forEach((x,i)=>T(m(x),t+i*.1,i===7?.6:.12,"square",.13));[48,55].forEach((x,i)=>T(m(x),t+i*.4,.4,"triangle",.12))}
+  else if(n==="cvlose"){[67,64,60,55].forEach((x,i)=>T(m(x),t+i*.16,.3,"sawtooth",.1))}
+  else if(n==="boss"){[45,45,43,40].forEach((x,i)=>T(m(x),t+i*.18,.3,"sawtooth",.18))}return}
  _sfx(n)};
+AU.TH.cave={bpm:76,mel:[69,0,72,0,76,0,72,0, 67,0,71,0,74,0,71,0, 65,0,69,0,72,0,69,0, 64,0,68,0,71,0,68,0],bass:[45,0,0,0,52,0,0,0, 43,0,0,0,50,0,0,0, 41,0,0,0,48,0,0,0, 40,0,0,0,47,0,0,0],mt:"triangle",mv:.08,bt:"sine",bv:.09,md:.5,bd:.6};
+AU.TH.fight={bpm:132,mel:[69,69,72,69,76,69,72,69, 67,67,71,67,74,67,71,67, 65,65,69,65,72,65,69,65, 64,64,68,64,71,68,71,0],bass:[45,45,45,45,45,45,45,45, 43,43,43,43,43,43,43,43, 41,41,41,41,41,41,41,41, 40,40,40,40,40,40,40,40],mt:"square",mv:.04,bt:"sawtooth",bv:.05,md:.14,bd:.14};
+AU.TH.boss={bpm:148,mel:[69,0,70,69,0,66,0,69, 65,0,66,65,0,62,0,65, 64,0,65,64,0,61,0,64, 63,64,66,0,64,63,0,0],bass:[33,33,0,33,33,0,33,0, 29,29,0,29,29,0,29,0, 28,28,0,28,28,0,28,0, 27,27,0,27,27,0,27,0],mt:"sawtooth",mv:.05,bt:"square",bv:.07,md:.13,bd:.12};
+const _want=AU.want.bind(AU);AU.want=function(){if(screen==="cvfight")return cvBossNow()?"boss":"fight";if(screen==="cvmap"||screen==="cvres")return"cave";return _want()};
 })();
