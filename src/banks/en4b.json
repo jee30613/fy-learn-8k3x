@@ -1,0 +1,1413 @@
+[
+ {
+  "id": "w2",
+  "grade": 4,
+  "name": "",
+  "tag": "",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "「十六」的英文，哪一個拼字正確？",
+    "o": [
+     "sixteen",
+     "siixteen",
+     "ssixteen",
+     "sixteenn"
+    ],
+    "a": 0,
+    "ex": "十六 的正確拼字是 sixteen。"
+   },
+   {
+    "t": "mc",
+    "q": "「十七」的英文，哪一個拼字正確？",
+    "o": [
+     "seventeen",
+     "seenteen",
+     "siventeen",
+     "seventein"
+    ],
+    "a": 0,
+    "ex": "十七 的正確拼字是 seventeen。"
+   },
+   {
+    "t": "mc",
+    "q": "「十八」的英文，哪一個拼字正確？",
+    "o": [
+     "eighteen",
+     "eoghteen",
+     "eigteen",
+     "uighteen"
+    ],
+    "a": 0,
+    "ex": "十八 的正確拼字是 eighteen。"
+   },
+   {
+    "t": "mc",
+    "q": "「十九」的英文，哪一個拼字正確？",
+    "o": [
+     "nineteen",
+     "neneteen",
+     "niniteen",
+     "nineteenn"
+    ],
+    "a": 0,
+    "ex": "十九 的正確拼字是 nineteen。"
+   },
+   {
+    "t": "mc",
+    "q": "「二十」的英文，哪一個拼字正確？",
+    "o": [
+     "twenty",
+     "twent",
+     "twety",
+     "twwenty"
+    ],
+    "a": 0,
+    "ex": "二十 的正確拼字是 twenty。"
+   },
+   {
+    "t": "mc",
+    "q": "「十四」的英文，哪一個拼字正確？",
+    "o": [
+     "fourteen",
+     "fourtoen",
+     "fourtien",
+     "fourrteen"
+    ],
+    "a": 0,
+    "ex": "十四 的正確拼字是 fourteen。"
+   },
+   {
+    "t": "mc",
+    "q": "「十五」的英文，哪一個拼字正確？",
+    "o": [
+     "fifteen",
+     "fifteenn",
+     "fifeten",
+     "fofteen"
+    ],
+    "a": 0,
+    "ex": "十五 的正確拼字是 fifteen。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "sixteen",
+     "fifteen",
+     "nineteen",
+     "twenty"
+    ],
+    "a": 0,
+    "say": "sixteen",
+    "ex": "你聽到的是 sixteen（十六）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "seventeen",
+     "nineteen",
+     "eighteen",
+     "twenty"
+    ],
+    "a": 0,
+    "say": "seventeen",
+    "ex": "你聽到的是 seventeen（十七）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "eighteen",
+     "nineteen",
+     "fifteen",
+     "seventeen"
+    ],
+    "a": 0,
+    "say": "eighteen",
+    "ex": "你聽到的是 eighteen（十八）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "nineteen",
+     "fourteen",
+     "seventeen",
+     "fifteen"
+    ],
+    "a": 0,
+    "say": "nineteen",
+    "ex": "你聽到的是 nineteen（十九）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "twenty",
+     "eighteen",
+     "nineteen",
+     "fifteen"
+    ],
+    "a": 0,
+    "say": "twenty",
+    "ex": "你聽到的是 twenty（二十）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "fourteen",
+     "fifteen",
+     "sixteen",
+     "nineteen"
+    ],
+    "a": 0,
+    "say": "fourteen",
+    "ex": "你聽到的是 fourteen（十四）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "fifteen",
+     "seventeen",
+     "twenty",
+     "nineteen"
+    ],
+    "a": 0,
+    "say": "fifteen",
+    "ex": "你聽到的是 fifteen（十五）。"
+   },
+   {
+    "t": "mc",
+    "q": "twelve 和 twenty 哪一個是 20？",
+    "o": [
+     "twenty",
+     "twelve",
+     "twelfth",
+     "twenty-two"
+    ],
+    "a": 0,
+    "ex": "twenty 是 20，twelve 是 12。"
+   },
+   {
+    "t": "mc",
+    "q": "thirteen 和 thirty 哪一個是 30？",
+    "o": [
+     "thirty",
+     "thirteen",
+     "thirty-one",
+     "three"
+    ],
+    "a": 0,
+    "ex": "thirty 是 30，thirteen 是 13。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪一個數字比 sixteen 大？",
+    "o": [
+     "seventeen",
+     "fifteen",
+     "fourteen",
+     "thirteen"
+    ],
+    "a": 0,
+    "ex": "16 之後是 17，seventeen。"
+   },
+   {
+    "t": "mc",
+    "q": "nineteen 的下一個數字是？",
+    "o": [
+     "twenty",
+     "eighteen",
+     "seventeen",
+     "twelve"
+    ],
+    "a": 0,
+    "ex": "19 的下一個是 20。"
+   },
+   {
+    "t": "mc",
+    "q": "eighteen 的前一個數字是？",
+    "o": [
+     "seventeen",
+     "nineteen",
+     "twenty",
+     "sixteen"
+    ],
+    "a": 0,
+    "ex": "18 的前一個是 17。"
+   },
+   {
+    "t": "mc",
+    "q": "十五加三是多少？",
+    "o": [
+     "eighteen",
+     "seventeen",
+     "nineteen",
+     "eight"
+    ],
+    "a": 0,
+    "ex": "15 + 3 = 18。"
+   },
+   {
+    "t": "mc",
+    "q": "二十減五是多少？",
+    "o": [
+     "fifteen",
+     "fifty",
+     "fourteen",
+     "sixteen"
+    ],
+    "a": 0,
+    "ex": "20 − 5 = 15。"
+   },
+   {
+    "t": "mc",
+    "q": "a_e 的 a 念長音，下列哪一個字有 a_e？",
+    "o": [
+     "cake",
+     "cat",
+     "bag",
+     "map"
+    ],
+    "a": 0,
+    "ex": "cake 的 a 加上字尾 e，念長音。"
+   }
+  ]
+ },
+ {
+  "id": "w3",
+  "grade": 4,
+  "name": "",
+  "tag": "",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "「多雲的」的英文，哪一個拼字正確？",
+    "o": [
+     "cloudy",
+     "clooudy",
+     "coludy",
+     "clloudy"
+    ],
+    "a": 0,
+    "ex": "多雲的 的正確拼字是 cloudy。"
+   },
+   {
+    "t": "mc",
+    "q": "「下雨的」的英文，哪一個拼字正確？",
+    "o": [
+     "rainy",
+     "raeny",
+     "riany",
+     "ruiny"
+    ],
+    "a": 0,
+    "ex": "下雨的 的正確拼字是 rainy。"
+   },
+   {
+    "t": "mc",
+    "q": "「晴朗的」的英文，哪一個拼字正確？",
+    "o": [
+     "sunny",
+     "suny",
+     "sunn",
+     "snny"
+    ],
+    "a": 0,
+    "ex": "晴朗的 的正確拼字是 sunny。"
+   },
+   {
+    "t": "mc",
+    "q": "「有風的」的英文，哪一個拼字正確？",
+    "o": [
+     "windy",
+     "wnidy",
+     "wwindy",
+     "indy"
+    ],
+    "a": 0,
+    "ex": "有風的 的正確拼字是 windy。"
+   },
+   {
+    "t": "mc",
+    "q": "「寒冷的」的英文，哪一個拼字正確？",
+    "o": [
+     "cold",
+     "coold",
+     "celd",
+     "cild"
+    ],
+    "a": 0,
+    "ex": "寒冷的 的正確拼字是 cold。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "cloudy",
+     "cold",
+     "hot",
+     "rainy"
+    ],
+    "a": 0,
+    "say": "cloudy",
+    "ex": "你聽到的是 cloudy（多雲的）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "rainy",
+     "cold",
+     "windy",
+     "sunny"
+    ],
+    "a": 0,
+    "say": "rainy",
+    "ex": "你聽到的是 rainy（下雨的）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "sunny",
+     "cold",
+     "hot",
+     "cloudy"
+    ],
+    "a": 0,
+    "say": "sunny",
+    "ex": "你聽到的是 sunny（晴朗的）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "windy",
+     "hot",
+     "sunny",
+     "cold"
+    ],
+    "a": 0,
+    "say": "windy",
+    "ex": "你聽到的是 windy（有風的）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "cold",
+     "sunny",
+     "windy",
+     "rainy"
+    ],
+    "a": 0,
+    "say": "cold",
+    "ex": "你聽到的是 cold（寒冷的）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "hot",
+     "windy",
+     "cloudy",
+     "rainy"
+    ],
+    "a": 0,
+    "say": "hot",
+    "ex": "你聽到的是 hot（炎熱的）。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s rainy. 我們應該帶什麼出門？",
+    "o": [
+     "an umbrella",
+     "a hat",
+     "sunglasses",
+     "a kite"
+    ],
+    "a": 0,
+    "ex": "下雨天要帶雨傘 umbrella。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s windy. 適合做什麼？",
+    "o": [
+     "fly a kite",
+     "swim",
+     "ski",
+     "sleep"
+    ],
+    "a": 0,
+    "ex": "風大的時候適合放風箏。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s cold. 我們會穿什麼？",
+    "o": [
+     "a coat",
+     "a T-shirt",
+     "shorts",
+     "sandals"
+    ],
+    "a": 0,
+    "ex": "天氣冷要穿外套。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s hot. 我們會想吃什麼？",
+    "o": [
+     "ice cream",
+     "hot soup",
+     "hot tea",
+     "a hot dog"
+    ],
+    "a": 0,
+    "ex": "天氣熱會想吃冰淇淋。"
+   },
+   {
+    "t": "mc",
+    "q": "sunny 的反義比較接近哪一個？",
+    "o": [
+     "rainy",
+     "hot",
+     "windy",
+     "sun"
+    ],
+    "a": 0,
+    "ex": "晴天 sunny 和雨天 rainy 是相反的天氣。"
+   },
+   {
+    "t": "mc",
+    "q": "How’s the weather? — ___ cloudy.",
+    "o": [
+     "It’s",
+     "It",
+     "Is",
+     "I’m"
+    ],
+    "a": 0,
+    "ex": "回答要說 It’s cloudy."
+   },
+   {
+    "t": "order",
+    "zh": "今天是多雲的。",
+    "w": [
+     "It’s",
+     "cloudy",
+     "today"
+    ],
+    "ex": "It’s ＋ 天氣形容詞。"
+   },
+   {
+    "t": "order",
+    "zh": "今天很冷。",
+    "w": [
+     "It’s",
+     "cold",
+     "today"
+    ],
+    "ex": "cold 是寒冷的。"
+   }
+  ]
+ },
+ {
+  "id": "w4",
+  "grade": 4,
+  "name": "",
+  "tag": "",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "「十五」的英文，哪一個拼字正確？",
+    "o": [
+     "fifteen",
+     "ffifteen",
+     "fifeen",
+     "fifteun"
+    ],
+    "a": 0,
+    "ex": "十五 的正確拼字是 fifteen。"
+   },
+   {
+    "t": "mc",
+    "q": "「二十」的英文，哪一個拼字正確？",
+    "o": [
+     "twenty",
+     "twent",
+     "twinty",
+     "tewnty"
+    ],
+    "a": 0,
+    "ex": "二十 的正確拼字是 twenty。"
+   },
+   {
+    "t": "mc",
+    "q": "「三十」的英文，哪一個拼字正確？",
+    "o": [
+     "thirty",
+     "thirtyy",
+     "tharty",
+     "thity"
+    ],
+    "a": 0,
+    "ex": "三十 的正確拼字是 thirty。"
+   },
+   {
+    "t": "mc",
+    "q": "「四十」的英文，哪一個拼字正確？",
+    "o": [
+     "forty",
+     "foryt",
+     "fortyy",
+     "ofrty"
+    ],
+    "a": 0,
+    "ex": "四十 的正確拼字是 forty。"
+   },
+   {
+    "t": "mc",
+    "q": "「五十」的英文，哪一個拼字正確？",
+    "o": [
+     "fifty",
+     "fufty",
+     "fiftty",
+     "fofty"
+    ],
+    "a": 0,
+    "ex": "五十 的正確拼字是 fifty。"
+   },
+   {
+    "t": "mc",
+    "q": "「十三」的英文，哪一個拼字正確？",
+    "o": [
+     "thirteen",
+     "thitreen",
+     "thirteun",
+     "thirteon"
+    ],
+    "a": 0,
+    "ex": "十三 的正確拼字是 thirteen。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "fifteen",
+     "fifty",
+     "thirty",
+     "twenty"
+    ],
+    "a": 0,
+    "say": "fifteen",
+    "ex": "你聽到的是 fifteen（十五）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "twenty",
+     "fifty",
+     "fifteen",
+     "thirty"
+    ],
+    "a": 0,
+    "say": "twenty",
+    "ex": "你聽到的是 twenty（二十）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "thirty",
+     "thirteen",
+     "fifty",
+     "twenty"
+    ],
+    "a": 0,
+    "say": "thirty",
+    "ex": "你聽到的是 thirty（三十）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "forty",
+     "thirty",
+     "thirteen",
+     "fifteen"
+    ],
+    "a": 0,
+    "say": "forty",
+    "ex": "你聽到的是 forty（四十）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "fifty",
+     "twenty",
+     "thirty",
+     "fifteen"
+    ],
+    "a": 0,
+    "say": "fifty",
+    "ex": "你聽到的是 fifty（五十）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "thirteen",
+     "fifty",
+     "thirty",
+     "forty"
+    ],
+    "a": 0,
+    "say": "thirteen",
+    "ex": "你聽到的是 thirteen（十三）。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s 4:15. 要怎麼說？",
+    "o": [
+     "It’s four fifteen.",
+     "It’s four fifty.",
+     "It’s fourteen five.",
+     "It’s four o’clock."
+    ],
+    "a": 0,
+    "ex": "小時在前，分鐘在後。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s 7:20. 要怎麼說？",
+    "o": [
+     "It’s seven twenty.",
+     "It’s seven twelve.",
+     "It’s twenty seven.",
+     "It’s seven o’clock."
+    ],
+    "a": 0,
+    "ex": "twenty 是 20。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s 10:50. 要怎麼說？",
+    "o": [
+     "It’s ten fifty.",
+     "It’s ten fifteen.",
+     "It’s fifty ten.",
+     "It’s ten o’clock."
+    ],
+    "a": 0,
+    "ex": "fifty 是 50。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s 2:25. 要怎麼說？",
+    "o": [
+     "It’s two twenty-five.",
+     "It’s two fifty-two.",
+     "It’s twenty-five two.",
+     "It’s two five."
+    ],
+    "a": 0,
+    "ex": "twenty-five 是 25。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪一句是在問時間？",
+    "o": [
+     "What time is it?",
+     "What color is it?",
+     "How’s the weather?",
+     "Where’s the book?"
+    ],
+    "a": 0,
+    "ex": "What time is it? 問現在幾點。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s eleven o’clock. 是幾點？",
+    "o": [
+     "11:00",
+     "11:30",
+     "10:00",
+     "1:00"
+    ],
+    "a": 0,
+    "ex": "o’clock 表示整點。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s five thirty. 是幾點？",
+    "o": [
+     "5:30",
+     "5:13",
+     "3:50",
+     "5:03"
+    ],
+    "a": 0,
+    "ex": "thirty 是 30 分。"
+   },
+   {
+    "t": "order",
+    "zh": "現在是五點整。",
+    "w": [
+     "It’s",
+     "five",
+     "o’clock"
+    ],
+    "ex": "整點用 o’clock。"
+   }
+  ]
+ },
+ {
+  "id": "w5",
+  "grade": 4,
+  "name": "",
+  "tag": "",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "「書」的英文，哪一個拼字正確？",
+    "o": [
+     "book",
+     "baok",
+     "boek",
+     "boo"
+    ],
+    "a": 0,
+    "ex": "書 的正確拼字是 book。"
+   },
+   {
+    "t": "mc",
+    "q": "「橡皮擦」的英文，哪一個拼字正確？",
+    "o": [
+     "eraser",
+     "reaser",
+     "erasor",
+     "eroser"
+    ],
+    "a": 0,
+    "ex": "橡皮擦 的正確拼字是 eraser。"
+   },
+   {
+    "t": "mc",
+    "q": "「彩色筆」的英文，哪一個拼字正確？",
+    "o": [
+     "marker",
+     "arker",
+     "amrker",
+     "mmarker"
+    ],
+    "a": 0,
+    "ex": "彩色筆 的正確拼字是 marker。"
+   },
+   {
+    "t": "mc",
+    "q": "「鉛筆」的英文，哪一個拼字正確？",
+    "o": [
+     "pencil",
+     "pencel",
+     "penci",
+     "penicl"
+    ],
+    "a": 0,
+    "ex": "鉛筆 的正確拼字是 pencil。"
+   },
+   {
+    "t": "mc",
+    "q": "「尺」的英文，哪一個拼字正確？",
+    "o": [
+     "ruler",
+     "rulerr",
+     "uler",
+     "raler"
+    ],
+    "a": 0,
+    "ex": "尺 的正確拼字是 ruler。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "book",
+     "eraser",
+     "pen",
+     "marker"
+    ],
+    "a": 0,
+    "say": "book",
+    "ex": "你聽到的是 book（書）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "eraser",
+     "pen",
+     "book",
+     "ruler"
+    ],
+    "a": 0,
+    "say": "eraser",
+    "ex": "你聽到的是 eraser（橡皮擦）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "marker",
+     "book",
+     "pencil",
+     "eraser"
+    ],
+    "a": 0,
+    "say": "marker",
+    "ex": "你聽到的是 marker（彩色筆）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "pen",
+     "eraser",
+     "book",
+     "marker"
+    ],
+    "a": 0,
+    "say": "pen",
+    "ex": "你聽到的是 pen（原子筆）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "pencil",
+     "marker",
+     "ruler",
+     "eraser"
+    ],
+    "a": 0,
+    "say": "pencil",
+    "ex": "你聽到的是 pencil（鉛筆）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "ruler",
+     "eraser",
+     "pencil",
+     "book"
+    ],
+    "a": 0,
+    "say": "ruler",
+    "ex": "你聽到的是 ruler（尺）。"
+   },
+   {
+    "t": "mc",
+    "q": "我要寫字，需要什麼？",
+    "o": [
+     "a pencil",
+     "a ruler",
+     "an eraser",
+     "a box"
+    ],
+    "a": 0,
+    "ex": "寫字用 pencil 或 pen。"
+   },
+   {
+    "t": "mc",
+    "q": "我寫錯字了，需要什麼？",
+    "o": [
+     "an eraser",
+     "a ruler",
+     "a book",
+     "a desk"
+    ],
+    "a": 0,
+    "ex": "擦掉要用 eraser。"
+   },
+   {
+    "t": "mc",
+    "q": "Is this your marker? — No, it’s not. It’s ___ marker.（是他的）",
+    "o": [
+     "his",
+     "he",
+     "him",
+     "her"
+    ],
+    "a": 0,
+    "ex": "他的 = his。"
+   },
+   {
+    "t": "mc",
+    "q": "Is this your pen? — Yes, ___.",
+    "o": [
+     "it is",
+     "it’s not",
+     "I am",
+     "he is"
+    ],
+    "a": 0,
+    "ex": "肯定回答是 Yes, it is."
+   },
+   {
+    "t": "mc",
+    "q": "下列哪一個是文具？",
+    "o": [
+     "a ruler",
+     "a tiger",
+     "a cake",
+     "a hat"
+    ],
+    "a": 0,
+    "ex": "ruler 是尺，是文具。"
+   },
+   {
+    "t": "mc",
+    "q": "Is this ___ book? （這是你的書嗎）",
+    "o": [
+     "your",
+     "you",
+     "yours",
+     "I"
+    ],
+    "a": 0,
+    "ex": "your 是你的。"
+   },
+   {
+    "t": "mc",
+    "q": "Is this your pencil? — No, it’s not. 這句話的意思是？",
+    "o": [
+     "不，它不是（你的）。",
+     "是的，它是。",
+     "我沒有鉛筆。",
+     "請給我鉛筆。"
+    ],
+    "a": 0,
+    "ex": "No, it’s not. 是否定回答。"
+   },
+   {
+    "t": "order",
+    "zh": "這是你的尺嗎？",
+    "w": [
+     "Is",
+     "this",
+     "your",
+     "ruler"
+    ],
+    "ex": "Is this your...? 問「這是你的……嗎」。"
+   }
+  ]
+ },
+ {
+  "id": "w6",
+  "grade": 4,
+  "name": "",
+  "tag": "",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "「在……下面」的英文，哪一個拼字正確？",
+    "o": [
+     "under",
+     "undre",
+     "nder",
+     "unnder"
+    ],
+    "a": 0,
+    "ex": "在……下面 的正確拼字是 under。"
+   },
+   {
+    "t": "mc",
+    "q": "「椅子」的英文，哪一個拼字正確？",
+    "o": [
+     "chair",
+     "chai",
+     "cchair",
+     "chaar"
+    ],
+    "a": 0,
+    "ex": "椅子 的正確拼字是 chair。"
+   },
+   {
+    "t": "mc",
+    "q": "「書桌」的英文，哪一個拼字正確？",
+    "o": [
+     "desk",
+     "ddesk",
+     "des",
+     "dusk"
+    ],
+    "a": 0,
+    "ex": "書桌 的正確拼字是 desk。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "under",
+     "in",
+     "on",
+     "box"
+    ],
+    "a": 0,
+    "say": "under",
+    "ex": "你聽到的是 under（在……下面）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "box",
+     "in",
+     "chair",
+     "under"
+    ],
+    "a": 0,
+    "say": "box",
+    "ex": "你聽到的是 box（盒子）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "chair",
+     "desk",
+     "under",
+     "on"
+    ],
+    "a": 0,
+    "say": "chair",
+    "ex": "你聽到的是 chair（椅子）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "desk",
+     "in",
+     "box",
+     "chair"
+    ],
+    "a": 0,
+    "say": "desk",
+    "ex": "你聽到的是 desk（書桌）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "on",
+     "under",
+     "box",
+     "chair"
+    ],
+    "a": 0,
+    "say": "on",
+    "ex": "你聽到的是 on（在……上面）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "in",
+     "under",
+     "desk",
+     "chair"
+    ],
+    "a": 0,
+    "say": "in",
+    "ex": "你聽到的是 in（在……裡面）。"
+   },
+   {
+    "t": "mc",
+    "q": "The pencil is ___ the box. （鉛筆在盒子裡面）",
+    "o": [
+     "in",
+     "on",
+     "under",
+     "at"
+    ],
+    "a": 0,
+    "ex": "in 是在……裡面。"
+   },
+   {
+    "t": "mc",
+    "q": "The bag is ___ the chair. （書包在椅子上面）",
+    "o": [
+     "on",
+     "in",
+     "under",
+     "to"
+    ],
+    "a": 0,
+    "ex": "on 是在……上面。"
+   },
+   {
+    "t": "mc",
+    "q": "Where’s the cat? — It’s ___ the desk.（貓在桌子下面）",
+    "o": [
+     "under",
+     "on",
+     "in",
+     "at"
+    ],
+    "a": 0,
+    "ex": "under 是在……下面。"
+   },
+   {
+    "t": "mc",
+    "q": "Where’s the ruler? 的回答，下列哪一個正確？",
+    "o": [
+     "It’s in the box.",
+     "It’s a ruler.",
+     "Yes, it is.",
+     "It’s sunny."
+    ],
+    "a": 0,
+    "ex": "Where 問位置，要回答位置。"
+   },
+   {
+    "t": "mc",
+    "q": "地震來了，我們要躲在哪裡？",
+    "o": [
+     "under the desk",
+     "on the desk",
+     "in the box",
+     "on the chair"
+    ],
+    "a": 0,
+    "ex": "躲在桌子下面保護頭部。"
+   },
+   {
+    "t": "mc",
+    "q": "under 的反義比較接近哪一個？",
+    "o": [
+     "on",
+     "in",
+     "box",
+     "desk"
+    ],
+    "a": 0,
+    "ex": "在下面 under 和在上面 on 是相反的。"
+   },
+   {
+    "t": "order",
+    "zh": "鉛筆在盒子裡。",
+    "w": [
+     "The",
+     "pencil",
+     "is",
+     "in",
+     "the",
+     "box"
+    ],
+    "ex": "in 是在……裡面。"
+   },
+   {
+    "t": "order",
+    "zh": "貓在椅子下面。",
+    "w": [
+     "The",
+     "cat",
+     "is",
+     "under",
+     "the",
+     "chair"
+    ],
+    "ex": "under 是在……下面。"
+   }
+  ]
+ },
+ {
+  "id": "w7",
+  "grade": 4,
+  "name": "",
+  "tag": "",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "「鬼」的英文，哪一個拼字正確？",
+    "o": [
+     "ghost",
+     "gohst",
+     "ghosst",
+     "hgost"
+    ],
+    "a": 0,
+    "ex": "鬼 的正確拼字是 ghost。"
+   },
+   {
+    "t": "mc",
+    "q": "「木乃伊」的英文，哪一個拼字正確？",
+    "o": [
+     "mummy",
+     "mumy",
+     "mummyy",
+     "ummy"
+    ],
+    "a": 0,
+    "ex": "木乃伊 的正確拼字是 mummy。"
+   },
+   {
+    "t": "mc",
+    "q": "「吸血鬼」的英文，哪一個拼字正確？",
+    "o": [
+     "vampire",
+     "vampiri",
+     "vapmire",
+     "vompire"
+    ],
+    "a": 0,
+    "ex": "吸血鬼 的正確拼字是 vampire。"
+   },
+   {
+    "t": "mc",
+    "q": "「女巫」的英文，哪一個拼字正確？",
+    "o": [
+     "witch",
+     "withc",
+     "wiitch",
+     "itch"
+    ],
+    "a": 0,
+    "ex": "女巫 的正確拼字是 witch。"
+   },
+   {
+    "t": "mc",
+    "q": "「南瓜」的英文，哪一個拼字正確？",
+    "o": [
+     "pumpkin",
+     "pummpkin",
+     "pumpkan",
+     "pumpkn"
+    ],
+    "a": 0,
+    "ex": "南瓜 的正確拼字是 pumpkin。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "ghost",
+     "witch",
+     "pumpkin",
+     "mummy"
+    ],
+    "a": 0,
+    "say": "ghost",
+    "ex": "你聽到的是 ghost（鬼）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "mummy",
+     "vampire",
+     "pumpkin",
+     "witch"
+    ],
+    "a": 0,
+    "say": "mummy",
+    "ex": "你聽到的是 mummy（木乃伊）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "vampire",
+     "pumpkin",
+     "ghost",
+     "mummy"
+    ],
+    "a": 0,
+    "say": "vampire",
+    "ex": "你聽到的是 vampire（吸血鬼）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "witch",
+     "vampire",
+     "mummy",
+     "ghost"
+    ],
+    "a": 0,
+    "say": "witch",
+    "ex": "你聽到的是 witch（女巫）。"
+   },
+   {
+    "t": "mc",
+    "q": "按「聽發音」，選出你聽到的單字。",
+    "o": [
+     "pumpkin",
+     "witch",
+     "vampire",
+     "mummy"
+    ],
+    "a": 0,
+    "say": "pumpkin",
+    "ex": "你聽到的是 pumpkin（南瓜）。"
+   },
+   {
+    "t": "mc",
+    "q": "萬聖節時，小朋友會說 Trick or treat! 是想要什麼？",
+    "o": [
+     "糖果",
+     "玩具",
+     "衣服",
+     "書"
+    ],
+    "a": 0,
+    "ex": "Trick or treat! 是萬聖節討糖果時說的話。"
+   },
+   {
+    "t": "mc",
+    "q": "萬聖節是哪一個月？",
+    "o": [
+     "十月（October）",
+     "一月",
+     "五月",
+     "十二月"
+    ],
+    "a": 0,
+    "ex": "萬聖節是十月三十一日。"
+   },
+   {
+    "t": "mc",
+    "q": "a vampire 的意思是？",
+    "o": [
+     "吸血鬼",
+     "女巫",
+     "木乃伊",
+     "鬼"
+    ],
+    "a": 0,
+    "ex": "vampire 是吸血鬼。"
+   },
+   {
+    "t": "mc",
+    "q": "下列哪一個是萬聖節會出現的東西？",
+    "o": [
+     "a witch",
+     "a rabbit",
+     "a turkey",
+     "a snowman"
+    ],
+    "a": 0,
+    "ex": "witch 是女巫，是萬聖節的角色。"
+   }
+  ]
+ }
+]

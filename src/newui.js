@@ -860,7 +860,7 @@ const V={
  quizEn(){
   const it=Q.item,qo=it.qo,d=it.dish;
   let h='<div class="panel"><div class="sub">客人想要 '+d.e+' '+d.zh+(it.vip?'（貴賓，付雙倍）':'')+'，答對題目就能上菜</div>';
-  if(qo.t==="mc")h+='<div class="q txt">'+qo.q+'</div></div>';
+  if(qo.t==="mc")h+='<div class="q txt">'+qo.q+'</div>'+(!Q.done&&qo.say!==undefined&&qo.q.indexOf("聽發音")>=0?'<div style="text-align:center;margin-top:10px"><button style="min-height:48px;font-size:18px" onclick="sayQ()">🔊 聽發音</button></div>':"")+'</div>';
   else h+='<div class="sub" style="margin-top:6px">請把單字排成正確的句子：</div><div class="q txt">'+qo.zh+'</div></div>';
   if(!Q.done){
    if(qo.t==="mc"){const long=it.opts.some(o=>o.length>12);
