@@ -1486,13 +1486,14 @@ const V={
   const blk='<span style="display:inline-block;width:48px;height:48px;background:#8C3B34;border:3px solid #3B2A2D"></span>';
   const ic={sign:sp("ct",91,3),tables:sp("dg",72,3),plant:sp("ct",79,3),lamp:sp("ct",86,3),rug:blk};
   const grp=t=>t.g||(t.desc.indexOf("【小店】")===0?"shop":"farm"),icon=t=>ic[t.id]||'<span class="eic">'+(t.e||"🎁")+'</span>';
-  let h='<h1>商城</h1><p class="sub" style="margin-bottom:10px">用金幣買東西，讓農場和小店更好看。農場和小店共用金幣。</p>';
+  let h='<h1>商城</h1><p class="sub" style="margin-bottom:10px">用金幣買東西，讓農場和小店更好看。農場、小店和洞穴共用金幣。</p>';
   [["farm","🌾 農場"],["shop","🍽️ 小店"]].forEach(s=>{
    const li=TECH.filter(t=>grp(t)===s[0]&&!hideT(t)).sort((a,b)=>(S.tech[a.id]?1:0)-(S.tech[b.id]?1:0)||(LVREQ[a.id]||1)-(LVREQ[b.id]||1)||a.cost-b.cost);
    h+='<h2 style="margin:14px 0 8px">'+s[1]+'（已買 '+li.filter(t=>S.tech[t.id]).length+' / '+li.length+'）</h2>';
    li.forEach(t=>{h+='<div class="panel item">'+icon(t)+'<div class="t"><b>'+t.name+'</b><div class="sub">'+t.desc.replace(/^【.*?】/,"")+(LVREQ[t.id]?'（需要農場升到'+FLN[LVREQ[t.id]-1]+'）':'')+'</div></div>'+
     buyBtn(t)+'</div>'});
   });
+  h+=typeof cvShopHTML==="function"?cvShopHTML():"";
   return h+nav();
  },
  weak(){
@@ -1639,6 +1640,7 @@ window.cvPotion=function(id){if(!C||C.phase!=="ask"||C.rescue)return;const c=CV(
  else{if(C.focus)return;C.focus=true;c.pot.f--;AU.sfx("coin")}
  save();cvPaint()};
 window.cvDbg=()=>({q:C&&curQ(),phase:C&&C.phase,C});
+window.cvQuit=function(){C=null;go("cvmap")};
 window.cvUnit=function(id){CV().unit=id;save();render()};
 window.cvBuy=function(kind,i){const c=CV();let it,own,cost;
  if(kind==="w"){it=WPN[i];if(c.wpn+1!==i)return}else if(kind==="s"){it=SHD[i];if(c.shd+1!==i)return}else if(kind==="e"){it=HEL[i];if(c.hel+1!==i)return}else{it=POT[i];if((c.pot[it.id]||0)>=5)return}
@@ -1771,7 +1773,7 @@ const imgIc=(idx,t,sz)=>'<img src="'+iconURL(idx,t)+'" style="width:'+sz+'px;hei
 function equipLine(){const c=CV();return'<div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">'+imgIc(WPN[c.wpn].ic,WPN[c.wpn].t,32)+"<span>"+WPN[c.wpn].n+"</span>"+(c.shd>=0?imgIc(SHD[c.shd].ic,SHD[c.shd].t,28)+"<span>"+SHD[c.shd].n+"</span>":"")+(c.hel>=0?imgIc(HEL[c.hel].ic,HEL[c.hel].t,28)+"<span>"+HEL[c.hel].n+"</span>":"")+"<span>❤️ "+maxHearts()+"</span><span>🧪 ×"+c.pot.h+"　🎯 ×"+c.pot.f+"</span></div>"}
 const unitName=()=>{const u=CV().unit;return u==="all"?"全部混合":u==="weak"?"只打弱項":(units().find(x=>x.id===u)||{name:"全部"}).name};
 V.cvmap=function(){const c=CV(),us=units();let h='<h1>🕳️ 自然洞穴</h1><p class="sub">答對攻擊怪物，答錯會被反擊。打贏就能往下一層！</p>';
- h+='<div class="panel">'+equipLine()+'<div class="row" style="margin-top:10px;gap:8px"><button onclick="go(\'cvshop\')" style="min-height:44px;flex:1">🛒 裝備商城</button><span class="chip">🏅 獎章 '+c.medals+" / 5</span></div></div>";
+ h+='<div class="panel">'+equipLine()+'<div class="row" style="margin-top:10px;gap:8px"><button onclick="go(\'tech\')" style="min-height:44px;flex:1">🛒 到商城買裝備</button><span class="chip">🏅 獎章 '+c.medals+" / 5</span></div></div>";
  h+='<h2>今天練哪個範圍？</h2><div class="panel"><select class="inp" onchange="cvUnit(this.value)" style="width:100%;font-size:16px">'+[{id:"all",name:"全部混合"},{id:"weak",name:"只打弱項（目前有 "+weakCount()+" 題）"}].concat(us.map(u=>{const s=S.ustat[u.id];return{id:u.id,name:u.name+(s&&s.a?"（正確率 "+Math.round(s.c/s.a*100)+"%）":"")}})).map(u=>'<option value="'+u.id+'"'+(c.unit===u.id?" selected":"")+">"+esc(u.name)+"</option>").join("")+"</select></div>";
  h+="<h2>選一層挑戰</h2>";
  TH.forEach((t,ti)=>{const first=ti*6+1,unlocked=c.best+1>=first,done=c.best>=first+5;
@@ -1779,16 +1781,17 @@ V.cvmap=function(){const c=CV(),us=units();let h='<h1>🕳️ 自然洞穴</h1><
   for(let k=0;k<6;k++){const f=first+k,I=info(f),ok=f<=c.best,can=f<=c.best+1;h+='<button '+(can?"":"disabled")+' onclick="cvStart('+f+')" style="min-height:58px;padding:0 4px;font-size:13px;'+(f===c.best+1?"outline:3px solid "+t.c+";":"")+'">'+(I.boss?"👑 ":"")+"<span>"+(ok?"✔ ":can?"":"🔒 ")+"第"+f+"層</span><br><span style=\"font-weight:500;font-size:11px\">"+esc(I.name)+"</span></button>"}
   h+="</div></div>"});
  return h+nav()};
-V.cvshop=function(){const c=CV(),rt=reached();let h='<h1>🛒 冒險者商店</h1><p class="sub">用金幣買裝備，答對的傷害更高、答錯更不容易受傷。越深的關卡才買得到更好的裝備。</p>';
- const card=(ic,t,nm,tag,st,state,btn,flat)=>'<div class="panel" style="display:flex;gap:10px;align-items:center;border-color:'+QC[t]+';box-shadow:0 4px 0 var(--edge),0 0 12px '+QC[t]+'66"><div style="width:64px;height:64px;border-radius:10px;background:radial-gradient(circle,'+QC[t]+'66,#1a1220 75%);display:flex;align-items:center;justify-content:center;flex:none">'+imgIc(ic,flat?-1:t,52)+'</div><div style="flex:1;min-width:0"><div><b>'+nm+'</b> <span style="font-size:11px;background:'+QC[t]+';color:#1a1220;border-radius:6px;padding:1px 6px;font-weight:900">'+QN[t]+'</span></div><div class="sub">'+st+"</div></div>"+btn+"</div>";
- const bt=(own,can,cost,req,kind,i,okNext)=>own?'<span class="chip">已擁有</span>':!okNext?'<span class="chip" style="white-space:nowrap">先買前一件</span>':rt<req?'<span class="chip" style="white-space:nowrap">🔒 第'+req+"關</span>":'<button '+(S.coins<cost?"disabled":"")+' onclick="cvBuy(\''+kind+"',"+i+')" style="min-height:44px">🪙 '+cost+"</button>";
- h+="<h2>⚔️ 武器</h2>"+WPN.map((w,i)=>card(w.ic,w.t,w.n,"",w.st,0,i===0?'<span class="chip">'+(c.wpn===0?"使用中":"已擁有")+"</span>":bt(c.wpn>=i,0,w.cost,w.req,"w",i,c.wpn+1===i))).join("");
- h+="<h2>🛡️ 盾牌</h2>"+SHD.map((w,i)=>card(w.ic,w.t,w.n,"",w.st,0,bt(c.shd>=i,0,w.cost,w.req,"s",i,c.shd+1===i))).join("");
- h+="<h2>⛑️ 頭盔</h2>"+HEL.map((w,i)=>card(w.ic,w.t,w.n,"",w.st,0,bt(c.hel>=i,0,w.cost,w.req,"e",i,c.hel+1===i))).join("");
- h+="<h2>🧪 藥水</h2>"+POT.map((w,i)=>card(w.ic,w.id==="h"?3:1,w.n,"",w.st+"（有 "+(c.pot[w.id]||0)+" 瓶，最多 5）",0,(c.pot[w.id]||0)>=5?'<span class="chip">滿了</span>':'<button '+(S.coins<w.cost?"disabled":"")+' onclick="cvBuy(\'p\','+i+')" style="min-height:44px">🪙 '+w.cost+"</button>",1)).join("");
- return h+'<button class="main" onclick="go(\'cvmap\')" style="margin-top:6px">← 回洞穴</button>'};
+window.cvShopHTML=function(){const c=CV(),rt=reached();let own=0,tot=0;let rows="";
+ const row=(ic,t,nm,st,btn,isOwn)=>{tot++;if(isOwn)own++;rows+='<div class="panel item"><span class="eic">'+imgIc(ic,t,44)+'</span><div class="t"><b>'+nm+'</b> <span style="font-size:11px;background:'+QC[t]+';color:#1a1220;border-radius:6px;padding:1px 6px;font-weight:900;white-space:nowrap;display:inline-block">'+QN[t]+'</span><div class="sub">'+st+"</div></div>"+btn+"</div>"};
+ const bt=(isOwn,cost,req,kind,i,next)=>isOwn?'<span class="chip">已購買</span>':!next?'<span class="chip" style="white-space:nowrap">先買前一件</span>':rt<req?'<span class="chip" style="white-space:nowrap">🔒 洞穴第'+req+"關</span>":'<button '+(S.coins<cost?"disabled":"")+' onclick="cvBuy(\''+kind+"',"+i+')"><i class="coin"></i>'+cost+"</button>";
+ WPN.forEach((w,i)=>{if(i===0)return;row(w.ic,w.t,"武器："+w.n,w.st,bt(c.wpn>=i,w.cost,w.req,"w",i,c.wpn+1===i),c.wpn>=i)});
+ SHD.forEach((w,i)=>row(w.ic,w.t,"盾牌："+w.n,w.st,bt(c.shd>=i,w.cost,w.req,"s",i,c.shd+1===i),c.shd>=i));
+ HEL.forEach((w,i)=>row(w.ic,w.t,"頭盔："+w.n,w.st,bt(c.hel>=i,w.cost,w.req,"e",i,c.hel+1===i),c.hel>=i));
+ POT.forEach((w,i)=>{const n=c.pot[w.id]||0;tot++;rows+='<div class="panel item"><span class="eic">'+imgIc(w.ic,-1,44)+'</span><div class="t"><b>藥水：'+w.n+'</b><div class="sub">'+w.st+"（有 "+n+" 瓶，最多 5）</div></div>"+(n>=5?'<span class="chip">滿了</span>':'<button '+(S.coins<w.cost?"disabled":"")+' onclick="cvBuy(\'p\','+i+')"><i class="coin"></i>'+w.cost+"</button>")+"</div>"});
+ return '<h2 style="margin:14px 0 8px">⚔️ 洞穴裝備（已買 '+own+" / "+(tot-POT.length)+'）</h2><p class="sub" style="margin-bottom:6px">給「自然・洞穴」用。答對傷害更高、答錯更不容易受傷；要打到更深的關卡才買得到更好的裝備。</p>'+rows};
+V.cvshop=function(){go("tech");return""};
 V.cvfight=function(){if(!C)return"";const I=C.I;
- return'<div class="row" style="margin-bottom:8px;gap:8px"><span class="chip" style="white-space:nowrap">地下 '+I.f+" 層</span><div id=\"cvdots\" class=\"cvdots\"></div><button class=\"link\" onclick=\"ask(\'要離開這場戰鬥嗎？進度不會保留。\',()=>{go(\\'cvmap\\')})\">離開</button></div>"+
+ return'<div class="row" style="margin-bottom:8px;gap:8px"><span class="chip" style="white-space:nowrap">地下 '+I.f+" 層</span><div id=\"cvdots\" class=\"cvdots\"></div><button class=\"link\" onclick=\"ask('要離開這場戰鬥嗎？進度不會保留。',cvQuit)\">離開</button></div>"+
  '<div id="cvw" class="cvwrap"><canvas id="cvc" width="145" height="102"></canvas><div id="cvmp" class="cvp" style="right:6px;top:6px;width:44%"></div><div id="cvhp" class="cvp" style="left:6px;bottom:6px"></div><div id="cvcb" class="cvcb"></div><div id="cvred" class="cvred"></div><div id="cvfx"></div>'+(I.boss?'<div class="cvboss">BOSS!</div>':"")+'</div><div id="cvqw" style="margin-top:12px">'+qPanel()+"</div>"};
 V.cvres=function(){if(!C)return"";const I=C.I,r=C.res,win=r==="win";let h='<h1>'+(win?"🎉 過關！":r==="fail"?"💨 怪物逃走了":"😵 撤退")+"</h1>";
  h+='<div class="panel"><div class="row"><b>地下 '+I.f+" 層・"+esc(I.name)+"</b></div><div class=\"sub\" style=\"margin-top:6px\">答對 "+C.hits+" 題　最高連擊 "+C.best+"　造成傷害 "+C.dmgSum+"</div><div style=\"margin-top:8px\"><b>🪙 +"+C.coins+" 金幣</b>"+(C.note?" <span class=\"sub\">"+C.note+"</span>":"")+"</div>"+(C.medal?'<div style="margin-top:8px"><b>🏅 獲得獎章！</b>第 '+(I.th+1)+" 關通關</div>":"")+(win&&C.newBest&&!C.medal?'<div class="sub" style="margin-top:6px">新的一層解鎖了！</div>':"")+"</div>";
