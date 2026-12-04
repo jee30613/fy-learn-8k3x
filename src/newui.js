@@ -216,6 +216,7 @@ function addNews(s,c){S.coins+=c;if(Q){Q.earned=(Q.earned||0)+c;(Q.news=Q.news||
 function goalCheck(){const w=wkWeek();GOALS.forEach(g=>{if(g.val(w)>=g.need&&!w.got[g.id]){w.got[g.id]=1;addNews("🎯 週目標完成：「"+g.t+"」　資源 +20",20)}});
  if(GOALS.every(g=>w.got[g.id])&&!w.all){w.all=1;S.wkdone++;addNews("🌟 本週目標全部達成！額外 資源 +30",30)}}
 const keyName=k=>{const id=k.slice(2);if(k[0]==="m"){const t=TYPES.find(x=>x.id===id);return t?t.name:id}const u=BANK.find(x=>x.id===id);return u?u.name:id};
+var SHP=null,SHT='w',SHPG=0;function shopGo(k){SHP=k;SHPG=0;SHT='w';render();window.scrollTo(0,0)}function shopTab(c){SHT=c;render()}function shopPg(n){SHPG=Math.max(0,n);render();window.scrollTo(0,0)}
 /*AUDIO*/
 const AU={ctx:null,mg:null,st:(()=>{try{const r=JSON.parse(localStorage.getItem("mf_audio"));if(r&&typeof r.m==="number")return r}catch(e){}return{m:1}})(),theme:"",timer:null,step:0,next:0,
  icon(){return this.st.m===0?"🔇":this.st.m===1?"🔉":"🔊"},
@@ -890,13 +891,27 @@ const V={
   const blk='<span style="display:inline-block;width:48px;height:48px;background:#8C3B34;border:3px solid #3B2A2D"></span>';
   const ic={sign:sp("ct",91,3),tables:sp("dg",72,3),plant:sp("ct",79,3),lamp:sp("ct",86,3),rug:blk};
   const grp=t=>t.g||(t.desc.indexOf("【小店】")===0?"shop":"farm"),icon=t=>ic[t.id]||'<span class="eic">'+(t.e||"🎁")+'</span>';
-  let h='<h1>商城</h1><p class="sub" style="margin-bottom:10px">用金幣買東西，讓農場和小店更好看。農場和小店共用金幣。</p>';
-  [["farm","🌾 農場"],["shop","🍽️ 小店"]].forEach(s=>{
-   const li=TECH.filter(t=>grp(t)===s[0]&&!hideT(t)).sort((a,b)=>(S.tech[a.id]?1:0)-(S.tech[b.id]?1:0)||(LVREQ[a.id]||1)-(LVREQ[b.id]||1)||a.cost-b.cost);
-   h+='<h2 style="margin:14px 0 8px">'+s[1]+'（已買 '+li.filter(t=>S.tech[t.id]).length+' / '+li.length+'）</h2>';
-   li.forEach(t=>{h+='<div class="panel item">'+icon(t)+'<div class="t"><b>'+t.name+'</b><div class="sub">'+t.desc.replace(/^【.*?】/,"")+(LVREQ[t.id]?'（需要農場升到'+FLN[LVREQ[t.id]-1]+'）':'')+'</div></div>'+
-    buyBtn(t)+'</div>'});
-  });
+  const tabBtn=(a,b,on,fn)=>'<button class="'+(on?"main":"")+'" style="flex:1;min-width:0;padding:6px 4px;min-height:44px;font-size:15px;'+(on?"":"background:var(--btn)")+'" onclick="'+fn+'">'+a+'</button>';
+  const shopLi=k=>TECH.filter(t=>grp(t)===k&&!hideT(t)).sort((a,b)=>(S.tech[a.id]?1:0)-(S.tech[b.id]?1:0)||(LVREQ[a.id]||1)-(LVREQ[b.id]||1)||a.cost-b.cost);
+  let h;
+  if(!SHP){
+   h='<h1>商城</h1><p class="sub" style="margin-bottom:12px">先選要去哪一間商店。農場、小店和洞穴共用金幣。</p><div class="panel" style="margin-bottom:12px"><b>目前金幣</b>　<span class="chip"><i class="coin"></i>'+S.coins+'</span></div>';
+   const cvc=typeof cvShopCount==="function"?cvShopCount():[0,0];
+   [["farm","🌾","農場商店","作物、動物、裝飾",(()=>{const l=shopLi("farm");return l.filter(t=>S.tech[t.id]).length+" / "+l.length})()],["shop","🍽️","餐廳商店","小店裝潢與擺設",(()=>{const l=shopLi("shop");return l.filter(t=>S.tech[t.id]).length+" / "+l.length})()],["cave","⚔️","洞穴商店","武器、盾牌、頭盔、藥水",cvc[0]+" / "+cvc[1]]].forEach(x=>{
+    h+='<button class="panel item" style="width:100%;text-align:left;margin-bottom:12px;padding:14px" onclick="shopGo(\''+x[0]+'\')"><span class="eic" style="font-size:40px">'+x[1]+'</span><div class="t"><b style="font-size:19px">'+x[2]+'</b><div class="sub">'+x[3]+'</div></div><span class="chip">已買 '+x[4]+'</span></button>'});
+  }else{
+   const nm={farm:"🌾 農場商店",shop:"🍽️ 餐廳商店",cave:"⚔️ 洞穴商店"}[SHP];
+   h='<div class="row" style="margin-bottom:10px"><button class="link" onclick="shopGo(null)">← 商店選單</button><span class="chip"><i class="coin"></i>'+S.coins+'</span></div><h1>'+nm+'</h1>';
+   if(SHP==="cave"){
+    const cats=[["w","武器"],["s","盾牌"],["e","頭盔"],["p","藥水"]];
+    h+='<div class="row" style="gap:6px;margin:8px 0 10px">'+cats.map(c=>tabBtn(c[1],0,SHT===c[0],"shopTab('"+c[0]+"')")).join("")+'</div>'+cvShopHTML(SHT);
+   }else{
+    const li=shopLi(SHP),PP=6,np=Math.max(1,Math.ceil(li.length/PP));if(SHPG>=np)SHPG=np-1;
+    h+='<p class="sub" style="margin-bottom:8px">已買 '+li.filter(t=>S.tech[t.id]).length+' / '+li.length+'</p>';
+    li.slice(SHPG*PP,SHPG*PP+PP).forEach(t=>{h+='<div class="panel item">'+icon(t)+'<div class="t"><b>'+t.name+'</b><div class="sub">'+t.desc.replace(/^【.*?】/,"")+(LVREQ[t.id]?'（需要農場升到'+FLN[LVREQ[t.id]-1]+'）':'')+'</div></div>'+buyBtn(t)+'</div>'});
+    if(np>1){h+='<div class="row" style="gap:6px;margin:10px 0">'+tabBtn("◀ 上一頁",0,0,"shopPg("+(SHPG-1)+")").replace("<button ",SHPG<=0?"<button disabled ":"<button ")+'<span class="chip" style="white-space:nowrap">'+(SHPG+1)+" / "+np+'</span>'+tabBtn("下一頁 ▶",0,0,"shopPg("+(SHPG+1)+")").replace("<button ",SHPG>=np-1?"<button disabled ":"<button ")+'</div>'}
+   }
+  }
   return h+nav();
  },
  weak(){
@@ -918,6 +933,7 @@ function render(){
  ensureShop();
  const showStage=screen!=="tech"&&screen!=="weak"&&screen!=="home"&&screen!=="profile"&&screen!=="newp"&&screen!=="code";
  Scene.mode=screen==="home"?"island":(screen==="shop"||((screen==="quiz"||screen==="result")&&Q&&Q.subj==="en"))?"shop":"farm";
+ if(screen!=="tech")SHP=null;
  $("#stage").style.display=showStage?"block":"none";
  {const H=112;if(cv&&cv.height!==H){cv.height=H;ctx.imageSmoothingEnabled=false;$("#stage").style.aspectRatio="160/"+H}}
  {const z=$("#zones");if(z&&Scene.mode!=="island")z.style.transform=""}

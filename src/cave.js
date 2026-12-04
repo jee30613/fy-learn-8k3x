@@ -112,6 +112,7 @@ window.cvPotion=function(id){if(!C||C.phase!=="ask"||C.rescue)return;const c=CV(
  save();cvPaint()};
 window.cvBossNow=()=>!!(C&&C.I&&C.I.boss);
 window.cvDbg=()=>({q:C&&curQ(),phase:C&&C.phase,C});
+window.cvSnd=function(){AU.unlock();AU.st.m=(AU.st.m+1)%3;AU.save();AU.btn();AU.sync();if(AU.st.m>=1)AU.sfx("tap");document.querySelectorAll(".cvsnd").forEach(b=>b.textContent=AU.icon())};
 window.cvQuit=function(){C=null;go("cvmap")};
 window.cvUnit=function(id){CV().unit=id;save();render()};
 window.cvBuy=function(kind,i){const c=CV();let it,own,cost;
@@ -253,19 +254,20 @@ V.cvmap=function(){const c=CV(),us=units();let h='<h1>🕳️ 自然洞穴</h1><
   for(let k=0;k<6;k++){const f=first+k,I=info(f),ok=f<=c.best,can=f<=c.best+1;h+='<button '+(can?"":"disabled")+' onclick="cvStart('+f+')" style="min-height:58px;padding:0 4px;font-size:13px;'+(f===c.best+1?"outline:3px solid "+t.c+";":"")+'">'+(I.boss?"👑 ":"")+"<span>"+(ok?"✔ ":can?"":"🔒 ")+"第"+f+"層</span><br><span style=\"font-weight:500;font-size:11px\">"+esc(I.name)+"</span></button>"}
   h+="</div></div>"});
  return h+nav()};
-window.cvShopHTML=function(){const c=CV(),rt=reached();let own=0,tot=0;let rows="";
+window.cvShopHTML=function(cat){cat=cat||"w";const c=CV(),rt=reached();let own=0,tot=0;let rows="";
  const row=(ic,t,nm,st,btn,isOwn)=>{tot++;if(isOwn)own++;rows+='<div class="panel item"><span class="eic">'+imgIc(ic,t,44)+'</span><div class="t"><b>'+nm+'</b> <span style="font-size:11px;background:'+QC[t]+';color:#1a1220;border-radius:6px;padding:1px 6px;font-weight:900;white-space:nowrap;display:inline-block">'+QN[t]+'</span><div class="sub">'+st+"</div></div>"+btn+"</div>"};
  const bt=(isOwn,cost,req,kind,i,next)=>isOwn?'<span class="chip">已購買</span>':!next?'<span class="chip" style="white-space:nowrap">先買前一件</span>':rt<req?'<span class="chip" style="white-space:nowrap">🔒 洞穴第'+req+"關</span>":'<button '+(S.coins<cost?"disabled":"")+' onclick="cvBuy(\''+kind+"',"+i+')"><i class="coin"></i>'+cost+"</button>";
- WPN.forEach((w,i)=>{if(i===0)return;row(w.ic,w.t,"武器："+w.n,w.st,bt(c.wpn>=i,w.cost,w.req,"w",i,c.wpn+1===i),c.wpn>=i)});
- SHD.forEach((w,i)=>row(w.ic,w.t,"盾牌："+w.n,w.st,bt(c.shd>=i,w.cost,w.req,"s",i,c.shd+1===i),c.shd>=i));
- HEL.forEach((w,i)=>row(w.ic,w.t,"頭盔："+w.n,w.st,bt(c.hel>=i,w.cost,w.req,"e",i,c.hel+1===i),c.hel>=i));
- POT.forEach((w,i)=>{const n=c.pot[w.id]||0;tot++;rows+='<div class="panel item"><span class="eic">'+imgIc(w.ic,-1,44)+'</span><div class="t"><b>藥水：'+w.n+'</b><div class="sub">'+w.st+"（有 "+n+" 瓶，最多 5）</div></div>"+(n>=5?'<span class="chip">滿了</span>':'<button '+(S.coins<w.cost?"disabled":"")+' onclick="cvBuy(\'p\','+i+')"><i class="coin"></i>'+w.cost+"</button>")+"</div>"});
- return '<h2 style="margin:14px 0 8px">⚔️ 洞穴裝備（已買 '+own+" / "+(tot-POT.length)+'）</h2><p class="sub" style="margin-bottom:6px">給「自然・洞穴」用。答對傷害更高、答錯更不容易受傷；要打到更深的關卡才買得到更好的裝備。</p>'+rows};
+ if(cat==="w")WPN.forEach((w,i)=>{if(i===0)return;row(w.ic,w.t,"武器："+w.n,w.st,bt(c.wpn>=i,w.cost,w.req,"w",i,c.wpn+1===i),c.wpn>=i)});
+ if(cat==="s")SHD.forEach((w,i)=>row(w.ic,w.t,"盾牌："+w.n,w.st,bt(c.shd>=i,w.cost,w.req,"s",i,c.shd+1===i),c.shd>=i));
+ if(cat==="e")HEL.forEach((w,i)=>row(w.ic,w.t,"頭盔："+w.n,w.st,bt(c.hel>=i,w.cost,w.req,"e",i,c.hel+1===i),c.hel>=i));
+ if(cat==="p")POT.forEach((w,i)=>{const n=c.pot[w.id]||0;tot++;rows+='<div class="panel item"><span class="eic">'+imgIc(w.ic,-1,44)+'</span><div class="t"><b>藥水：'+w.n+'</b><div class="sub">'+w.st+"（有 "+n+" 瓶，最多 5）</div></div>"+(n>=5?'<span class="chip">滿了</span>':'<button '+(S.coins<w.cost?"disabled":"")+' onclick="cvBuy(\'p\','+i+')"><i class="coin"></i>'+w.cost+"</button>")+"</div>"});
+ return rows};
+window.cvShopCount=function(){const c=CV();return[(c.wpn||0)+c.shd+1+c.hel+1,WPN.length-1+SHD.length+HEL.length]};
 V.cvshop=function(){go("tech");return""};
 V.cvfight=function(){if(!C)return"";const I=C.I;
- return'<div class="row" style="margin-bottom:8px;gap:8px"><span class="chip" style="white-space:nowrap">地下 '+I.f+" 層</span><div id=\"cvdots\" class=\"cvdots\"></div><button class=\"link\" onclick=\"ask('要離開這場戰鬥嗎？進度不會保留。',cvQuit)\">離開</button></div>"+
+ return'<div class="row" style="margin-bottom:8px;gap:8px"><span class="chip" style="white-space:nowrap">地下 '+I.f+" 層</span><div id=\"cvdots\" class=\"cvdots\"></div><button class=\"link cvsnd\" onclick=\"cvSnd()\" style=\"font-size:20px\">"+AU.icon()+"</button><button class=\"link\" onclick=\"ask('要離開這場戰鬥嗎？進度不會保留。',cvQuit)\">離開</button></div>"+
  '<div id="cvw" class="cvwrap"><canvas id="cvc" width="145" height="102"></canvas><div id="cvmp" class="cvp" style="right:6px;top:6px;width:44%"></div><div id="cvhp" class="cvp" style="left:6px;bottom:6px"></div><div id="cvcb" class="cvcb"></div><div id="cvred" class="cvred"></div><div id="cvfx"></div>'+(I.boss?'<div class="cvboss">BOSS!</div>':"")+'</div><div id="cvqw" style="margin-top:12px">'+qPanel()+"</div>"};
-V.cvres=function(){if(!C)return"";const I=C.I,r=C.res,win=r==="win";let h='<h1>'+(win?"🎉 過關！":r==="fail"?"💨 怪物逃走了":"😵 撤退")+"</h1>";
+V.cvres=function(){if(!C)return"";const I=C.I,r=C.res,win=r==="win";let h='<div style="text-align:right"><button class="link cvsnd" onclick="cvSnd()" style="font-size:20px">'+AU.icon()+'</button></div><h1>'+(win?"🎉 過關！":r==="fail"?"💨 怪物逃走了":"😵 撤退")+"</h1>";
  h+='<div class="panel"><div class="row"><b>地下 '+I.f+" 層・"+esc(I.name)+"</b></div><div class=\"sub\" style=\"margin-top:6px\">答對 "+C.hits+" 題　最高連擊 "+C.best+"　造成傷害 "+C.dmgSum+"</div><div style=\"margin-top:8px\"><b>🪙 +"+C.coins+" 金幣</b>"+(C.note?" <span class=\"sub\">"+C.note+"</span>":"")+"</div>"+(C.medal?'<div style="margin-top:8px"><b>🏅 獲得獎章！</b>第 '+(I.th+1)+" 關通關</div>":"")+(win&&C.newBest&&!C.medal?'<div class="sub" style="margin-top:6px">新的一層解鎖了！</div>':"")+"</div>";
  if(C.miss.length){h+='<div class="panel"><b>這場答錯的題目</b>'+C.miss.map(q=>'<div style="margin-top:8px"><div>'+esc(q.q)+'</div><div class="sub">答案：'+esc(q.o[q.a])+"　"+esc(q.ex)+"</div></div>").join("")+'<div class="sub" style="margin-top:8px">這些題目已加入弱項。</div></div>'}
  h+=(win&&I.f<NF?'<button class="main" onclick="cvStart('+(I.f+1)+')">⚔️ 下一層</button>':"")+'<button class="main" style="margin-top:10px;background:var(--btn)" onclick="cvStart('+I.f+')">🔁 再戰這一層</button><button class="main" style="margin-top:10px;background:var(--btn)" onclick="go(\'cvmap\')">回洞穴地圖</button>';return h};

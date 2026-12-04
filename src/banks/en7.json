@@ -1,0 +1,867 @@
+[
+ {
+  "id": "e1",
+  "grade": 7,
+  "name": "",
+  "tag": "",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Mr. Lin ___ our English teacher.",
+    "o": [
+     "is",
+     "am",
+     "are",
+     "be"
+    ],
+    "a": 0,
+    "ex": "Mr. Lin 是單數，用 is。"
+   },
+   {
+    "t": "mc",
+    "q": "My parents ___ at home now.",
+    "o": [
+     "are",
+     "is",
+     "am",
+     "be"
+    ],
+    "a": 0,
+    "ex": "My parents 是複數，用 are。"
+   },
+   {
+    "t": "mc",
+    "q": "___ your brother tall?",
+    "o": [
+     "Is",
+     "Are",
+     "Am",
+     "Do"
+    ],
+    "a": 0,
+    "ex": "your brother 是單數，疑問句用 Is 放句首。"
+   },
+   {
+    "t": "mc",
+    "q": "I ___ not a doctor.",
+    "o": [
+     "am",
+     "is",
+     "are",
+     "do"
+    ],
+    "a": 0,
+    "ex": "I 搭配 am，否定在 am 後加 not。"
+   },
+   {
+    "t": "mc",
+    "q": "Are you Tom? — No, I ___.",
+    "o": [
+     "am not",
+     "isn’t",
+     "aren’t",
+     "don’t"
+    ],
+    "a": 0,
+    "ex": "Are you...? 否定回答是 No, I am not."
+   },
+   {
+    "t": "mc",
+    "q": "That is ___ umbrella.",
+    "o": [
+     "an",
+     "a",
+     "the one",
+     "two"
+    ],
+    "a": 0,
+    "ex": "umbrella 的第一個音是母音，用 an。"
+   },
+   {
+    "t": "mc",
+    "q": "Those ___ my books.",
+    "o": [
+     "are",
+     "is",
+     "am",
+     "be"
+    ],
+    "a": 0,
+    "ex": "those 是複數，用 are。"
+   },
+   {
+    "t": "mc",
+    "q": "This is Amy. ___ is my classmate.",
+    "o": [
+     "She",
+     "He",
+     "They",
+     "It"
+    ],
+    "a": 0,
+    "ex": "Amy 是女生，代名詞用 She。"
+   },
+   {
+    "t": "mc",
+    "q": "Tom and I ___ good friends.",
+    "o": [
+     "are",
+     "is",
+     "am",
+     "be"
+    ],
+    "a": 0,
+    "ex": "Tom and I 是複數，用 are。"
+   },
+   {
+    "t": "mc",
+    "q": "___ is my cousin. （他是我的堂哥）",
+    "o": [
+     "He",
+     "She",
+     "They",
+     "We"
+    ],
+    "a": 0,
+    "ex": "男生用 He。"
+   },
+   {
+    "t": "mc",
+    "q": "Is she your sister? — Yes, ___.",
+    "o": [
+     "she is",
+     "she are",
+     "it is",
+     "I am"
+    ],
+    "a": 0,
+    "ex": "Is she...? 肯定回答是 Yes, she is."
+   },
+   {
+    "t": "mc",
+    "q": "These are my ___.（我的兩個女兒）",
+    "o": [
+     "daughters",
+     "daughter",
+     "daughtes",
+     "daughtor"
+    ],
+    "a": 0,
+    "ex": "daughter 的複數直接加 s。"
+   },
+   {
+    "t": "mc",
+    "q": "A: Where are you from?  B: ___",
+    "o": [
+     "I’m from Taiwan.",
+     "I’m fine.",
+     "I’m twelve.",
+     "It’s Monday."
+    ],
+    "a": 0,
+    "ex": "Where...from 問來自哪裡。"
+   },
+   {
+    "t": "mc",
+    "q": "There are three ___ on the table.",
+    "o": [
+     "knives",
+     "knifes",
+     "knife",
+     "knifs"
+    ],
+    "a": 0,
+    "ex": "字尾是 fe 的名詞，變複數要去 fe 加 ves。"
+   },
+   {
+    "t": "mc",
+    "q": "Two ___ are in the park.",
+    "o": [
+     "women",
+     "woman",
+     "womans",
+     "womens"
+    ],
+    "a": 0,
+    "ex": "woman 的複數是不規則變化 women。"
+   },
+   {
+    "t": "mc",
+    "q": "I have two ___.",
+    "o": [
+     "watches",
+     "watchs",
+     "watch",
+     "watchies"
+    ],
+    "a": 0,
+    "ex": "字尾是 ch 的名詞，複數加 es。"
+   },
+   {
+    "t": "mc",
+    "q": "How many ___ are there?",
+    "o": [
+     "boxes",
+     "box",
+     "boxs",
+     "a box"
+    ],
+    "a": 0,
+    "ex": "How many 後面接複數名詞。"
+   },
+   {
+    "t": "mc",
+    "q": "His name is Ken. ___ last name is Wang.",
+    "o": [
+     "His",
+     "He",
+     "Him",
+     "Her"
+    ],
+    "a": 0,
+    "ex": "表示「他的」用所有格 His。"
+   },
+   {
+    "t": "order",
+    "zh": "她是我的好朋友。",
+    "w": [
+     "She",
+     "is",
+     "my",
+     "good",
+     "friend"
+    ],
+    "ex": "She is ＋ 名詞。"
+   },
+   {
+    "t": "order",
+    "zh": "你是新來的學生嗎？",
+    "w": [
+     "Are",
+     "you",
+     "a",
+     "new",
+     "student"
+    ],
+    "ex": "be 動詞 Are 放句首。"
+   },
+   {
+    "t": "order",
+    "zh": "那些是我的鞋子。",
+    "w": [
+     "Those",
+     "are",
+     "my",
+     "shoes"
+    ],
+    "ex": "Those 是複數，用 are。"
+   }
+  ]
+ },
+ {
+  "id": "e2",
+  "grade": 7,
+  "name": "",
+  "tag": "",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "___ is your birthday? — It’s May 5th.",
+    "o": [
+     "When",
+     "What",
+     "Where",
+     "Who"
+    ],
+    "a": 0,
+    "ex": "問日期、時間用 When。"
+   },
+   {
+    "t": "mc",
+    "q": "___ do you go to school? — By bus.",
+    "o": [
+     "How",
+     "Where",
+     "Who",
+     "What"
+    ],
+    "a": 0,
+    "ex": "問交通方式用 How。"
+   },
+   {
+    "t": "mc",
+    "q": "___ is the boy? — He is my brother.",
+    "o": [
+     "Who",
+     "What",
+     "Where",
+     "How"
+    ],
+    "a": 0,
+    "ex": "問人是誰用 Who。"
+   },
+   {
+    "t": "mc",
+    "q": "___ color do you like? — Blue.",
+    "o": [
+     "What",
+     "Who",
+     "When",
+     "Where"
+    ],
+    "a": 0,
+    "ex": "What color 問什麼顏色。"
+   },
+   {
+    "t": "mc",
+    "q": "___ is the bank? — It’s next to the school.",
+    "o": [
+     "Where",
+     "Who",
+     "When",
+     "What"
+    ],
+    "a": 0,
+    "ex": "問地點用 Where。"
+   },
+   {
+    "t": "mc",
+    "q": "She ___ English every day.",
+    "o": [
+     "studies",
+     "studys",
+     "study",
+     "studying"
+    ],
+    "a": 0,
+    "ex": "字尾是「子音 + y」，去 y 加 ies。"
+   },
+   {
+    "t": "mc",
+    "q": "He ___ TV after dinner.",
+    "o": [
+     "watches",
+     "watchs",
+     "watch",
+     "watching"
+    ],
+    "a": 0,
+    "ex": "字尾是 ch，第三人稱單數加 es。"
+   },
+   {
+    "t": "mc",
+    "q": "My mother ___ breakfast every morning.",
+    "o": [
+     "makes",
+     "make",
+     "making",
+     "is make"
+    ],
+    "a": 0,
+    "ex": "My mother 是第三人稱單數，動詞加 s。"
+   },
+   {
+    "t": "mc",
+    "q": "I ___ not like fish.",
+    "o": [
+     "do",
+     "does",
+     "am",
+     "is"
+    ],
+    "a": 0,
+    "ex": "主詞是 I，一般動詞的否定用 do not。"
+   },
+   {
+    "t": "mc",
+    "q": "Does Tom ___ basketball?",
+    "o": [
+     "play",
+     "plays",
+     "playing",
+     "to play"
+    ],
+    "a": 0,
+    "ex": "助動詞 Does 後面接原形動詞。"
+   },
+   {
+    "t": "mc",
+    "q": "Do they ___ at school?",
+    "o": [
+     "study",
+     "studies",
+     "studying",
+     "studied"
+    ],
+    "a": 0,
+    "ex": "助動詞 Do 後面接原形動詞。"
+   },
+   {
+    "t": "mc",
+    "q": "Does she like music? — Yes, she ___.",
+    "o": [
+     "does",
+     "do",
+     "is",
+     "likes"
+    ],
+    "a": 0,
+    "ex": "Does...? 的肯定回答是 Yes, she does."
+   },
+   {
+    "t": "mc",
+    "q": "My dog ___ eat vegetables.",
+    "o": [
+     "doesn’t",
+     "don’t",
+     "isn’t",
+     "not"
+    ],
+    "a": 0,
+    "ex": "主詞是第三人稱單數，否定用 doesn’t。"
+   },
+   {
+    "t": "mc",
+    "q": "Please ___ quiet in the library.",
+    "o": [
+     "be",
+     "is",
+     "are",
+     "am"
+    ],
+    "a": 0,
+    "ex": "祈使句中的 be 動詞用原形 be。"
+   },
+   {
+    "t": "mc",
+    "q": "___ run in the hall. （不要在走廊跑）",
+    "o": [
+     "Don’t",
+     "Not",
+     "Doesn’t",
+     "Isn’t"
+    ],
+    "a": 0,
+    "ex": "否定祈使句用 Don’t ＋ 原形動詞。"
+   },
+   {
+    "t": "mc",
+    "q": "Let’s ___ to the park.",
+    "o": [
+     "go",
+     "goes",
+     "going",
+     "went"
+    ],
+    "a": 0,
+    "ex": "Let’s 後面接原形動詞。"
+   },
+   {
+    "t": "mc",
+    "q": "I can ___ the piano.",
+    "o": [
+     "play",
+     "plays",
+     "playing",
+     "to play"
+    ],
+    "a": 0,
+    "ex": "can 後面接原形動詞。"
+   },
+   {
+    "t": "mc",
+    "q": "Can he speak Japanese? — No, he ___.",
+    "o": [
+     "can’t",
+     "isn’t",
+     "doesn’t",
+     "don’t"
+    ],
+    "a": 0,
+    "ex": "Can he...? 的否定回答是 No, he can’t."
+   },
+   {
+    "t": "mc",
+    "q": "How ___ is this pen? — It’s ten dollars.",
+    "o": [
+     "much",
+     "many",
+     "old",
+     "long"
+    ],
+    "a": 0,
+    "ex": "問價錢用 How much。"
+   },
+   {
+    "t": "mc",
+    "q": "Which is correct?",
+    "o": [
+     "He has a dog.",
+     "He have a dog.",
+     "He haves a dog.",
+     "He is have a dog."
+    ],
+    "a": 0,
+    "ex": "has 是 have 的第三人稱單數形。"
+   },
+   {
+    "t": "order",
+    "zh": "你什麼時候起床？",
+    "w": [
+     "When",
+     "do",
+     "you",
+     "get",
+     "up"
+    ],
+    "ex": "疑問詞 When 放句首，接 do you get up。"
+   },
+   {
+    "t": "order",
+    "zh": "她每天讀書。",
+    "w": [
+     "She",
+     "reads",
+     "books",
+     "every",
+     "day"
+    ],
+    "ex": "She 是第三人稱單數，動詞加 s。"
+   },
+   {
+    "t": "order",
+    "zh": "他不喜歡牛奶。",
+    "w": [
+     "He",
+     "doesn’t",
+     "like",
+     "milk"
+    ],
+    "ex": "第三人稱單數的否定用 doesn’t。"
+   }
+  ]
+ },
+ {
+  "id": "e3",
+  "grade": 7,
+  "name": "",
+  "tag": "",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "There ___ some milk in the glass.",
+    "o": [
+     "is",
+     "are",
+     "am",
+     "be"
+    ],
+    "a": 0,
+    "ex": "milk 是不可數名詞，用 There is。"
+   },
+   {
+    "t": "mc",
+    "q": "There ___ many students in the room.",
+    "o": [
+     "are",
+     "is",
+     "am",
+     "be"
+    ],
+    "a": 0,
+    "ex": "many students 是複數，用 There are。"
+   },
+   {
+    "t": "mc",
+    "q": "Is there a park near here? — Yes, there ___.",
+    "o": [
+     "is",
+     "are",
+     "does",
+     "has"
+    ],
+    "a": 0,
+    "ex": "Is there...? 肯定回答是 Yes, there is."
+   },
+   {
+    "t": "mc",
+    "q": "Are there any cats? — No, there ___.",
+    "o": [
+     "aren’t",
+     "isn’t",
+     "don’t",
+     "aren"
+    ],
+    "a": 0,
+    "ex": "Are there...? 否定回答是 No, there aren’t."
+   },
+   {
+    "t": "mc",
+    "q": "Tom is ___ now. （他正在跑步）",
+    "o": [
+     "running",
+     "run",
+     "runs",
+     "runned"
+    ],
+    "a": 0,
+    "ex": "run 變現在分詞要重複字尾 n 再加 ing。"
+   },
+   {
+    "t": "mc",
+    "q": "My sister is ___ a song.",
+    "o": [
+     "singing",
+     "sing",
+     "sings",
+     "sang"
+    ],
+    "a": 0,
+    "ex": "be 動詞後面接現在分詞 singing。"
+   },
+   {
+    "t": "mc",
+    "q": "They are ___ lunch now.",
+    "o": [
+     "having",
+     "have",
+     "haves",
+     "haved"
+    ],
+    "a": 0,
+    "ex": "have 變現在分詞是 having。"
+   },
+   {
+    "t": "mc",
+    "q": "The baby is ___ now.",
+    "o": [
+     "sleeping",
+     "sleeps",
+     "sleep",
+     "slept"
+    ],
+    "a": 0,
+    "ex": "is 後面接動詞 ing 形。"
+   },
+   {
+    "t": "mc",
+    "q": "Are you ___ TV? — Yes, I am.",
+    "o": [
+     "watching",
+     "watch",
+     "watches",
+     "watched"
+    ],
+    "a": 0,
+    "ex": "Are you 後面接現在分詞 watching。"
+   },
+   {
+    "t": "mc",
+    "q": "I ___ go to school by bike. （我從不）",
+    "o": [
+     "never",
+     "usual",
+     "always is",
+     "sometimes is"
+    ],
+    "a": 0,
+    "ex": "never 是頻率副詞，放在一般動詞前。"
+   },
+   {
+    "t": "mc",
+    "q": "She is ___ late. （她總是遲到）",
+    "o": [
+     "always",
+     "usually go",
+     "never are",
+     "often does"
+    ],
+    "a": 0,
+    "ex": "頻率副詞放在 be 動詞之後。"
+   },
+   {
+    "t": "mc",
+    "q": "I go to bed ___ ten o’clock.",
+    "o": [
+     "at",
+     "in",
+     "on",
+     "to"
+    ],
+    "a": 0,
+    "ex": "整點時間前面用 at。"
+   },
+   {
+    "t": "mc",
+    "q": "We have no class ___ Sunday.",
+    "o": [
+     "on",
+     "in",
+     "at",
+     "to"
+    ],
+    "a": 0,
+    "ex": "星期前面用 on。"
+   },
+   {
+    "t": "mc",
+    "q": "My birthday is ___ June.",
+    "o": [
+     "in",
+     "on",
+     "at",
+     "to"
+    ],
+    "a": 0,
+    "ex": "月份前面用 in。"
+   },
+   {
+    "t": "mc",
+    "q": "I am ___ Taichung. （我在台中）",
+    "o": [
+     "in",
+     "on",
+     "at",
+     "to"
+    ],
+    "a": 0,
+    "ex": "在城市裡用 in。"
+   },
+   {
+    "t": "mc",
+    "q": "The cat is ___ the chair. （貓在椅子旁邊）",
+    "o": [
+     "next to",
+     "in front",
+     "under of",
+     "on to"
+    ],
+    "a": 0,
+    "ex": "next to 表示在旁邊。"
+   },
+   {
+    "t": "mc",
+    "q": "It’s 3:30. 的英文怎麼念？",
+    "o": [
+     "three thirty",
+     "three three",
+     "thirty three",
+     "half three"
+    ],
+    "a": 0,
+    "ex": "3:30 念作 three thirty。"
+   },
+   {
+    "t": "mc",
+    "q": "What time do you have lunch? — I have lunch ___ noon.",
+    "o": [
+     "at",
+     "in",
+     "on",
+     "to"
+    ],
+    "a": 0,
+    "ex": "noon 前面用 at。"
+   },
+   {
+    "t": "mc",
+    "q": "How many ___ do you have?",
+    "o": [
+     "pens",
+     "pen",
+     "a pen",
+     "pen’s"
+    ],
+    "a": 0,
+    "ex": "How many 後面接複數名詞。"
+   },
+   {
+    "t": "mc",
+    "q": "Which one is a question?",
+    "o": [
+     "What is it?",
+     "It is a pen.",
+     "Open the door.",
+     "I like apples."
+    ],
+    "a": 0,
+    "ex": "問句通常以疑問詞或助動詞開頭，並以問號結尾。"
+   },
+   {
+    "t": "mc",
+    "q": "A: Happy birthday!  B: ___",
+    "o": [
+     "Thank you.",
+     "You’re welcome.",
+     "Good night.",
+     "Nice to meet you."
+    ],
+    "a": 0,
+    "ex": "別人祝福，回答 Thank you。"
+   },
+   {
+    "t": "mc",
+    "q": "A: Sorry!  B: ___",
+    "o": [
+     "That’s OK.",
+     "Thank you.",
+     "Good morning.",
+     "See you."
+    ],
+    "a": 0,
+    "ex": "對方道歉，可回答 That’s OK（沒關係）。"
+   },
+   {
+    "t": "order",
+    "zh": "桌上有三顆蘋果。",
+    "w": [
+     "There",
+     "are",
+     "three",
+     "apples",
+     "on",
+     "the",
+     "table"
+    ],
+    "ex": "There are ＋ 複數名詞 ＋ 地點。"
+   },
+   {
+    "t": "order",
+    "zh": "他正在寫功課。",
+    "w": [
+     "He",
+     "is",
+     "doing",
+     "his",
+     "homework"
+    ],
+    "ex": "現在進行式：is ＋ 動詞ing。"
+   },
+   {
+    "t": "order",
+    "zh": "我總是在晚上讀書。",
+    "w": [
+     "I",
+     "always",
+     "read",
+     "at",
+     "night"
+    ],
+    "ex": "always 放在一般動詞前。"
+   },
+   {
+    "t": "order",
+    "zh": "她們現在在圖書館裡。",
+    "w": [
+     "They",
+     "are",
+     "in",
+     "the",
+     "library",
+     "now"
+    ],
+    "ex": "They 是複數，用 are。"
+   }
+  ]
+ }
+]

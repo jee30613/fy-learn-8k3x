@@ -72,10 +72,11 @@ for f in sorted(glob.glob(H+'/banks/sci*.json')):
         if ex:ex[0]['qs'].extend(u['qs'])
         else:SCI[u['grade']].append(u)
 CAVE=open(H+'/cave.js',encoding='utf8').read().replace('__SCIDATA__',json.dumps(SCI,ensure_ascii=False))
+EN=[]
+for f in sorted(glob.glob(H+'/banks/en*.json')):EN+=json.load(open(f,encoding='utf8'))
+UI=rep(UI,"BANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));","(__ENDATA__).forEach(u=>{const b=BANK.find(x=>x.id===u.id);if(b)b.qs.push(...u.qs);else BANK.push(u)});\nBANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));").replace("__ENDATA__",json.dumps(EN,ensure_ascii=False))
 k=UI.rindex('render();')
 UI=UI[:k]+CAVE+"\n"+UI[k:]
-UI=rep(UI,"  });\n  return h+nav();\n },\n weak(){","  });\n  h+=typeof cvShopHTML===\"function\"?cvShopHTML():\"\";\n  return h+nav();\n },\n weak(){")
-UI=rep(UI,'農場和小店共用金幣。','農場、小店和洞穴共用金幣。')
 UI=rep(UI,'function hud(){','function hud(){\n if(screen==="cvfight"){$("#hud").innerHTML="";return}')
 UI=rep(UI,'const showStage=screen!=="tech"','const showStage=screen.slice(0,2)!=="cv"&&screen!=="tech"')
 UI=rep(UI,'hud();$("#ui").innerHTML=V[screen]();','hud();$("#ui").innerHTML=V[screen]();if(typeof cvAfter==="function")cvAfter();')
