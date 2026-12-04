@@ -1,5 +1,5 @@
 const fs=require('fs');
-function load(f){const m={exports:null};new Function('module',fs.readFileSync(f,'utf8')+'')(m);return m.exports}
+function load(f){return JSON.parse(fs.readFileSync(f,'utf8'))}
 let bad=0,tot=0;
 for(const f of process.argv.slice(2)){const U=load(f);
  for(const u of U){const cnt=[0,0,0,0];let longer=0;

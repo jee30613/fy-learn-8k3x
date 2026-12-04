@@ -43,4 +43,4 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 
 ## 已知小問題
 - 小圍欄（L3/L4）動物偶爾重疊；寵物靠近農夫時可能重疊。
-- 題庫尚未拆成獨立檔案；做題庫前先拆（建議 src/banks/科目-年級.js，build.py 讀入）。
+- 自然題庫在 src/banks/*.json（格式：單元物件 {id,grade,subj,name,tag,qs:[{t:"mc",q,o,a,ex}]}），檢查用 node src/tools/checkbank.js 與 lenflag.js；尚未接入遊戲（等打怪示意圖通過）。
