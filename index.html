@@ -838,9 +838,10 @@ const AU={ctx:null,mg:null,st:(()=>{try{const r=JSON.parse(localStorage.getItem(
   else if(n==="bell"){this.tone(m(88),t,.5,"sine",.18);this.tone(m(95),t+.12,.6,"sine",.12)}
   else if(n==="level"){[72,76,79,84,79,84,88].forEach((x,i)=>this.tone(m(x),t+i*.12,i===6?.5:.14,"square",.13))}},
  TH:{
-  farm:{bpm:120,mel:[76,79,76,72,74,76,79,0, 81,79,76,79,81,79,76,0, 77,81,77,74,76,79,76,72, 74,76,79,76,74,72,72,0],bass:[48,0,55,0,48,0,55,0, 45,0,52,0,45,0,52,0, 41,0,48,0,41,0,48,0, 43,0,50,0,43,0,50,0],mt:"square",mv:.045,bt:"triangle",bv:.08,md:.2,bd:.22},
+  farm:{bpm:96,mel:[79,0,0,76,0,74,72,0, 76,0,0,72,0,69,0,0, 77,0,0,74,0,72,69,0, 74,0,0,71,0,74,0,0],bass:[48,0,0,0,55,0,0,0, 45,0,0,0,52,0,0,0, 41,0,0,0,48,0,0,0, 43,0,0,0,50,0,0,0],mt:"triangle",mv:.08,bt:"sine",bv:.07,md:.45,bd:.5},
+  study:{bpm:80,mel:[77,0,0,0,81,0,79,0, 76,0,0,0,79,0,76,0, 74,0,0,0,77,0,74,0, 72,0,76,0,79,0,0,0],bass:[41,48,52,57,41,48,52,57, 40,47,52,55,40,47,52,55, 38,45,50,53,38,45,50,53, 36,43,48,52,36,43,48,52],mt:"sine",mv:.09,bt:"triangle",bv:.05,md:.6,bd:.35},
   shop:{bpm:84,mel:[76,0,79,0,83,0,79,0, 81,0,79,0,76,0,72,0, 74,0,77,0,81,0,77,0, 79,0,77,0,74,0,71,0],bass:[48,55,59,64,48,55,59,64, 45,52,55,60,45,52,55,60, 50,57,60,65,50,57,60,65, 43,50,53,59,43,50,53,59],mt:"triangle",mv:.09,bt:"sine",bv:.06,md:.55,bd:.3}},
- want(){return screen==="shop"||(screen==="quiz"&&typeof Q!=="undefined"&&Q&&Q.subj==="en")?"shop":"farm"},
+ want(){if(screen==="quiz"&&typeof Q!=="undefined"&&Q)return Q.subj==="en"?"shop":"study";return screen==="shop"?"shop":"farm"},
  sync(){const on=this.st.m>=2&&this.ctx&&this.ctx.state==="running"&&!document.hidden,th=this.want();
   if(!on){if(this.timer){clearInterval(this.timer);this.timer=null}this.theme="";return}
   if(this.theme!==th||!this.timer){this.theme=th;this.step=0;this.next=this.ctx.currentTime+.1;if(this.timer)clearInterval(this.timer);this.timer=setInterval(()=>this.sched(),100)}},
@@ -1839,8 +1840,8 @@ AU.sfx=function(n){if(CVS.indexOf(n)>=0){if(this.st.m<1||!this.init()||this.ctx.
   else if(n==="boss"){[45,45,43,40].forEach((x,i)=>T(m(x),t+i*.18,.3,"sawtooth",.18))}return}
  _sfx(n)};
 AU.TH.cave={bpm:76,mel:[69,0,72,0,76,0,72,0, 67,0,71,0,74,0,71,0, 65,0,69,0,72,0,69,0, 64,0,68,0,71,0,68,0],bass:[45,0,0,0,52,0,0,0, 43,0,0,0,50,0,0,0, 41,0,0,0,48,0,0,0, 40,0,0,0,47,0,0,0],mt:"triangle",mv:.08,bt:"sine",bv:.09,md:.5,bd:.6};
-AU.TH.fight={bpm:132,mel:[69,69,72,69,76,69,72,69, 67,67,71,67,74,67,71,67, 65,65,69,65,72,65,69,65, 64,64,68,64,71,68,71,0],bass:[45,45,45,45,45,45,45,45, 43,43,43,43,43,43,43,43, 41,41,41,41,41,41,41,41, 40,40,40,40,40,40,40,40],mt:"square",mv:.04,bt:"sawtooth",bv:.05,md:.14,bd:.14};
-AU.TH.boss={bpm:148,mel:[69,0,70,69,0,66,0,69, 65,0,66,65,0,62,0,65, 64,0,65,64,0,61,0,64, 63,64,66,0,64,63,0,0],bass:[33,33,0,33,33,0,33,0, 29,29,0,29,29,0,29,0, 28,28,0,28,28,0,28,0, 27,27,0,27,27,0,27,0],mt:"sawtooth",mv:.05,bt:"square",bv:.07,md:.13,bd:.12};
+AU.TH.fight={bpm:104,mel:[69,0,72,0,71,0,69,0, 67,0,0,0,69,0,72,0, 74,0,72,0,71,0,67,0, 69,0,0,0,0,0,0,0],bass:[45,0,52,0,45,0,52,0, 43,0,50,0,43,0,50,0, 41,0,48,0,41,0,48,0, 40,0,47,0,40,0,47,0],mt:"triangle",mv:.075,bt:"sine",bv:.08,md:.3,bd:.28};
+AU.TH.boss={bpm:92,mel:[74,0,0,77,0,76,74,0, 72,0,0,76,0,74,72,0, 70,0,0,74,0,72,70,0, 69,0,72,0,69,0,0,0],bass:[38,0,0,0,45,0,0,0, 36,0,0,0,43,0,0,0, 34,0,0,0,41,0,0,0, 33,0,0,0,40,0,0,0],mt:"triangle",mv:.08,bt:"sine",bv:.1,md:.38,bd:.6};
 const _want=AU.want.bind(AU);AU.want=function(){if(screen==="cvfight")return cvBossNow()?"boss":"fight";if(screen==="cvmap"||screen==="cvres")return"cave";return _want()};
 })();
 
