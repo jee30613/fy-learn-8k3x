@@ -236,9 +236,10 @@ const AU={ctx:null,mg:null,st:(()=>{try{const r=JSON.parse(localStorage.getItem(
   else if(n==="bell"){this.tone(m(88),t,.5,"sine",.18);this.tone(m(95),t+.12,.6,"sine",.12)}
   else if(n==="level"){[72,76,79,84,79,84,88].forEach((x,i)=>this.tone(m(x),t+i*.12,i===6?.5:.14,"square",.13))}},
  TH:{
-  farm:{bpm:120,mel:[76,79,76,72,74,76,79,0, 81,79,76,79,81,79,76,0, 77,81,77,74,76,79,76,72, 74,76,79,76,74,72,72,0],bass:[48,0,55,0,48,0,55,0, 45,0,52,0,45,0,52,0, 41,0,48,0,41,0,48,0, 43,0,50,0,43,0,50,0],mt:"square",mv:.045,bt:"triangle",bv:.08,md:.2,bd:.22},
+  farm:{bpm:96,mel:[79,0,0,76,0,74,72,0, 76,0,0,72,0,69,0,0, 77,0,0,74,0,72,69,0, 74,0,0,71,0,74,0,0],bass:[48,0,0,0,55,0,0,0, 45,0,0,0,52,0,0,0, 41,0,0,0,48,0,0,0, 43,0,0,0,50,0,0,0],mt:"triangle",mv:.08,bt:"sine",bv:.07,md:.45,bd:.5},
+  study:{bpm:80,mel:[77,0,0,0,81,0,79,0, 76,0,0,0,79,0,76,0, 74,0,0,0,77,0,74,0, 72,0,76,0,79,0,0,0],bass:[41,48,52,57,41,48,52,57, 40,47,52,55,40,47,52,55, 38,45,50,53,38,45,50,53, 36,43,48,52,36,43,48,52],mt:"sine",mv:.09,bt:"triangle",bv:.05,md:.6,bd:.35},
   shop:{bpm:84,mel:[76,0,79,0,83,0,79,0, 81,0,79,0,76,0,72,0, 74,0,77,0,81,0,77,0, 79,0,77,0,74,0,71,0],bass:[48,55,59,64,48,55,59,64, 45,52,55,60,45,52,55,60, 50,57,60,65,50,57,60,65, 43,50,53,59,43,50,53,59],mt:"triangle",mv:.09,bt:"sine",bv:.06,md:.55,bd:.3}},
- want(){return screen==="shop"||(screen==="quiz"&&typeof Q!=="undefined"&&Q&&Q.subj==="en")?"shop":"farm"},
+ want(){if(screen==="quiz"&&typeof Q!=="undefined"&&Q)return Q.subj==="en"?"shop":"study";return screen==="shop"?"shop":"farm"},
  sync(){const on=this.st.m>=2&&this.ctx&&this.ctx.state==="running"&&!document.hidden,th=this.want();
   if(!on){if(this.timer){clearInterval(this.timer);this.timer=null}this.theme="";return}
   if(this.theme!==th||!this.timer){this.theme=th;this.step=0;this.next=this.ctx.currentTime+.1;if(this.timer)clearInterval(this.timer);this.timer=setInterval(()=>this.sched(),100)}},
