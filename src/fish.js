@@ -26,7 +26,7 @@ const QC=["#a58a62","#b9c4d0","#ffd24a","#4ac8ff"],QN=["入門","普通","精良
 function FS(){if(!S.fish)S.fish={lv:1,rod:0,bait:0,useBait:true,dex:{},unit:"all",runs:0,best:0,kings:0};const f=S.fish;if(!f.dex)f.dex={};if(!f.unit)f.unit="all";return f}
 const units=()=>SOCD[grade()]||[];
 window.fsOpen=()=>units().length>0;
-window.fsAccTxt=function(){try{if(!fsOpen())return"姊姊的社會題庫準備中";const f=FS(),n=Object.keys(f.dex).length;return f.runs?"已釣 "+f.runs+" 輪・圖鑑 "+n+" / "+FISH.length:"還沒開始釣魚"}catch(e){return"還沒開始釣魚"}};
+window.fsAccTxt=function(){try{if(!fsOpen())return"社會題庫準備中";const f=FS(),n=Object.keys(f.dex).length;return f.runs?"已釣 "+f.runs+" 輪・圖鑑 "+n+" / "+FISH.length:"還沒開始釣魚"}catch(e){return"還沒開始釣魚"}};
 const poolAll=()=>{const out=[];units().forEach(u=>u.qs.forEach((q,i)=>out.push(Object.assign({},q,{id:u.id+"-"+i,uid:u.id,uname:u.name}))));return out};
 const isWeak=q=>{const s=S.qstat[q.id];return !!(s&&s.c<s.a)};
 const weakCount=()=>poolAll().filter(isWeak).length;
@@ -182,7 +182,7 @@ function fsPaint(){const a=document.getElementById("fsqw");if(a)a.innerHTML=qPan
 const stage=(extra)=>'<div id="fsw" class="fswrap"><canvas id="fsc" width="160" height="112"></canvas>'+(extra||"")+'</div>';
 const unitSel=()=>{const f=FS(),us=units();return'<select class="inp" onchange="fsUnit(this.value)" style="width:100%;font-size:16px">'+[{id:"all",name:"全部混合"},{id:"weak",name:"只練弱項（目前有 "+weakCount()+" 題）"}].concat(us.map(u=>{const s=S.ustat[u.id];return{id:u.id,name:u.name+(s&&s.a?"（正確率 "+Math.round(s.c/s.a*100)+"%）":"")}})).map(u=>'<option value="'+u.id+'"'+(f.unit===u.id?" selected":"")+">"+esc(u.name)+"</option>").join("")+"</select>"};
 V.fsmap=function(){const f=FS();let h='<h1>⚓ 社會港口</h1><p class="sub" style="margin-bottom:10px">答對釣到魚，答錯會釣到垃圾。每輪 10 竿，不計時。</p>';
- if(!fsOpen())return h+'<div class="panel">這個年級的社會題庫還在準備中，先讓弟弟玩喔。</div>'+nav();
+ if(!fsOpen())return h+'<div class="panel">這個年級的社會題庫還在準備中。</div>'+nav();
  h+=stage(chip("港口 Lv"+f.lv+" "+HL[f.lv-1].n));
  h+='<div class="panel" style="margin-top:12px"><div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">'+imgU(rodURL(f.rod),32)+"<b>"+ROD[f.rod].n+'</b>'+imgU(baitURL(),28)+"<span>魚餌 ×"+f.bait+'</span><button class="link" style="margin-left:auto" onclick="go(\'fsdex\')">魚圖鑑 '+Object.keys(f.dex).length+" / "+FISH.length+"</button></div>";
  if(f.bait>0)h+='<label class="fsck"><input type="checkbox" '+(f.useBait?"checked":"")+' onchange="fsBaitToggle()"> 這一輪帶魚餌（'+BAIT.st+'）</label>';
