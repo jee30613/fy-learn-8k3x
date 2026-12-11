@@ -575,6 +575,7 @@ const Scene={
   this.tile(DI,72,64,40);this.tile(DI,73,84,46);this.tile(DI,84,110,38+Math.sin(T*3)*1);this.tile(DI,85,26,44+Math.sin(T*3+2)*1);this.dim();
  },
  th_social(T){
+  if(window.fsThumb&&window.fsOpen&&fsOpen()){fsThumb(ctx,T);return}
   ctx.fillStyle="#3B8FD0";ctx.fillRect(0,0,160,72);ctx.fillStyle="#6BB4E6";for(let k=0;k<9;k++)ctx.fillRect((k*37+Math.floor(T*10))%150,8+k*7,8,1);
   ctx.fillStyle="#E8D3A0";ctx.fillRect(0,50,160,22);ctx.fillStyle="#84C669";ctx.fillRect(0,56,160,16);
   ctx.fillStyle="#3B2A2D";ctx.fillRect(20,38,40,10);ctx.fillStyle="#B9824E";ctx.fillRect(22,40,36,6);
@@ -766,7 +767,7 @@ function ensureShop(){if(!S.w)S.w={};if(!S.brk)S.brk=0;if(!S.wkdone)S.wkdone=0;i
 const unlocked=()=>{const n=5+Math.floor(S.shop.served/4);return DISHES.filter((d,i)=>i<n&&d.tier<=LVT[S.shop.lv-1])};
 const stars=d=>{const c=S.shop.dc[d.id]||0;return c>=6?3:c>=3?2:c>=1?1:0};
 const dishPrice=(d,vip)=>(d.base+Math.max(0,stars(d)-1))*(vip?2:1)+(S.tech.sign?1:0)+(S.tech.tables?1:0);
-const enAcc=()=>{let a=0,c=0;for(const k in S.ustat){a+=S.ustat[k].a;c+=S.ustat[k].c}return{a,c}};
+const enAcc=()=>{let a=0,c=0;const ids={};BANK.forEach(b=>ids[b.id]=1);for(const k in S.ustat){if(!ids[k])continue;a+=S.ustat[k].a;c+=S.ustat[k].c}return{a,c}};
 function upShop(){const nl=S.shop.lv+1;if(nl<=4&&S.coins>=LVC[nl-1]){S.coins-=LVC[nl-1];S.shop.lv=nl;AU.sfx("level");save();render()}}
 function setUnit(u){S.shop.unit=u;save();render()}
 function ansEn(val){
@@ -1399,7 +1400,7 @@ function gen4n(t,lv){
 /*END M4*/
 const bubble=(txt)=>'<div class="panel who">'+wiz()+'<div class="t">'+txt+'</div></div>';
 function hud(){
- if(screen==="cvfight"){$("#hud").innerHTML="";return}
+ if(screen==="cvfight"||screen==="fsfish"){$("#hud").innerHTML="";return}
  if(screen==="profile"||screen==="newp"||screen==="code"){$("#hud").innerHTML="";return}
  if(screen==="quiz"){$("#hud").innerHTML='<div class="row" style="margin-bottom:8px"><span class="chip">'+(Q.subj==="en"?"第 "+Q.i+" / 10 位客人":"第 "+Q.i+" / 10 題")+'</span><button class="link" onclick="ask(\'要離開這回練習嗎？\',()=>go(\'home\'))">離開</button></div><div class="bar" style="margin-bottom:10px"><i style="width:'+(Q.i-1+(Q.done?1:0))*10+'%"></i></div>';return}
  $("#hud").innerHTML=(screen==="home"?bubble(homeMsg()):"")+'<div class="hud"><button class="chip pf" onclick="go(\'profile\')">'+(cur()?avH(cur(),1)+esc(cur().name):"")+'</button><span class="chip"><i class="coin"></i>'+S.coins+'</span><span class="chip">🔥 連續 '+(S.last===today()||S.last===yest()?S.streak:0)+' 天</span><span class="chip">✔ 答對 '+S.total+'</span></div>';
@@ -1410,7 +1411,7 @@ const enWeak=()=>{const e=enAcc();return e.a>=3&&(e.a-e.c)/e.a>=.3};
 function cvAccTxt(){try{const c=S.cave;return c&&c.runs?"已挑戰 "+c.runs+" 場・最深第 "+c.best+" 層":"還沒開始挑戰"}catch(e){return"還沒開始挑戰"}}
 function zones(){
  const H=360,IS=[[44,52],[116,118],[44,184],[116,250],[44,316]];
- const L=[["農場 · 數學","farm",!!weakest()],["小鎮 · 英文","shop",enWeak()],["洞穴 · 自然","cvmap",false],["書院 · 國文 🔒",null,false],["港口 · 社會 🔒",null,false]];
+ const L=[["農場 · 數學","farm",!!weakest()],["小鎮 · 英文","shop",enWeak()],["洞穴 · 自然","cvmap",false],["書院 · 國文 🔒",null,false],[fsOpen()?"港口 · 社會":"港口 · 社會 🔒",fsOpen()?"fsmap":null,false]];
  return IS.map((p,i)=>'<button class="zone" '+(L[i][1]?'onclick="go(\''+L[i][1]+'\')"':'disabled')+' style="left:'+(p[0]-38)/1.6+'%;top:'+(p[1]-38)/H*100+'%;width:'+76/1.6+'%;height:'+88/H*100+'%"><span class="zl">'+L[i][0]+'</span>'+(L[i][2]?'<b class="bd">！</b>':'')+'</button>').join("");
 }
 const done=()=>S.last===today();
@@ -1420,8 +1421,8 @@ const mathAcc=()=>{let a=0,c=0;for(const k in S.stats){a+=S.stats[k].a;c+=S.stat
 function cards(){
  const ma=mathAcc(),ea=enAcc(),pr=x=>x.a?"已練 "+x.a+" 題・正確率 "+Math.round(x.c/x.a*100)+"%":"還沒開始練習";
  const L=[["farm","數學 · 農場","養成：答對澆水、作物長大",pr(ma),!!weakest(),true],["shop","英文 · 小店","經營：答對上菜、客人坐滿店",pr(ea),enWeak(),true],
-  ["cvmap","自然 · 洞穴","探險打怪：答對攻擊、答錯被反擊",cvAccTxt(),false,true],["chinese","國文 · 書院","修復解謎：修書、找錯字、補成語","即將開放",false,false],["social","社會 · 港口","旅行收集：航海、集地圖碎片","即將開放",false,false]];
- return L.map(l=>'<button class="card'+(l[5]?"":" lock")+'" '+(l[5]?'onclick="go(\''+l[0]+'\')"':'disabled')+'><canvas class="thumb" data-g="'+(l[0]==="cvmap"?"nature":l[0])+'" width="160" height="72"></canvas>'+(l[4]?'<b class="bd">！</b>':'')+'<div class="cap"><b>'+(l[5]?"":"🔒 ")+l[1]+'</b><span>'+l[2]+'</span><span>'+l[3]+'</span></div></button>').join("");
+  ["cvmap","自然 · 洞穴","探險打怪：答對攻擊、答錯被反擊",cvAccTxt(),false,true],["chinese","國文 · 書院","修復解謎：修書、找錯字、補成語","即將開放",false,false],[fsOpen()?"fsmap":"social","社會 · 港口","釣魚收集：答對釣到魚、答錯釣到垃圾",fsAccTxt(),false,fsOpen()]];
+ return L.map(l=>'<button class="card'+(l[5]?"":" lock")+'" '+(l[5]?'onclick="go(\''+l[0]+'\')"':'disabled')+'><canvas class="thumb" data-g="'+(l[0]==="cvmap"?"nature":l[0]==="fsmap"?"social":l[0])+'" width="160" height="72"></canvas>'+(l[4]?'<b class="bd">！</b>':'')+'<div class="cap"><b>'+(l[5]?"":"🔒 ")+l[1]+'</b><span>'+l[2]+'</span><span>'+l[3]+'</span></div></button>').join("");
 }
 const V={
  code(){const o=XP.mode==="out";return '<h1>'+(o?"備份進度":"匯入進度")+'</h1><div class="panel"><div class="sub">'+(o?"把下面整段代碼複製起來，到另一台裝置按「用進度代碼匯入」貼上，進度就會過去。":"貼上另一台裝置複製的進度代碼。同名同年級的玩家會被覆蓋。")+'</div><textarea id="codeta" class="inp" rows="6" style="font-size:13px" '+(o?'readonly':'oninput="XP.text=this.value"')+'>'+esc(XP.text)+'</textarea>'+(XP.err?'<div style="margin-top:6px;font-weight:700">'+XP.err+'</div>':'')+'</div>'+(o?'<button class="main" onclick="cpCode()">複製代碼</button>':'<button class="main" onclick="impGo()">匯入</button>')+'<div style="text-align:center;margin-top:10px"><button class="link" onclick="go(\'profile\')">返回</button></div>'},
@@ -1500,14 +1501,16 @@ const V={
   const shopLi=k=>TECH.filter(t=>grp(t)===k&&!hideT(t)).sort((a,b)=>(S.tech[a.id]?1:0)-(S.tech[b.id]?1:0)||(LVREQ[a.id]||1)-(LVREQ[b.id]||1)||a.cost-b.cost);
   let h;
   if(!SHP){
-   h='<h1>商城</h1><p class="sub" style="margin-bottom:12px">先選要去哪一間商店。農場、小店和洞穴共用金幣。</p><div class="panel" style="margin-bottom:12px"><b>目前金幣</b>　<span class="chip"><i class="coin"></i>'+S.coins+'</span></div>';
+   h='<h1>商城</h1><p class="sub" style="margin-bottom:12px">先選要去哪一間商店。農場、小店、洞穴和港口共用金幣。</p><div class="panel" style="margin-bottom:12px"><b>目前金幣</b>　<span class="chip"><i class="coin"></i>'+S.coins+'</span></div>';
    const cvc=typeof cvShopCount==="function"?cvShopCount():[0,0];
-   [["farm","🌾","農場商店","作物、動物、裝飾",(()=>{const l=shopLi("farm");return l.filter(t=>S.tech[t.id]).length+" / "+l.length})()],["shop","🍽️","餐廳商店","小店裝潢與擺設",(()=>{const l=shopLi("shop");return l.filter(t=>S.tech[t.id]).length+" / "+l.length})()],["cave","⚔️","洞穴商店","武器、盾牌、頭盔、藥水",cvc[0]+" / "+cvc[1]]].forEach(x=>{
+   [["farm","🌾","農場商店","作物、動物、裝飾",(()=>{const l=shopLi("farm");return l.filter(t=>S.tech[t.id]).length+" / "+l.length})()],["shop","🍽️","餐廳商店","小店裝潢與擺設",(()=>{const l=shopLi("shop");return l.filter(t=>S.tech[t.id]).length+" / "+l.length})()],["cave","⚔️","洞穴商店","武器、盾牌、頭盔、藥水",cvc[0]+" / "+cvc[1]],["harbor","🎣","港口商店","釣竿、魚餌、港口升級",(()=>{const x=fsShopCount();return x[0]+" / "+x[1]})()]].forEach(x=>{
     h+='<button class="panel item" style="width:100%;text-align:left;margin-bottom:12px;padding:14px" onclick="shopGo(\''+x[0]+'\')"><span class="eic" style="font-size:40px">'+x[1]+'</span><div class="t"><b style="font-size:19px">'+x[2]+'</b><div class="sub">'+x[3]+'</div></div><span class="chip">已買 '+x[4]+'</span></button>'});
   }else{
-   const nm={farm:"🌾 農場商店",shop:"🍽️ 餐廳商店",cave:"⚔️ 洞穴商店"}[SHP];
+   const nm={farm:"🌾 農場商店",shop:"🍽️ 餐廳商店",cave:"⚔️ 洞穴商店",harbor:"🎣 港口商店"}[SHP];
    h='<div class="row" style="margin-bottom:10px"><button class="link" onclick="shopGo(null)">← 商店選單</button><span class="chip"><i class="coin"></i>'+S.coins+'</span></div><h1>'+nm+'</h1>';
-   if(SHP==="cave"){
+   if(SHP==="harbor"){if(["r","b","h"].indexOf(SHT)<0)SHT="r";
+    h+='<div class="row" style="gap:6px;margin:8px 0 10px">'+[["r","釣竿"],["b","魚餌"],["h","港口升級"]].map(c=>tabBtn(c[1],0,SHT===c[0],"shopTab('"+c[0]+"')")).join("")+'</div>'+fsShopHTML(SHT);
+   }else if(SHP==="cave"){
     const cats=[["w","武器"],["s","盾牌"],["e","頭盔"],["p","藥水"]];
     h+='<div class="row" style="gap:6px;margin:8px 0 10px">'+cats.map(c=>tabBtn(c[1],0,SHT===c[0],"shopTab('"+c[0]+"')")).join("")+'</div>'+cvShopHTML(SHT);
    }else{
@@ -1528,6 +1531,7 @@ const V={
    h+='<div class="panel"><div class="row"><b>'+u.name+wtag("e:"+u.id)+'</b><span class="sub">'+(s?s.a:0)+' 題</span></div><div class="sub">'+u.tag+'</div><div class="bar" style="margin:8px 0 4px"><i style="width:'+(r||0)+'%"></i></div><div class="sub">'+(r===null?"還沒練習":"正確率 "+r+"%")+'</div></div>'});
   const all=[].concat.apply([],BANK.filter(b=>b.grade===grade()).map(b=>b.qs)),bad=all.filter(q=>S.qstat[q.id]&&S.qstat[q.id].c<S.qstat[q.id].a).sort((x,y)=>(S.qstat[y.id].a-S.qstat[y.id].c)-(S.qstat[x.id].a-S.qstat[x.id].c)).slice(0,5);
   if(bad.length)h+='<div class="panel"><b>常錯的英文題</b>'+bad.map(q=>'<div style="margin-top:6px">'+(q.t==="mc"?q.q+' → '+q.o[q.a]:q.zh+' → '+q.w.join(" "))+'</div>').join("")+'</div>';
+  h+=(typeof fsWeakHTML==="function"?fsWeakHTML():"");
   if(S.flags.length)h+='<h2>被標記的題目</h2><div class="panel">'+S.flags.slice(-8).map(f=>'<div>'+f.q+' <span class="sub">'+f.t+'</span></div>').join("")+'</div>';
   h+=achPanel();
   return h+'<div style="text-align:center"><button class="link" onclick="reset()">清除所有進度</button></div>'+nav();
@@ -1536,7 +1540,7 @@ const V={
 function render(){
  if(!cur()&&screen!=="newp"&&screen!=="code")screen="profile";
  ensureShop();
- const showStage=screen.slice(0,2)!=="cv"&&screen!=="tech"&&screen!=="weak"&&screen!=="home"&&screen!=="profile"&&screen!=="newp"&&screen!=="code";
+ const showStage=screen.slice(0,2)!=="cv"&&screen.slice(0,2)!=="fs"&&screen!=="tech"&&screen!=="weak"&&screen!=="home"&&screen!=="profile"&&screen!=="newp"&&screen!=="code";
  Scene.mode=screen==="home"?"island":(screen==="shop"||((screen==="quiz"||screen==="result")&&Q&&Q.subj==="en"))?"shop":"farm";
  if(screen!=="tech")SHP=null;
  $("#stage").style.display=showStage?"block":"none";
@@ -1547,7 +1551,7 @@ function render(){
  if(screen==="shop")Scene.resetCrowd();
  if(screen==="result"&&Scene.mode==="farm")Scene.cheer=120;
  $("#zones").innerHTML="";
- hud();$("#ui").innerHTML=V[screen]();if(typeof cvAfter==="function")cvAfter();
+ hud();$("#ui").innerHTML=V[screen]();if(typeof cvAfter==="function")cvAfter();if(typeof fsAfter==="function")fsAfter();
  (()=>{const k=screen+(Q?Q.i:0);if(k!==window._k){window._k=k;window.scrollTo(0,0)}})();
 }
 try{const _b=buy;buy=function(id){if(LVREQ[id]&&FL()<LVREQ[id])return;const had=!!S.tech[id];_b(id);if(!had&&S.tech[id])AU.sfx("coin")};const _f=finish;finish=function(){_f.apply(this,arguments);AU.sfx(Q&&Q.ok>=7?"level":"coin")}}catch(e){}
@@ -1843,6 +1847,236 @@ AU.TH.cave={bpm:76,mel:[69,0,72,0,76,0,72,0, 67,0,71,0,74,0,71,0, 65,0,69,0,72,0
 AU.TH.fight={bpm:104,mel:[69,0,72,0,71,0,69,0, 67,0,0,0,69,0,72,0, 74,0,72,0,71,0,67,0, 69,0,0,0,0,0,0,0],bass:[45,0,52,0,45,0,52,0, 43,0,50,0,43,0,50,0, 41,0,48,0,41,0,48,0, 40,0,47,0,40,0,47,0],mt:"triangle",mv:.075,bt:"sine",bv:.08,md:.3,bd:.28};
 AU.TH.boss={bpm:92,mel:[74,0,0,77,0,76,74,0, 72,0,0,76,0,74,72,0, 70,0,0,74,0,72,70,0, 69,0,72,0,69,0,0,0],bass:[38,0,0,0,45,0,0,0, 36,0,0,0,43,0,0,0, 34,0,0,0,41,0,0,0, 33,0,0,0,40,0,0,0],mt:"triangle",mv:.08,bt:"sine",bv:.1,md:.38,bd:.6};
 const _want=AU.want.bind(AU);AU.want=function(){if(screen==="cvfight")return cvBossNow()?"boss":"fight";if(screen==="cvmap"||screen==="cvres")return"cave";return _want()};
+})();
+
+/* ===== 社會港口・釣魚（fish.js）=====
+   由 build.py 在 cave.js 之後嵌入。依賴：S、save、render、go、screen、cur、grade、gain、AU、esc、nav、today、wkWeek、goalCheck、ask */
+const SOCD={"4": [{"id": "soc4d1", "grade": 4, "subj": "soc", "name": "4-1 家鄉的傳統節慶", "tag": "漢人節慶、原住民族祭典", "qs": [{"t": "mc", "q": "春節是農曆的哪一天？", "o": ["五月初五", "正月初一", "八月十五", "正月十五"], "a": 1, "ex": "春節是農曆正月初一，是新一年的開始。正月十五是元宵節，五月初五是端午節，八月十五是中秋節。", "d": 1}, {"t": "mc", "q": "除夕晚上全家人團聚吃的那一餐，叫做什麼？", "o": ["喜酒", "年夜飯", "尾牙", "滿月酒"], "a": 1, "ex": "除夕是農曆一年的最後一天，全家人一起吃年夜飯，也叫圍爐。尾牙是農曆十二月十六日老闆請員工吃飯，喜酒是結婚請客，滿月酒是慶祝小嬰兒出生滿一個月。", "d": 1}, {"t": "mc", "q": "過年時家家戶戶貼春聯，主要是為了什麼？", "o": ["紀念屈原投江", "慶祝小米豐收", "紀念孔子生日", "迎接新年好運"], "a": 3, "ex": "春聯寫著吉祥的話，貼在門口迎接新年、祈求一整年好運。紀念屈原是端午節的傳說，慶祝小米豐收是許多原住民族祭典的意義，紀念孔子是教師節。", "d": 1}, {"t": "mc", "q": "元宵節最常吃的食物是什麼？", "o": ["湯圓", "粽子", "月餅", "潤餅"], "a": 0, "ex": "元宵節吃湯圓，圓圓的象徵團圓。粽子是端午節吃的，月餅是中秋節吃的，潤餅是很多人在清明節前後吃的。", "d": 1}, {"t": "mc", "q": "元宵節晚上大家提燈籠、看花燈，還會一起玩什麼？", "o": ["登高", "划龍舟", "圍爐", "猜燈謎"], "a": 3, "ex": "元宵節有提燈籠、賞花燈、猜燈謎的習俗。划龍舟是端午節，登高是重陽節，圍爐是除夕。", "d": 1}, {"t": "mc", "q": "清明節最重要的活動是什麼？", "o": ["划龍舟", "提燈籠猜燈謎", "掃墓、祭祖", "吃月餅賞月"], "a": 2, "ex": "清明節大家回去整理祖先的墳墓、祭拜祖先，表示慎終追遠。划龍舟是端午節，吃月餅賞月是中秋節，提燈籠猜燈謎是元宵節。", "d": 1}, {"t": "mc", "q": "清明節每年都在國曆4月4日或5日前後，不是固定在農曆某一天，為什麼？", "o": ["政府每年用抽籤的方式來決定", "清明節是從外國傳來的節日", "清明是節氣，依太陽運行來訂", "要配合學校放春假的日子"], "a": 2, "ex": "大部分漢人節慶照農曆，但清明是二十四節氣之一，節氣是依太陽運行訂的，所以落在國曆差不多同一天。它不是抽籤決定，也不是外國傳入的節日。", "d": 3}, {"t": "mc", "q": "端午節是農曆的哪一天？", "o": ["九月初九", "五月初五", "正月十五", "七月十五"], "a": 1, "ex": "端午節在農曆五月初五。正月十五是元宵節，七月十五是中元節，九月初九是重陽節。", "d": 1}, {"t": "mc", "q": "下面哪一組是端午節的習俗？", "o": ["划龍舟、吃粽子", "賞月、吃柚子", "登高、敬老", "吃湯圓、猜燈謎"], "a": 0, "ex": "端午節有划龍舟、吃粽子的習俗。吃湯圓、猜燈謎是元宵節，賞月、吃柚子是中秋節，登高、敬老是重陽節。", "d": 1}, {"t": "mc", "q": "端午節在門口掛艾草和菖蒲，主要希望怎樣？", "o": ["感謝老師", "慶祝收成", "驅蟲避邪", "迎接新年"], "a": 2, "ex": "端午節前後天氣變熱，蚊蟲變多，古人在門口掛艾草、菖蒲，希望驅蟲避邪、保平安。慶祝收成、迎接新年、感謝老師都不是掛艾草的原因。", "d": 2}, {"t": "mc", "q": "傳說端午節划龍舟、吃粽子，是為了紀念誰？", "o": ["孔子", "屈原", "嫦娥", "媽祖"], "a": 1, "ex": "傳說屈原投江後，人們划船去找他，並把粽子丟進江裡，不讓魚吃他。孔子和教師節有關，嫦娥是中秋節的傳說，媽祖是保佑出海平安的神明。", "d": 2}, {"t": "mc", "q": "中秋節是農曆的哪一天？", "o": ["正月初一", "九月初九", "八月十五", "五月初五"], "a": 2, "ex": "中秋節在農曆八月十五，這天月亮又圓又亮。五月初五是端午節，正月初一是春節，九月初九是重陽節。", "d": 1}, {"t": "mc", "q": "中秋節最主要的意義是什麼？", "o": ["敬老尊賢", "驅蟲避邪", "家人團圓", "掃墓祭祖"], "a": 2, "ex": "中秋節的月亮最圓，象徵家人團圓。驅蟲避邪是端午節，掃墓祭祖是清明節，敬老是重陽節的意義。", "d": 1}, {"t": "mc", "q": "在臺灣，中秋節很多家庭會一起做什麼？", "o": ["放鞭炮、拜年", "掃墓、吃潤餅", "划龍舟、吃粽子", "賞月、吃月餅"], "a": 3, "ex": "臺灣的中秋節常見賞月、吃月餅和柚子，很多家庭也會一起烤肉。划龍舟是端午節，掃墓是清明節，拜年是春節。", "d": 1}, {"t": "mc", "q": "重陽節（農曆九月初九）有哪些習俗？", "o": ["登高、敬老", "猜燈謎、提燈籠", "吃年夜飯", "吃粽子、划龍舟"], "a": 0, "ex": "重陽節有登高的習俗，也是敬老的日子，又叫老人節。吃粽子是端午節，猜燈謎是元宵節，吃年夜飯是除夕。", "d": 2}, {"t": "mc", "q": "中元節（農曆七月十五）家家戶戶準備祭品祭拜，這個活動叫做什麼？", "o": ["普渡", "登高", "圍爐", "拜年"], "a": 0, "ex": "中元節的普渡是準備祭品祭拜，祈求平安。圍爐是除夕吃年夜飯，拜年是春節，登高是重陽節。", "d": 2}, {"t": "mc", "q": "冬至這一天，很多家庭會吃什麼？", "o": ["月餅", "潤餅", "湯圓", "粽子"], "a": 2, "ex": "冬至有吃湯圓的習俗，表示又長大一歲、全家團圓。粽子是端午節，月餅是中秋節，潤餅常在清明節前後吃。", "d": 2}, {"t": "mc", "q": "漢人的傳統節慶，大多照哪一種曆法決定日期？", "o": ["國曆", "每個月的第一個星期日", "農曆", "學校行事曆"], "a": 2, "ex": "春節、元宵、端午、中秋等漢人傳統節慶大多照農曆，所以每年在國曆上的日子不一樣。國曆是國慶日、教師節這類節日使用的。", "d": 2}, {"t": "mc", "q": "下面哪一個是漢人的傳統節慶？", "o": ["教師節", "豐年祭", "聖誕節", "端午節"], "a": 3, "ex": "端午節是漢人的傳統節慶。聖誕節是從西方傳來的節日，豐年祭是阿美族的祭典，教師節是國曆9月28日訂的現代節日。", "d": 1}, {"t": "mc", "q": "客家人在農曆正月二十過「天穿日」，傳說和誰補天有關？", "o": ["女媧", "屈原", "嫦娥", "后羿"], "a": 0, "ex": "客家人傳說這天女媧補天，所以要休息、不下田，還會吃甜粄「補天穿」。屈原和端午節有關，嫦娥奔月是中秋節的傳說，后羿是射太陽的故事。", "d": 3}, {"t": "mc", "q": "阿美族一年中最重要的祭典是什麼？", "o": ["五年祭", "豐年祭", "矮靈祭", "飛魚祭"], "a": 1, "ex": "豐年祭是阿美族最重要的祭典。飛魚祭是達悟族，矮靈祭是賽夏族，五年祭是排灣族的祭典。", "d": 1}, {"t": "mc", "q": "阿美族的豐年祭，主要的意義是什麼？", "o": ["迎接送禮的聖誕老人", "祭拜海上守護神媽祖", "紀念投江的屈原", "感謝祖靈、慶祝豐收"], "a": 3, "ex": "豐年祭在夏天收成後舉行，感謝祖靈保佑、慶祝豐收，也讓族人團聚。紀念屈原是端午節的傳說，聖誕老人和聖誕節有關，媽祖是漢人信仰的神明。", "d": 2}, {"t": "mc", "q": "住在蘭嶼的達悟族，有一個和捕魚有關的重要祭典，叫做什麼？", "o": ["射耳祭", "飛魚祭", "豐年祭", "矮靈祭"], "a": 1, "ex": "達悟族靠海生活，飛魚祭是他們重要的祭典。豐年祭是阿美族，射耳祭是布農族，矮靈祭是賽夏族。", "d": 1}, {"t": "mc", "q": "達悟族舉行飛魚祭，主要祈求什麼？", "o": ["飛魚豐收、出海平安", "做生意賺大錢", "上山打獵捕到很多山豬", "冬天山上下大雪"], "a": 0, "ex": "達悟族的生活和海洋緊密相連，飛魚祭祈求飛魚豐收、族人出海平安。打獵、下雪、做生意都和飛魚祭無關。", "d": 2}, {"t": "mc", "q": "賽夏族的矮靈祭（巴斯達隘）多久舉行一次？", "o": ["每五年一次", "每兩年一次", "每一百年一次", "每年兩次"], "a": 1, "ex": "賽夏族的矮靈祭每兩年舉行一次，每十年擴大舉行一次。每五年一次的是排灣族的五年祭。", "d": 3}, {"t": "mc", "q": "排灣族的五年祭，主要是迎接誰回來部落？", "o": ["媽祖", "聖誕老人", "灶神", "祖靈"], "a": 3, "ex": "排灣族相信祖靈每五年回到部落一次，五年祭就是迎接、款待並送走祖靈。媽祖和灶神是漢人信仰，聖誕老人和聖誕節有關。", "d": 2}, {"t": "mc", "q": "布農族的射耳祭，男孩會練習射箭，這和哪一種傳統生活有關？", "o": ["捕飛魚", "打獵", "種稻米", "做生意"], "a": 1, "ex": "布農族傳統上靠打獵和種小米生活，射耳祭讓男孩練習射箭、學習打獵的本領。捕飛魚是達悟族的生活，做生意、種稻米都不是射耳祭的重點。", "d": 2}, {"t": "mc", "q": "許多原住民族的祭典，和哪一種作物的播種與收成有關？", "o": ["茶葉", "甘蔗", "咖啡", "小米"], "a": 3, "ex": "小米是許多原住民族的傳統主食，從播種到收成都有祭儀，例如小米收穫祭。咖啡、茶葉、甘蔗不是原住民族傳統祭典的主角。", "d": 2}, {"t": "mc", "q": "原住民族的傳統祭典，通常由誰帶領？", "o": ["來參觀的觀光客", "部落頭目或長老", "縣政府的縣長", "學校的老師"], "a": 1, "ex": "原住民族的祭典由部落的頭目、長老或祭司帶領，依照傳統規矩進行。縣長、老師和觀光客都不是主持祭典的人。", "d": 2}, {"t": "mc", "q": "去參觀原住民族的祭典時，下面哪一種做法最合宜？", "o": ["在旁邊大聲嘻笑聊天", "拿走祭品回家當紀念", "自己走進祭場裡拍照", "尊重禁忌，聽族人指示"], "a": 3, "ex": "祭典對族人來說很神聖，參觀時要尊重禁忌、聽族人的指示。闖進祭場、大聲嘻笑、拿走祭品都不尊重人家的文化。", "d": 1}, {"t": "mc", "q": "漢人和原住民族的傳統節慶，有什麼相同的地方？", "o": ["都有感謝和祈求平安的意義", "都在農曆正月初一這天舉行", "都是從外國傳到臺灣來的", "都一定要吃粽子和月餅"], "a": 0, "ex": "不論是漢人的節慶或原住民族的祭典，都表達感謝、祈求平安豐收，也讓家人、族人團聚。它們日期不同，吃的食物也不同，而且都是臺灣本來就有的傳統。", "d": 2}, {"t": "mc", "q": "漢人節慶和原住民族祭典在決定日期上，常見的不同是什麼？", "o": ["漢人節慶全部都集中在夏天", "原住民族祭典都在國曆1月1日", "兩種都由政府每年抽籤決定日期", "漢人看農曆，原住民族看季節"], "a": 3, "ex": "漢人節慶大多照農曆固定日期；原住民族祭典常配合季節、作物收成或捕魚時節，由部落決定。兩者都不是抽籤，原住民族祭典也不是都在1月1日，漢人節慶分布在一年四季。", "d": 3}]}, {"id": "soc4d2", "grade": 4, "subj": "soc", "name": "4-2 家鄉的特色節慶活動", "tag": "地方特色節慶、外來文化節日", "qs": [{"t": "mc", "q": "新北市平溪在元宵節前後，最有名的活動是什麼？", "o": ["划龍舟", "鹽水蜂炮", "放天燈", "搶孤"], "a": 2, "ex": "平溪放天燈很有名，大家把願望寫在天燈上。鹽水蜂炮在臺南，搶孤在宜蘭頭城，划龍舟是端午節的活動。", "d": 1}, {"t": "mc", "q": "臺南鹽水蜂炮最早是怎麼來的？", "o": ["為了紀念投江的屈原", "外國人傳來的新年活動", "為了慶祝飛魚豐收", "清朝時為了驅除瘟疫"], "a": 3, "ex": "清朝時鹽水發生瘟疫，居民請關聖帝君出來遶境，一路燃放鞭炮驅疫，後來變成元宵節的蜂炮活動。飛魚祭是達悟族，紀念屈原是端午節，蜂炮也不是外國傳來的。", "d": 3}, {"t": "mc", "q": "宜蘭頭城的「搶孤」，是在哪一個節慶期間舉行的？", "o": ["端午節", "中元節普渡", "春節過年", "中秋節賞月"], "a": 1, "ex": "頭城搶孤在農曆七月中元普渡的尾聲舉行，參加的人爬上高高的孤棚搶祭品。春節、端午、中秋都不是搶孤的時間。", "d": 3}, {"t": "mc", "q": "臺中大甲的遶境進香活動，主要信仰的神明是誰？", "o": ["女媧", "媽祖", "關聖帝君", "土地公"], "a": 1, "ex": "大甲媽祖遶境進香是臺灣很大的宗教活動。關聖帝君和鹽水蜂炮的由來有關，土地公保佑土地，女媧是天穿日的傳說。", "d": 1}, {"t": "mc", "q": "媽祖最早被人們認為是保佑哪些人的神明？", "o": ["種小米的農夫", "出海的漁民", "讀書考試的學生", "打獵的獵人"], "a": 1, "ex": "媽祖被稱為海上的守護神，以前搭船渡海、出海捕魚的人都會祈求媽祖保佑平安。農夫、獵人、學生不是媽祖最早保佑的對象。", "d": 2}, {"t": "mc", "q": "屏東東港的「迎王平安祭典」最後會燒掉一艘船，這艘船叫什麼？", "o": ["飛魚船", "龍舟", "王船", "竹筏"], "a": 2, "ex": "東港迎王每三年舉行一次，最後燒王船送走王爺，祈求地方平安。龍舟用在端午節划龍舟，竹筏和達悟族的拼板舟都不是燒的那艘船。", "d": 3}, {"t": "mc", "q": "客家桐花祭在每年的什麼季節舉行？", "o": ["春天", "秋天", "冬天", "夏天"], "a": 0, "ex": "油桐花在四、五月開花，客家桐花祭就在這時候舉行，推廣客家文化。夏、秋、冬都不是油桐花開的季節。", "d": 2}, {"t": "mc", "q": "像客家桐花祭、宜蘭童玩節這類活動，和傳統節慶比起來有什麼特色？", "o": ["已經流傳了好幾千年的歷史", "近年為推廣地方和觀光而辦", "只有原住民族才可以參加", "只能在農曆過年的時候舉行"], "a": 1, "ex": "桐花祭、童玩節是近年才開始辦的，目的是讓更多人認識地方特色、帶動觀光。它們沒有幾千年歷史，不限過年舉行，大家都可以參加。", "d": 3}, {"t": "mc", "q": "每年元宵節，由不同縣市輪流舉辦、會展出大型主燈的活動是什麼？", "o": ["桐花祭", "童玩節", "臺灣燈會", "豐年祭"], "a": 2, "ex": "臺灣燈會每年元宵節前後由不同縣市輪流舉辦。童玩節在夏天的宜蘭，桐花祭在春天，豐年祭是阿美族的祭典。", "d": 2}, {"t": "mc", "q": "下面哪一個節日，是受到外來文化影響、在臺灣也有很多人慶祝的？", "o": ["豐年祭", "中秋節", "聖誕節", "端午節"], "a": 2, "ex": "聖誕節是從西方傳來的節日，現在臺灣很多人也會慶祝。端午節、中秋節是漢人傳統節慶，豐年祭是阿美族的祭典。", "d": 1}, {"t": "mc", "q": "聖誕節是國曆的幾月幾日？", "o": ["10月31日", "2月14日", "1月1日", "12月25日"], "a": 3, "ex": "聖誕節在12月25日。10月31日是萬聖節，2月14日是西洋情人節，1月1日是元旦。", "d": 1}, {"t": "mc", "q": "每年10月31日，有些孩子會打扮成鬼怪去要糖果，這是什麼節日？", "o": ["兒童節", "萬聖節", "中元節", "聖誕節"], "a": 1, "ex": "萬聖節是西方傳來的節日，孩子打扮成各種造型要糖果。聖誕節是12月25日，中元節是農曆七月十五的普渡，兒童節是4月4日。", "d": 1}, {"t": "mc", "q": "來自泰國、緬甸等地的新住民，四月過新年時會互相潑水祝福，這是什麼節慶？", "o": ["開齋節", "潑水節", "聖誕節", "中元節"], "a": 1, "ex": "潑水節是泰國、緬甸等地的新年，用潑水表示洗去不好的事、互相祝福。開齋節是伊斯蘭教的節日，聖誕節是西方節日，中元節是漢人的普渡。", "d": 2}, {"t": "mc", "q": "信仰伊斯蘭教的朋友（例如許多來自印尼的新住民和移工），在齋戒月結束後慶祝的節日叫什麼？", "o": ["潑水節", "重陽節", "開齋節", "萬聖節"], "a": 2, "ex": "伊斯蘭教徒在齋戒月白天不吃東西，齋戒月結束後慶祝開齋節。潑水節是泰國、緬甸的新年，萬聖節是西方節日，重陽節是漢人的節慶。", "d": 3}, {"t": "mc", "q": "臺灣有越來越多來自不同國家的節慶活動，這代表什麼？", "o": ["只有大城市才有節慶", "臺灣社會很多元", "傳統節慶都消失了", "大家只能過外國的節日"], "a": 1, "ex": "新住民和外來文化帶來不同的節慶，表示臺灣是多元的社會，不同文化可以互相尊重、一起生活。傳統節慶並沒有消失，也不是只能過外國節日，各地都有節慶。", "d": 2}]}, {"id": "soc4d3", "grade": 4, "subj": "soc", "name": "4-3 發現生活中的節日", "tag": "國定節日、紀念日", "qs": [{"t": "mc", "q": "國曆10月10日是什麼節日？", "o": ["教師節", "兒童節", "國慶日", "父親節"], "a": 2, "ex": "10月10日是中華民國國慶日，因為是兩個十，又叫雙十節。教師節是9月28日，兒童節是4月4日，父親節是8月8日。", "d": 1}, {"t": "mc", "q": "教師節定在國曆9月28日，這天是紀念誰的生日？", "o": ["孔子", "媽祖", "屈原", "女媧"], "a": 0, "ex": "教師節紀念被尊稱為「至聖先師」的孔子，感謝老師的教導。屈原和端午節有關，媽祖是海上守護神，女媧是天穿日的傳說。", "d": 1}, {"t": "mc", "q": "兒童節是國曆的幾月幾日？", "o": ["8月8日", "5月1日", "9月28日", "4月4日"], "a": 3, "ex": "兒童節在4月4日。5月1日是勞動節，8月8日是父親節，9月28日是教師節。", "d": 1}, {"t": "mc", "q": "父親節定在國曆8月8日，是因為什麼？", "o": ["這天剛好是農曆新年", "這天是孔子的生日", "八八念起來像爸爸", "這天全家要去掃墓"], "a": 2, "ex": "8月8日的「八八」聽起來像「爸爸」，所以訂為父親節。孔子生日是教師節，農曆新年是春節，掃墓是清明節。", "d": 2}, {"t": "mc", "q": "母親節在什麼時候？", "o": ["三月八日那一天", "五月第二個星期日", "八月八日那一天", "五月五日那一天"], "a": 1, "ex": "母親節在每年五月的第二個星期日，所以每年日期不一樣。三月八日是婦女節，八月八日是父親節，五月五日不是母親節。", "d": 2}, {"t": "mc", "q": "國曆5月1日是勞動節，訂這個節日的意義是什麼？", "o": ["慶祝小米豐收", "紀念孔子的生日", "祭拜家裡的祖先", "感謝勞工的辛苦"], "a": 3, "ex": "勞動節肯定勞工對社會的貢獻。紀念孔子是教師節，慶祝小米豐收是原住民族的祭典，祭拜祖先是清明節。", "d": 2}, {"t": "mc", "q": "國曆8月1日是「原住民族日」，訂這個節日的意義是什麼？", "o": ["慶祝國曆的新年", "感謝老師的教導", "尊重原住民族文化", "紀念投江的屈原"], "a": 2, "ex": "原住民族日提醒大家認識、尊重原住民族和他們的文化。慶祝新年、紀念屈原、感謝老師都和這個節日無關。", "d": 3}, {"t": "mc", "q": "國曆2月28日是和平紀念日，希望大家記住什麼？", "o": ["記取教訓，珍惜和平", "尊敬家裡的老人", "吃湯圓、全家團圓", "慶祝稻米的豐收"], "a": 0, "ex": "和平紀念日提醒大家記住過去發生過的悲傷歷史，學會互相尊重、珍惜和平。慶祝豐收、敬老、吃湯圓都不是這個節日的意義。", "d": 3}, {"t": "mc", "q": "國曆1月1日元旦，代表什麼的開始？", "o": ["學校的暑假", "國曆新的一年", "新的一個學年", "農曆的新年"], "a": 1, "ex": "元旦是國曆一年的第一天，也是中華民國開國紀念日。農曆新年是春節，暑假和新學年都不是從元旦開始。", "d": 1}, {"t": "mc", "q": "下面哪一個節日，是照國曆決定日期的？", "o": ["端午節", "教師節", "元宵節", "中秋節"], "a": 1, "ex": "教師節是國曆9月28日。端午節、中秋節、元宵節都是照農曆的漢人傳統節慶。", "d": 2}, {"t": "mc", "q": "為什麼不同的節日，會有不同的慶祝方式？", "o": ["政府規定一定要不一樣", "每個節日的意義不同", "大家不喜歡一直重複", "節日都是隨便訂出來的"], "a": 1, "ex": "節日有它的由來和意義，例如母親節感謝媽媽、教師節感謝老師，所以慶祝方式也不同，也反映社會的多元文化。不是規定或隨便訂的。", "d": 2}, {"t": "mc", "q": "想知道一個節日的由來，哪一種找資料的方法最可靠？", "o": ["聽同學隨便說說就好", "查可信的書和網站並比對", "只看一則網路上的留言", "自己猜一猜就知道了"], "a": 1, "ex": "找資料要選可信的來源，並且多比對幾個資料，才能判斷正不正確。只看一則留言、聽人隨便說、自己猜，都可能是錯的。", "d": 1}]}], "7": []};
+(function(){
+// ---------- 魚、垃圾、裝備 ----------
+const SZ=["小魚","中魚","大魚","稀有","魚王"],SZC=[2,3,5,8,15],SZK=["#8fd18f","#7fc0f0","#f2c14e","#c98cf0","#ff8a5a"];
+const FISH=[
+ {id:"dx",n:"丁香魚",s:0,lv:1,f:"很小的銀色魚，常和花生一起炒成小菜。",g:{L:10,H:4,c:["#7d93a6","#e8eef3","#9fb2c2"],pat:"lat"}},
+ {id:"jj",n:"竹筴魚",s:0,lv:1,f:"臺灣沿海常見的小型魚，身體側邊有一排硬硬的鱗片。",g:{L:13,H:5,c:["#5f8a9e","#dfe9ee","#8fb0bf"],pat:"lat"}},
+ {id:"sm",n:"虱目魚",s:1,lv:1,f:"臺南、高雄常見的養殖魚，可以煮成虱目魚粥。",g:{L:18,H:6,c:["#7f9bb0","#eef4f7","#9db9cb"]}},
+ {id:"bd",n:"白帶魚",s:1,lv:1,f:"身體又長又扁、銀白色，看起來像一條帶子。",g:{L:28,H:4,c:["#b9c7d4","#f3f6f9","#d7e1ea"],shape:"ribbon"}},
+ {id:"wy",n:"烏魚",s:1,lv:1,f:"冬天會游到臺灣西南沿海，烏魚子很有名。",g:{L:17,H:6,c:["#5b6670","#c9d0d6","#7a858f"],pat:"lat"}},
+ {id:"sb",n:"石斑魚",s:2,lv:1,f:"身上有很多斑點，臺灣養殖很多，也會賣到國外。",g:{L:17,H:8,c:["#8a6a4a","#d9c4a0","#6e5236"],pat:"spots",tail:"round"}},
+ {id:"qy",n:"鯖魚",s:1,lv:2,f:"背上有藍綠色波浪花紋，宜蘭南方澳捕得很多。",g:{L:16,H:6,c:["#3f8f8a","#e6eef0","#2c6a66"],pat:"wave"}},
+ {id:"qd",n:"秋刀魚",s:1,lv:2,f:"身體細長像一把刀，名字裡的秋天是牠最多的季節。",g:{L:21,H:4,c:["#45607e","#e3e9ef","#6a84a0"],bill:2}},
+ {id:"gt",n:"鬼頭刀",s:2,lv:2,f:"身體金黃帶綠，額頭高高的，臺灣東部海域常見。",g:{L:19,H:8,c:["#3f9a6a","#f2d24a","#2d7a50"],shape:"blunt",pat:"dots"}},
+ {id:"qi",n:"旗魚",s:3,lv:3,f:"嘴巴又尖又長像一把劍，臺東成功是有名的旗魚漁港。",g:{L:20,H:6,c:["#2f4f8a","#dfe6ef","#3d66b0"],bill:7,sail:1}},
+ {id:"fc",n:"翻車魚",s:3,lv:3,f:"身體又圓又扁，又叫曼波魚，花蓮外海常常看得到。",g:{L:14,H:12,c:["#8b98a8","#e9edf2","#76828f"],shape:"sun"}},
+ {id:"hw",n:"黑鮪魚",s:4,lv:1,f:"屏東東港的黑鮪魚很有名，每年春夏有黑鮪魚季。",g:{L:22,H:9,c:["#1f2f5a","#e1e7ef","#f2c14e"],pat:"finlets"}}
+];
+const JUNK=[{n:"舊靴子",k:"boot"},{n:"寶特瓶",k:"bottle"},{n:"鐵罐",k:"can"},{n:"塑膠袋",k:"bag"},{n:"破漁網",k:"net"}];
+const ROD=[{n:"竹竿",t:0,cost:0,p:0,k:0,c:"#b98b4e",st:"一開始就有的釣竿"},{n:"玻璃纖維竿",t:1,cost:60,p:.1,k:0,c:"#7fae5a",st:"答對時 10% 機會魚大一級"},{n:"碳纖維竿",t:2,cost:150,p:.2,k:0,c:"#3f7fd0",st:"答對時 20% 機會魚大一級"},{n:"金竿",t:3,cost:300,p:.35,k:.05,c:"#e2b33a",st:"答對時 35% 機會魚大一級，魚王機會變大"}];
+const BAIT={cost:10,max:5,st:"這一輪答錯一次，連續答對不會歸零"};
+const HL=[{n:"小碼頭",cost:0,st:"可以釣到小魚、中魚、大魚"},{n:"漁船",cost:200,st:"新的魚：鯖魚、秋刀魚、鬼頭刀"},{n:"燈塔",cost:500,st:"稀有魚：旗魚、翻車魚"},{n:"漁港",cost:1000,st:"魚王出現的機會變大"}];
+const QC=["#a58a62","#b9c4d0","#ffd24a","#4ac8ff"],QN=["入門","普通","精良","稀有"];
+function FS(){if(!S.fish)S.fish={lv:1,rod:0,bait:0,useBait:true,dex:{},unit:"all",runs:0,best:0,kings:0};const f=S.fish;if(!f.dex)f.dex={};if(!f.unit)f.unit="all";return f}
+const units=()=>SOCD[grade()]||[];
+window.fsOpen=()=>units().length>0;
+window.fsAccTxt=function(){try{if(!fsOpen())return"姊姊的社會題庫準備中";const f=FS(),n=Object.keys(f.dex).length;return f.runs?"已釣 "+f.runs+" 輪・圖鑑 "+n+" / "+FISH.length:"還沒開始釣魚"}catch(e){return"還沒開始釣魚"}};
+const poolAll=()=>{const out=[];units().forEach(u=>u.qs.forEach((q,i)=>out.push(Object.assign({},q,{id:u.id+"-"+i,uid:u.id,uname:u.name}))));return out};
+const isWeak=q=>{const s=S.qstat[q.id];return !!(s&&s.c<s.a)};
+const weakCount=()=>poolAll().filter(isWeak).length;
+function pickQs(n){const all=poolAll(),u=FS().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:all.filter(q=>q.uid===u);if(!pl.length)pl=all;
+ const w=pl.map(q=>{const s=S.qstat[q.id];return[q,1+2*(s&&s.a?(s.a-s.c)/s.a:0)+(s&&s.a?0:.6)+Math.random()*1.2]}).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const out=[];let i=0;while(out.length<n){out.push(w[i%w.length]);i++}return out}
+function shuffleQ(q){const o=q.o.map((t,i)=>({t,ok:i===q.a}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return Object.assign({},q,{opts:o})}
+// ---------- 像素圖 ----------
+const R=(g,x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,h)};
+function SP(g,rows,pal,ox,oy){for(let y=0;y<rows.length;y++){const r=rows[y];for(let x=0;x<r.length;x++){const k=pal[r[x]];if(k)R(g,ox+x,oy+y,1,1,k)}}}
+function LN(g,x0,y0,x1,y1,k){const n=Math.max(1,Math.round(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))));for(let i=0;i<=n;i++)R(g,x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,1,1,k)}
+function CIR(g,cx,cy,r,k){for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r+r)R(g,cx+x,cy+y,1,1,k)}
+const FW=36,FH=20;
+function mkFish(sp){const g0=sp.g,W=FW,H=FH,M=[];for(let y=0;y<H;y++)M.push(new Array(W).fill(null));
+ const set=(x,y,k)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<W&&y<H)M[y][x]=k};
+ const [back,belly,fin]=g0.c,L=g0.L,Hh=g0.H,bill=g0.bill||0,tl=g0.shape==="ribbon"?0:g0.shape==="sun"?2:Math.max(3,Math.round(Hh*.7));
+ const tot=bill+L+tl,ox=Math.floor((W-tot)/2)+bill,cy=Math.floor(H/2)+(g0.sail?2:0);
+ // 背鰭、帆
+ if(g0.shape==="sun"){for(let i=0;i<5;i++){set(ox+L*.55,cy-Hh/2-i,fin);set(ox+L*.55+1,cy-Hh/2-i+1,fin);set(ox+L*.55,cy+Hh/2+i,fin);set(ox+L*.55+1,cy+Hh/2+i-1,fin)}}
+ else if(g0.sail){for(let x=0;x<L*.6;x++){const h=Math.round(5*Math.sin(Math.PI*x/(L*.6)));for(let i=1;i<=h;i++)set(ox+L*.2+x,cy-Hh/2-i+1,fin)}}
+ else if(g0.shape!=="ribbon"){const dx=ox+L*.4;for(let i=0;i<4;i++)for(let j=0;j<=2-Math.floor(i*.7);j++)set(dx+i,cy-Hh/2-j,fin)}
+ // 身體
+ for(let x=0;x<L;x++){const nx=(x+.5)/L*2-1;let hh;
+  if(g0.shape==="ribbon")hh=Hh/2*(x<2?.5:1)*(1-Math.max(0,(x-L*.7)/(L*.3))*.85);
+  else if(g0.shape==="sun")hh=Hh/2*Math.sqrt(Math.max(0,1-nx*nx*.85));
+  else if(g0.shape==="blunt")hh=Hh/2*(nx<-.5?.9+.1*(1+nx):Math.sqrt(Math.max(0,1-Math.pow(Math.max(0,nx),2)))*(1-Math.max(0,nx-.6)*.9));
+  else hh=Hh/2*Math.sqrt(Math.max(0,1-nx*nx))*(nx>0?1-nx*.35:1);
+  hh=Math.max(.6,hh);
+  for(let y=Math.ceil(cy-hh);y<cy+hh;y++){const ny=(y+.5-cy)/hh;set(ox+x,y,ny<.05?back:belly)}}
+ // 花紋
+ if(g0.pat==="lat")for(let x=2;x<L-2;x++)set(ox+x,cy,fin);
+ if(g0.pat==="wave")for(let x=3;x<L-2;x++)set(ox+x,cy-Hh/2+1+((x>>1)%2),fin);
+ if(g0.pat==="spots")for(let k=0;k<9;k++){const x=4+((k*5)%(L-6)),y=cy-Hh/2+2+((k*3)%(Hh-3));set(ox+x,y,fin)}
+ if(g0.pat==="dots")for(let x=5;x<L-3;x+=3)set(ox+x,cy-1,fin);
+ if(g0.pat==="finlets")for(let x=Math.round(L*.6);x<L-1;x+=2){set(ox+x,cy-Hh/2,fin);set(ox+x,cy+Hh/2-1,fin)}
+ // 尾巴
+ const tx=ox+L;if(g0.shape==="sun"){for(let y=-Hh/2+1;y<Hh/2-1;y++){set(tx,cy+y,fin);set(tx+1,cy+y,fin)}}
+ else if(tl){for(let i=0;i<tl;i++){const s=Math.round((i+1)*(Hh*.55)/tl)+1;if(g0.tail==="round"){for(let y=-s+1;y<s;y++)set(tx+i,cy+y,fin)}else{set(tx+i,cy-s,fin);set(tx+i,cy-s+1,fin);set(tx+i,cy+s-1,fin);set(tx+i,cy+s-2,fin);if(i<2)for(let y=-1;y<=0;y++)set(tx+i,cy+y,fin)}}}
+ // 嘴、眼
+ if(bill)for(let i=1;i<=bill;i++)set(ox-i,cy-(g0.sail?0:0),"#3a3a3a");
+ const ex=ox+Math.max(2,Math.round(L*.12)),ey=Math.round(cy-Math.max(1,Hh*.2));
+ // 外框
+ const out=M.map(r=>r.slice());for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!M[y][x]){let n=0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{const a=M[y+d[1]]&&M[y+d[1]][x+d[0]];if(a&&a!=="#3a3a3a")n++});if(n)out[y][x]="#1d2a33"}
+ out[ey]&&(out[ey][ex]="#111");if(out[ey]&&out[ey][ex+1]&&g0.L>12)out[ey][ex+1]="#111";if(out[ey-1]&&g0.L>12)out[ey-1][ex]="#fff";
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(out[y][x])R(g,x,y,1,1,out[y][x]);return cv}
+const JS={
+ boot:{r:["....KKKKKK....","....KBBBBK....","....KBMBBK....","....KBBBBK....","....KBBMBK....","....KBBBBKKKK.","...KBBBBBBBBBK","...KBBBBBBBBBK","...KCCCCCCCCCK","...KKKKKKKKKKK",".....GG....GG.","....GGG...GGG."],p:{K:"#3b2a1e",B:"#7a5236",M:"#a07450",C:"#5a3a24",G:"#3f9a5a"}},
+ bottle:{r:["......KK......",".....KWWK.....",".....KCCK.....","....KGGGGK....","...KGLGGGGK...","...KGLGGGGK...","...KGLGGGGK...","...KGGGGGGK...","...KGGGGGGK...","...KGGGGGGK...","...KGGGGGGK...","....KKKKKK...."],p:{K:"#25414a",W:"#ffffff",C:"#2d7fd0",G:"#9fdcd2",L:"#e8fbf6"}},
+ can:{r:["..............","....KKKKKK....","...KSSSSSSK...","...KRRRRRRK...","...KRWWRRRK...","...KRRRRRRK...","...KRRWWWRK...","...KRRRRRRK...","...KRRRRRRK...","...KSSSSSSK...","....KKKKKK....",".....G...G...."],p:{K:"#3a2a2a",S:"#c9ced6",R:"#d0473c",W:"#ffffff",G:"#3f9a5a"}},
+ bag:{r:["...KK....KK...","...KWK..KWK...","...KWWKKWWK...","...KWWWWWWK...","..KWWWWWWWWK..","..KWWLWWWWWK..","..KWWWWWLWWK..","..KWWWWWWWWK..","..KWWLWWWWWK..","...KWWWWWWK...","....KKKKKK....","..............",],p:{K:"#7a8a96",W:"#eef3f6",L:"#c7d3db"}},
+ net:{r:["K..K..K..K..K.",".K.K.K.K.K.K..","..KK..KK..KK..","..K.K.K.K.K.K.",".K..K..K..K..K","K.K.K.K.K.K.K.","..K..K..K..K..",".K.K.K.K.K.K..","K...K...K...K.",".K.K.K.K.K.K..","..K..GG.K..K..","....GGG......."],p:{K:"#c48a3a",G:"#3f9a5a"}}};
+function mkJunk(k){const d=JS[k],cv=document.createElement("canvas");cv.width=16;cv.height=14;SP(cv.getContext("2d"),d.r,d.p,1,1);return cv}
+const SPR={},JSPR={};
+const fishSpr=id=>SPR[id]||(SPR[id]=mkFish(FISH.find(f=>f.id===id)));
+const junkSpr=k=>JSPR[k]||(JSPR[k]=mkJunk(k));
+const URL_={};
+function silhouette(src){const c=document.createElement("canvas");c.width=src.width;c.height=src.height;const g=c.getContext("2d");g.drawImage(src,0,0);g.globalCompositeOperation="source-atop";g.fillStyle="#56606b";g.fillRect(0,0,c.width,c.height);return c}
+const fishURL=(id,sil)=>{const k=id+(sil?"s":"");return URL_[k]||(URL_[k]=(sil?silhouette(fishSpr(id)):fishSpr(id)).toDataURL())};
+const junkURL=k=>URL_["j"+k]||(URL_["j"+k]=junkSpr(k).toDataURL());
+const imgF=(id,w,sil)=>'<img src="'+fishURL(id,sil)+'" style="width:'+w+'px;image-rendering:pixelated;display:block">';
+const imgJ=(k,w)=>'<img src="'+junkURL(k)+'" style="width:'+w+'px;image-rendering:pixelated;display:block">';
+function rodURL(i){const k="r"+i;if(URL_[k])return URL_[k];const c=document.createElement("canvas");c.width=12;c.height=12;const g=c.getContext("2d");LN(g,1,11,10,1,ROD[i].c);LN(g,2,11,11,2,ROD[i].c);R(g,1,9,3,3,"#555");R(g,10,1,1,8,"#ddd");R(g,9,8,2,1,"#e2463c");return URL_[k]=c.toDataURL()}
+function baitURL(){if(URL_.b)return URL_.b;const c=document.createElement("canvas");c.width=12;c.height=12;const g=c.getContext("2d");R(g,3,4,6,5,"#a8734a");R(g,4,3,4,1,"#a8734a");R(g,4,9,4,1,"#a8734a");R(g,4,5,1,1,"#e9c79a");R(g,6,6,1,1,"#e9c79a");R(g,7,4,1,1,"#e9c79a");return URL_.b=c.toDataURL()}
+const imgU=(u,w)=>'<img src="'+u+'" style="width:'+w+'px;height:'+w+'px;image-rendering:pixelated">';
+// ---------- 港口場景 ----------
+const CL=["...WWW......",".WWWWWWW.WW.","WWWWWWWWWWWW",".SSSSSSSSSS."],CLP={W:"#ffffff",S:"#dceef9"};
+const BOAT=["..........M...........","..........M...........","......WWWWMWW.........","......WGGWMGW.........","......WWWWWWW.........","HHHHHHHHHHHHHHHHHHHH..",".HHHHHHHHHHHHHHHHHHH..","..LLLLLLLLLLLLLLLLL...","...DDDDDDDDDDDDDDD...."],BOATP={M:"#6b4329",W:"#f4f4f4",G:"#6fb7e0",H:"#d0473c",L:"#f4f4f4",D:"#8a2e28"};
+const KID=["...YYYYY....","..YYYYYYY...","..YRRRRRY...","YYYYYYYYYYY.","..SSSSSS....","..SSSSKS....","..SSSSSS....","...BBBB.....","..BBBBBBAA..","..BBWBBB....","..NNNNNN....","..NNNNNN....","...SS.SS....","...SS.SS....","...KK.KK...."],KIDP={Y:"#e8c25a",R:"#d0473c",S:"#f2c9a0",K:"#2b2b2b",B:"#3a78c9",W:"#ffffff",A:"#f2c9a0",N:"#24406e"};
+const SH=["..XXXXXX....",".XXXXXXXX.XX","XXXXXXXXXXXX",".XXXXXXXX.XX","..XXXXXX...."];
+function harbor(g,t,lv,o){o=o||{};const T=t/110;
+ R(g,0,0,160,14,"#86ccf3");R(g,0,14,160,14,"#9dd7f6");R(g,0,28,160,16,"#b8e3f9");
+ CIR(g,128,12,8,"#fff3b8");CIR(g,128,12,5,"#ffd75e");
+ SP(g,CL,CLP,(T*.08)%200-30,8);SP(g,CL,CLP,(T*.05+90)%200-30,18);
+ for(let x=0;x<90;x++){const h=Math.max(0,14*(1-Math.abs(x-26)/26))+Math.max(0,9*(1-Math.abs(x-64)/20));if(h>0){R(g,x,44-h,1,h,"#5f9d70");R(g,x,44-h,1,1,"#7cb886")}}
+ R(g,126,40,34,4,"#6aa86a");R(g,124,43,36,1,"#e8d6a0");
+ if(lv>=3){R(g,143,22,6,18,"#f4f4f4");for(let i=0;i<3;i++)R(g,143,25+i*6,6,3,"#d0473c");R(g,142,19,8,3,"#2b2b2b");R(g,143,20,6,1,(Math.floor(T/20)%2)?"#ffe28a":"#fff3b8");R(g,141,17,10,2,"#d0473c")}
+ if(lv>=4){R(g,128,33,12,7,"#e9d8b0");R(g,127,31,14,2,"#b0563c");R(g,131,36,3,4,"#6b4329");R(g,136,35,2,2,"#6fb7e0");R(g,152,28,1,12,"#6b4329");R(g,153,28,5,3,(Math.floor(T/10)%2)?"#d0473c":"#e2463c")}
+ R(g,0,44,160,16,"#3e9fdc");R(g,0,60,160,22,"#2f8acb");R(g,0,82,160,30,"#2774b0");
+ for(let i=0;i<22;i++){const sx=(i*37+T*(.15+(i%3)*.08))%170-5,sy=47+(i*13)%62;R(g,sx,sy,(i%2)?4:2,1,sy<60?"#8ed2f4":"#5fb0e3")}
+ if(lv>=2){const bob=Math.round(Math.sin(T/14));SP(g,BOAT,BOATP,92,35+bob);R(g,92,44+bob,20,1,"#7fc6ee")}
+ const gg=Math.floor(T/8)%2,gx=(T*.4)%190-15;[[0,20],[30,26]].forEach(p=>{R(g,gx+p[0],p[1],2,1,"#444");R(g,gx+p[0]+2,p[1]+gg,1,1,"#444");R(g,gx+p[0]+3,p[1],2,1,"#444")});
+ R(g,0,72,62,4,"rgba(0,0,0,0.18)");
+ [4,28,54].forEach(px=>{R(g,px,72,4,40,"#7a5130");R(g,px+3,72,1,40,"#5e3d22");R(g,px-1,96+Math.round(Math.sin((T+px)/10)),6,1,"#7fc6ee")});
+ R(g,0,66,62,6,"#c08a54");for(let k=0;k<62;k+=7)R(g,k,66,1,6,"#93653a");R(g,0,66,62,1,"#dcaa70");R(g,0,71,62,1,"#6e4626");
+ R(g,58,58,3,8,"#7a5130");R(g,57,57,5,2,"#93653a");
+ if(lv>=2){R(g,6,60,8,6,"#5b8fd0");R(g,6,60,8,1,"#3a6aa8");R(g,7,62,6,1,"#a9cdf0")}
+ SP(g,KID,KIDP,34,54);
+ const tipx=84,tipy=30,rodc=ROD[FS().rod].c;LN(g,43,63,tipx,tipy,rodc);R(g,tipx,tipy,1,1,"#2b2b2b");
+ // 浮標
+ const A=o.anim,now=t;let bx=96,by=84+Math.round(Math.sin(T/3)*1.4),showBob=true;
+ if(A&&A.t==="cast"){const p=Math.min(1,(now-A.t0)/600);bx=tipx+(96-tipx)*p;by=tipy+(84-tipy)*p-Math.sin(p*Math.PI)*16;if(p>=1&&now-A.t0<900){const r=Math.round((now-A.t0-600)/40);R(g,96-r,87,1,1,"#e8f7ff");R(g,97+r,87,1,1,"#e8f7ff")}}
+ if(o.bite&&!A){if(Math.floor(T/5)%3===0)by+=2;if(Math.floor(T/6)%2){R(g,26,40,8,10,"#ffffff");R(g,27,50,3,2,"#ffffff");R(g,29,42,2,5,"#e2463c");R(g,29,48,2,1,"#e2463c")}}
+ let held=null;
+ if(A&&A.t==="reel"){const e=now-A.t0;if(e<500){const p=e/500;bx=96-8*p;by=84+Math.sin(e/30)*2}else{showBob=false;const p=Math.min(1,(e-500)/700),hx=96+(46-96)*p,hy=84-Math.sin(p*Math.PI*.9)*46+(36-84)*p*.0;held={x:hx,y:p<1?84+(36-84)*p-Math.sin(p*Math.PI)*24:36,spr:A.spr,done:p>=1};if(p<.25){for(let i=0;i<5;i++)R(g,96+(i-2)*3,84-(e-500)/30-i%2*2,1,1,"#e8f7ff")}}}
+ if(showBob){LN(g,tipx,tipy,bx,by-2,"#eef7fc");R(g,bx-1,by-3,3,3,"#e2463c");R(g,bx-1,by,3,2,"#ffffff");R(g,bx,by-5,1,2,"#2b2b2b");if(!A||A.t!=="cast"){const rr=(T/2)%10;R(g,bx-rr,by+3,1,1,"#a9dcf5");R(g,bx+1+rr,by+3,1,1,"#a9dcf5")}}
+ else if(held){LN(g,tipx,tipy,held.x,held.y-6,"#eef7fc")}
+ if(o.bite||(!A&&!o.idle))SP(g,SH,{X:"#1f5f8f"},101+Math.round(Math.sin(T/9)*2),96);
+ if(held){const s=held.spr;g.drawImage(s,Math.round(held.x-s.width/2),Math.round(held.y-s.height/2));if(held.done&&A.ok){const k=Math.floor(T/3)%4;[[-14,-6],[12,-8],[-8,8],[14,6]].forEach((d,i)=>{if((i+k)%2)R(g,held.x+d[0],held.y+d[1],1,1,"#fff6b0")})}}
+}
+window.fsThumb=function(g,T){const old=g.getTransform?g.getTransform():null;g.save();g.translate(0,-28);harbor(g,T*1000,FS().lv,{idle:true});g.restore()};
+// ---------- 一輪釣魚 ----------
+let F=null,LOOP=0,cvEl=null;
+window.fsStart=function(){if(!fsOpen())return;const f=FS();f.runs++;
+ const qs=pickQs(10).map(shuffleQ);let bait=false;if(f.useBait&&f.bait>0){f.bait--;bait=true}
+ F={qs,qi:0,combo:0,best:0,caught:[],junk:[],coins:0,newDex:[],bait,baitUsed:false,phase:"ask",fb:null,anim:{t:"cast",t0:performance.now()},miss:[],flagged:{},capped:false};
+ AU.sfx("fscast");save();go("fsfish")};
+function pickFish(q){const f=FS(),rod=ROD[f.rod];let s=Math.max(0,Math.min(2,(q.d||1)-1));
+ if(F.combo>=3&&Math.random()<.3)s++;if(Math.random()<rod.p)s++;
+ const kingP=F.combo>=3?.04+(f.lv>=4?.06:0)+rod.k:0;if(Math.random()<kingP)s=4;
+ else s=Math.min(s,f.lv>=3?3:2);
+ const pool=FISH.filter(x=>x.s===s&&x.lv<=f.lv);return pool[Math.floor(Math.random()*pool.length)]}
+const curQ=()=>F.qs[F.qi];
+window.fsPick=function(i){if(!F||F.phase!=="ask")return;const q=curQ(),ok=q.opts[i].ok;F.phase="fb";
+ [[S.qstat,q.id],[S.ustat,q.uid]].forEach(p=>{const s=p[0][p[1]]||(p[0][p[1]]={a:0,c:0});s.a++;if(ok)s.c++});
+ try{const w=wkWeek();if(w.days.indexOf(today())<0)w.days.push(today());if(ok)w.ans++}catch(e){}
+ const fb={ok,q,pick:i};
+ if(ok){S.total++;F.combo++;if(F.combo>F.best)F.best=F.combo;const fi=pickFish(q),f=FS(),base=SZC[fi.s],c=gain(base);S.coins+=c;F.coins+=c;if(c<base)F.capped=true;
+  const isNew=!f.dex[fi.id];f.dex[fi.id]=(f.dex[fi.id]||0)+1;if(isNew)F.newDex.push(fi.id);if(fi.s===4)f.kings=(f.kings||0)+1;
+  F.caught.push(fi.id);Object.assign(fb,{fish:fi,coins:c,base,isNew,combo:F.combo});F.anim={t:"reel",t0:performance.now(),ok:true,spr:fishSpr(fi.id)};AU.sfx(fi.s===4?"fsking":"fscatch")}
+ else{const j=JUNK[Math.floor(Math.random()*JUNK.length)];F.junk.push(j.k);F.miss.push(q);
+  if(F.bait&&!F.baitUsed&&F.combo>0){F.baitUsed=true;fb.baitSave=true}else F.combo=0;
+  Object.assign(fb,{junk:j});F.anim={t:"reel",t0:performance.now(),ok:false,spr:junkSpr(j.k)};AU.sfx("fsjunk")}
+ F.fb=fb;try{goalCheck()}catch(e){}save();fsPaint()};
+window.fsRecycle=function(){if(!F||!F.fb||F.fb.ok||F.fb.rec)return;const c=gain(1);S.coins+=c;F.coins+=c;F.fb.rec=c||-1;AU.sfx("coin");save();fsPaint()};
+window.fsFlag=function(){if(!F)return;const q=curQ();S.flags.push({q:q.q,type:"soc:"+q.id,t:today()});F.flagged[F.qi]=1;save();fsPaint()};
+window.fsNext=function(){if(!F||F.phase!=="fb")return;if(F.qi>=9){fsFinish();return}F.qi++;F.phase="ask";F.fb=null;F.anim={t:"cast",t0:performance.now()};AU.sfx("fscast");fsPaint()};
+function fsFinish(){const f=FS();if(F.caught.length>f.best)f.best=F.caught.length;F.phase="done";AU.sfx(F.caught.length>=7?"level":"bell");save();go("fsres")}
+window.fsQuit=function(){F=null;go("fsmap")};
+window.fsUnit=function(id){FS().unit=id;save();render()};
+window.fsBaitToggle=function(){const f=FS();f.useBait=!f.useBait;save();render()};
+window.fsBuy=function(kind,i){const f=FS();
+ if(kind==="r"){if(f.rod+1!==i||S.coins<ROD[i].cost)return;S.coins-=ROD[i].cost;f.rod=i}
+ else if(kind==="b"){if(f.bait>=BAIT.max||S.coins<BAIT.cost)return;S.coins-=BAIT.cost;f.bait++}
+ else if(kind==="h"){const n=f.lv;if(n>=HL.length||S.coins<HL[n].cost)return;S.coins-=HL[n].cost;f.lv=n+1;AU.sfx("level");save();render();return}
+ AU.sfx("coin");save();render()};
+// ---------- 畫面 ----------
+function loop(now){if(!cvEl||!document.body.contains(cvEl)){LOOP=0;cvEl=null;return}const g=cvEl.getContext("2d");g.imageSmoothingEnabled=false;
+ const A=F&&screen==="fsfish"?F.anim:null;let a=A;if(a&&a.t==="cast"&&now-a.t0>900){F.anim=null;a=null}
+ harbor(g,now,FS().lv,{anim:a,bite:screen==="fsfish"&&F&&F.phase==="ask",idle:screen!=="fsfish"});LOOP=requestAnimationFrame(loop)}
+window.fsAfter=function(){const el=document.getElementById("fsc");if(!el){if(LOOP)cancelAnimationFrame(LOOP);LOOP=0;cvEl=null;return}cvEl=el;if(screen==="fsfish"&&!F){go("fsmap");return}if(!LOOP)LOOP=requestAnimationFrame(loop)};
+const chip=(t,c)=>'<span class="fsch"'+(c?' style="color:'+c+'"':"")+'>'+t+'</span>';
+function hudHTML(){if(!F)return"";return chip("第 "+(F.qi+1)+" 竿 / 10")+chip(F.combo>=2?"連續答對 ×"+F.combo:F.bait&&!F.baitUsed?"魚餌保護中":"　",F.combo>=2?"#ffe28a":"#cfe9ff")+chip("+"+F.coins+" 金幣")}
+const badge=s=>'<span class="fsbd" style="background:'+SZK[s]+'">'+SZ[s]+'</span>';
+function qPanel(){if(!F)return"";const q=curQ(),fb=F.fb,long=q.opts.some(o=>o.t.length>8);let h='<div class="panel fsq"><b>'+(fb?"":"魚上鉤了！")+esc(q.q)+'</b></div><div class="choices'+(long?" one":"")+'">';
+ h+=q.opts.map((o,i)=>fb?'<button disabled class="'+(o.ok?"cvok":i===fb.pick?"cvno":"")+'">'+(o.ok?"✔ ":i===fb.pick?"✘ ":"")+esc(o.t)+"</button>":'<button onclick="fsPick('+i+')">'+esc(o.t)+"</button>").join("")+"</div>";
+ if(!fb)return h;
+ if(fb.ok){const fi=fb.fish;h+='<div class="panel fscard"><div class="fsrow"><div class="fsimg">'+imgF(fi.id,108)+'</div><div><b style="font-size:19px">'+(fi.s===4?"魚王！":"")+fi.n+'</b><div style="margin-top:4px">'+badge(fi.s)+' <span class="fsbd" style="background:#f2c14e">+'+fb.coins+' 金幣</span></div>'+(fb.coins<fb.base?'<div class="sub" style="margin-top:4px">今天的金幣快領滿了</div>':"")+'</div></div><div class="sub" style="margin-top:8px">'+(fb.isNew?"<b>新收進圖鑑！</b>":"")+fi.f+'</div></div>';
+  h+='<div class="fb ok" style="margin-top:8px"><div><b>✔ 答對了'+(fb.combo>=2?"，連續答對 ×"+fb.combo:"")+'</b><div style="margin-top:4px">'+esc(q.ex)+"</div></div></div>"}
+ else{const j=fb.junk;h+='<div class="panel fscard"><div class="fsrow"><div class="fsimg">'+imgJ(j.k,72)+'</div><div><b style="font-size:19px">釣到'+j.n+'</b><div style="margin-top:4px;color:var(--bad);font-weight:900">正確答案：'+esc(q.o[q.a])+"</div></div></div>"+'<div style="margin-top:8px">'+esc(q.ex)+'</div><div class="sub" style="margin-top:6px">這題已加入弱項，之後會常出現。'+(fb.baitSave?"魚餌幫你保住了連續答對！":"")+"</div>"+
+  (fb.rec?'<div class="sub" style="margin-top:8px">'+(fb.rec>0?"♻ 丟進回收桶了，+1 金幣":"♻ 丟進回收桶了（今天金幣已領滿）")+"</div>":'<button style="width:100%;margin-top:8px;min-height:46px" onclick="fsRecycle()">♻ 丟進回收桶 +1 金幣</button>')+"</div>"}
+ h+='<button class="main" style="margin-top:10px" onclick="fsNext()">'+(F.qi>=9?"看結果":"下一竿 ▶")+'</button><div style="text-align:center;margin-top:8px">'+(F.flagged[F.qi]?'<span class="sub">已標記，請家長檢查這題</span>':'<button class="link" onclick="fsFlag()">這題怪怪的</button>')+"</div>";return h}
+function fsPaint(){const a=document.getElementById("fsqw");if(a)a.innerHTML=qPanel();const b=document.getElementById("fshud");if(b)b.innerHTML=hudHTML();if(F&&F.fb)setTimeout(()=>{},0)}
+const stage=(extra)=>'<div id="fsw" class="fswrap"><canvas id="fsc" width="160" height="112"></canvas>'+(extra||"")+'</div>';
+const unitSel=()=>{const f=FS(),us=units();return'<select class="inp" onchange="fsUnit(this.value)" style="width:100%;font-size:16px">'+[{id:"all",name:"全部混合"},{id:"weak",name:"只練弱項（目前有 "+weakCount()+" 題）"}].concat(us.map(u=>{const s=S.ustat[u.id];return{id:u.id,name:u.name+(s&&s.a?"（正確率 "+Math.round(s.c/s.a*100)+"%）":"")}})).map(u=>'<option value="'+u.id+'"'+(f.unit===u.id?" selected":"")+">"+esc(u.name)+"</option>").join("")+"</select>"};
+V.fsmap=function(){const f=FS();let h='<h1>⚓ 社會港口</h1><p class="sub" style="margin-bottom:10px">答對釣到魚，答錯會釣到垃圾。每輪 10 竿，不計時。</p>';
+ if(!fsOpen())return h+'<div class="panel">這個年級的社會題庫還在準備中，先讓弟弟玩喔。</div>'+nav();
+ h+=stage(chip("港口 Lv"+f.lv+" "+HL[f.lv-1].n));
+ h+='<div class="panel" style="margin-top:12px"><div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">'+imgU(rodURL(f.rod),32)+"<b>"+ROD[f.rod].n+'</b>'+imgU(baitURL(),28)+"<span>魚餌 ×"+f.bait+'</span><button class="link" style="margin-left:auto" onclick="go(\'fsdex\')">魚圖鑑 '+Object.keys(f.dex).length+" / "+FISH.length+"</button></div>";
+ if(f.bait>0)h+='<label class="fsck"><input type="checkbox" '+(f.useBait?"checked":"")+' onchange="fsBaitToggle()"> 這一輪帶魚餌（'+BAIT.st+'）</label>';
+ h+='<div class="sub" style="margin-top:6px">釣竿和魚餌到下方「商城」的港口商店買。</div></div>';
+ const n=f.lv;h+='<div class="panel"><div class="row"><b>港口：Lv'+n+" "+HL[n-1].n+"</b>"+(n<HL.length?'<button '+(S.coins<HL[n].cost?"disabled":"")+' onclick="fsBuy(\'h\')" style="min-height:40px">升級 <i class="coin"></i>'+HL[n].cost+"</button>":'<span class="chip">已滿級</span>')+'</div><div class="sub" style="margin-top:4px">'+(n<HL.length?"升到 Lv"+(n+1)+" "+HL[n].n+"："+HL[n].st:"港口已經是最熱鬧的漁港了！")+"</div></div>";
+ h+='<h2>今天練哪個範圍？</h2><div class="panel">'+unitSel()+"</div>";
+ return h+'<button class="main" onclick="fsStart()">出發釣魚（10 竿）</button>'+nav()};
+V.fsfish=function(){if(!F)return"";return'<div class="row" style="margin-bottom:8px;gap:8px"><span class="chip" style="white-space:nowrap">⚓ 港口釣魚</span><span style="flex:1"></span><button class="link" onclick="ask(\'要離開這一輪嗎？已經釣到的魚和金幣會留著。\',fsQuit)">離開</button></div>'+stage('<div id="fshud" class="fshud">'+hudHTML()+"</div>")+'<div id="fsqw" style="margin-top:12px">'+qPanel()+"</div>"};
+V.fsres=function(){if(!F)return"";const n=F.caught.length;let h="<h1>"+(n>=8?"🎉 大豐收！":n>=5?"🎣 收穫不錯！":"🌊 再接再厲！")+"</h1>";
+ const cnt={};F.caught.forEach(id=>cnt[id]=(cnt[id]||0)+1);
+ h+='<div class="panel"><div class="big">'+n+" / 10</div><p class=\"sub\" style=\"text-align:center\">釣到 "+n+" 條魚，最高連續答對 "+F.best+'</p><div style="text-align:center;margin-top:6px"><b>🪙 +'+F.coins+" 金幣</b>"+(F.capped?' <span class="sub">今天的金幣快領滿了</span>':"")+"</div>";
+ if(n)h+='<div class="fsgrid" style="margin-top:10px">'+Object.keys(cnt).map(id=>{const fi=FISH.find(x=>x.id===id);return'<div class="fscell">'+imgF(id,72)+"<b>"+fi.n+" ×"+cnt[id]+"</b>"+badge(fi.s)+(F.newDex.indexOf(id)>=0?'<span class="sub">新！</span>':"")+"</div>"}).join("")+"</div>";
+ if(F.junk.length)h+='<div class="sub" style="margin-top:8px;text-align:center">另外撈起 '+F.junk.length+" 件垃圾，海邊變乾淨了。</div>";
+ h+="</div>";
+ if(F.miss.length){h+='<div class="panel"><b>這輪答錯的題目</b>'+F.miss.map(q=>'<div style="margin-top:8px"><div>'+esc(q.q)+'</div><div class="sub">答案：'+esc(q.o[q.a])+"　"+esc(q.ex)+"</div></div>").join("")+'<div class="sub" style="margin-top:8px">這些題目已加入弱項。</div></div>'}
+ return h+'<button class="main" onclick="fsStart()">🎣 再釣一輪</button><button class="main" style="margin-top:10px;background:var(--btn)" onclick="go(\'fsdex\')">看魚圖鑑</button><button class="main" style="margin-top:10px;background:var(--btn)" onclick="go(\'fsmap\')">回港口</button>'};
+V.fsdex=function(){const f=FS();let h='<div class="row" style="margin-bottom:10px"><button class="link" onclick="go(\'fsmap\')">← 回港口</button><span class="chip">'+Object.keys(f.dex).length+" / "+FISH.length+'</span></div><h1>🐟 魚圖鑑</h1><p class="sub" style="margin-bottom:10px">都是臺灣常見或有名的魚。答對題目就能釣到。</p>';
+ FISH.forEach(fi=>{const got=f.dex[fi.id];h+='<div class="panel item"><div class="fsimg" style="width:84px;flex:none">'+imgF(fi.id,84,!got)+'</div><div class="t"><b>'+(got?fi.n:"？？？")+"</b> "+badge(fi.s)+'<div class="sub">'+(got?fi.f+"（釣到 "+got+" 次）":fi.lv>f.lv?"港口升到 Lv"+fi.lv+" "+HL[fi.lv-1].n+" 才會出現":fi.s===4?"連續答對 3 題以上，有機會遇到":"還沒釣到")+"</div></div></div>"});
+ return h+nav()};
+window.fsShopHTML=function(cat){const f=FS();let rows="";if(["r","b","h"].indexOf(cat)<0)cat="r";
+ const row=(ic,nm,tag,st,btn)=>{rows+='<div class="panel item"><span class="eic">'+ic+'</span><div class="t"><b>'+nm+"</b> "+(tag||"")+'<div class="sub">'+st+"</div></div>"+btn+"</div>"};
+ const qt=t=>'<span style="font-size:11px;background:'+QC[t]+';color:#1a1220;border-radius:6px;padding:1px 6px;font-weight:900;white-space:nowrap;display:inline-block">'+QN[t]+"</span>";
+ if(cat==="r")ROD.forEach((r,i)=>{if(!i)return;const own=f.rod>=i,next=f.rod+1===i;row(imgU(rodURL(i),44),"釣竿："+r.n,qt(r.t),r.st,own?'<span class="chip">已購買</span>':!next?'<span class="chip" style="white-space:nowrap">先買前一支</span>':'<button '+(S.coins<r.cost?"disabled":"")+' onclick="fsBuy(\'r\','+i+')"><i class="coin"></i>'+r.cost+"</button>")});
+ if(cat==="b")row(imgU(baitURL(),44),"魚餌","",BAIT.st+"（有 "+f.bait+" 個，最多 "+BAIT.max+"）",f.bait>=BAIT.max?'<span class="chip">滿了</span>':'<button '+(S.coins<BAIT.cost?"disabled":"")+' onclick="fsBuy(\'b\')"><i class="coin"></i>'+BAIT.cost+"</button>");
+ if(cat==="h")HL.forEach((l,i)=>{if(!i)return;const own=f.lv>i,next=f.lv===i;row('<span style="font-size:34px">'+["","⛵","🗼","🏘️"][i]+"</span>","港口 Lv"+(i+1)+" "+l.n,"",l.st,own?'<span class="chip">已升級</span>':!next?'<span class="chip" style="white-space:nowrap">先升前一級</span>':'<button '+(S.coins<l.cost?"disabled":"")+' onclick="fsBuy(\'h\')"><i class="coin"></i>'+l.cost+"</button>")});
+ return rows};
+window.fsShopCount=function(){const f=FS();return[f.rod+f.lv-1,ROD.length-1+HL.length-1]};
+window.fsWeakHTML=function(){if(!fsOpen())return"";let h="<h2>社會</h2>";
+ units().forEach(u=>{const s=S.ustat[u.id],r=s&&s.a?Math.round(s.c/s.a*100):null;h+='<div class="panel"><div class="row"><b>'+u.name+'</b><span class="sub">'+(s?s.a:0)+' 題</span></div><div class="sub">'+u.tag+'</div><div class="bar" style="margin:8px 0 4px"><i style="width:'+(r||0)+'%"></i></div><div class="sub">'+(r===null?"還沒練習":"正確率 "+r+"%")+"</div></div>"});
+ const bad=poolAll().filter(isWeak).sort((x,y)=>(S.qstat[y.id].a-S.qstat[y.id].c)-(S.qstat[x.id].a-S.qstat[x.id].c)).slice(0,5);
+ if(bad.length)h+='<div class="panel"><b>常錯的社會題</b>'+bad.map(q=>'<div style="margin-top:6px">'+esc(q.q)+" → "+esc(q.o[q.a])+"</div>").join("")+"</div>";return h};
+window.fsDbg=()=>({F,q:F&&curQ(),fishSpr,junkSpr});
+// ---------- 樣式、音效、音樂 ----------
+const st=document.createElement("style");st.textContent=".fswrap{position:relative;border:3px solid var(--edge);border-radius:8px;box-shadow:0 4px 0 var(--edge);overflow:hidden;background:#86ccf3}.fswrap canvas{display:block;width:100%;image-rendering:pixelated}.fshud{position:absolute;left:6px;right:6px;top:6px;display:flex;justify-content:space-between;gap:4px}.fswrap>.fsch{position:absolute;left:6px;top:6px}.fsch{background:rgba(20,40,60,.72);color:#fff;border-radius:12px;padding:2px 9px;font-size:13px;font-weight:900;white-space:nowrap}.fsq b{display:block;font-size:18px;line-height:1.5}.fscard{margin-top:10px}.fsrow{display:flex;gap:12px;align-items:center}.fsimg{background:#cfe9f7;border:2px solid var(--edge);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center}.fsbd{display:inline-block;font-size:12px;font-weight:900;color:#1a1220;border-radius:8px;padding:1px 8px;white-space:nowrap}.fsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.fscell{display:flex;flex-direction:column;align-items:center;gap:3px;background:#cfe9f755;border:2px solid var(--edge);border-radius:8px;padding:8px 4px;text-align:center}.fsck{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;line-height:1.4}.fsck input{width:22px;height:22px;flex:none}.choices button.cvok{background:var(--okbg);opacity:1}.choices button.cvno{background:var(--badbg);opacity:1}";document.head.appendChild(st);
+const _sfx=AU.sfx.bind(AU),FSS=["fscast","fscatch","fsjunk","fsking"];
+AU.sfx=function(n){if(FSS.indexOf(n)>=0){if(this.st.m<1||!this.init()||this.ctx.state!=="running")return;const t=this.ctx.currentTime+.01,m=this.f.bind(this),T=(a,b,c,d,e,f)=>this.tone(a,b,c,d,e,f);
+  if(n==="fscast"){T(900,t,.25,"triangle",.07,300);T(m(60),t+.45,.12,"sine",.08,m(48))}
+  else if(n==="fscatch"){T(m(72),t,.1,"triangle",.12);T(m(76),t+.09,.1,"triangle",.12);T(m(79),t+.18,.25,"triangle",.12)}
+  else if(n==="fsking"){[72,76,79,84,88].forEach((x,i)=>T(m(x),t+i*.1,i===4?.5:.12,"triangle",.13))}
+  else if(n==="fsjunk"){T(m(55),t,.18,"triangle",.1,m(50));T(m(52),t+.16,.22,"sine",.09)}return}
+ _sfx(n)};
+AU.TH.harbor={bpm:84,mel:[72,0,76,0,79,0,76,0, 74,0,0,0,72,0,0,0, 69,0,72,0,74,0,72,0, 67,0,0,0,0,0,0,0],bass:[48,0,0,0,55,0,0,0, 53,0,0,0,48,0,0,0, 45,0,0,0,52,0,0,0, 43,0,0,0,50,0,0,0],mt:"sine",mv:.08,bt:"sine",bv:.08,md:.45,bd:.7};
+const _want=AU.want.bind(AU);AU.want=function(){if(screen.slice(0,2)==="fs")return"harbor";return _want()};
 })();
 
 render();

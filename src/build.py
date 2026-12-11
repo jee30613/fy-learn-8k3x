@@ -61,6 +61,7 @@ t=rep(t,'this.pop(j.p,"+"+bonus())','this.pop(j.p,LG===0?"今日已滿":"+"+(LG=
 t=rep(t,' an:[{id:121,x:30,y:18,tx:30,ty:18,z:[8,92,14,28]},{id:120,x:100,y:92,tx:100,ty:92,z:[40,100,86,104]},{id:122,x:60,y:98,tx:60,ty:98,z:[30,90,100,106]}],',' an:[],')
 t=rep(t,'this.an.forEach(a=>act.push([a.y+16,()=>this.tile(FI,a.id,','this.an.forEach(a=>a.pet?act.push([a.y+16,()=>this.pet(a,T)]):act.push([a.y+16,()=>this.tile(FI,a.id,')
 NEWM=open(H+'/newscene.js',encoding='utf8').read()
+NEWM=rep(NEWM,' th_social(T){\n',' th_social(T){\n  if(window.fsThumb&&window.fsOpen&&fsOpen()){fsThumb(ctx,T);return}\n')
 t=rep(t,"  act.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());\n  requestAnimationFrame(()=>this.step());\n }\n};","  act.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());\n },\n"+NEWM+"\n};")
 i=t.index('/* ---------- 畫面 ---------- */');j=t.index('</script>')
 UI=open(H+'/newui.js',encoding='utf8').read()
@@ -72,11 +73,15 @@ for f in sorted(glob.glob(H+'/banks/sci*.json')):
         if ex:ex[0]['qs'].extend(u['qs'])
         else:SCI[u['grade']].append(u)
 CAVE=open(H+'/cave.js',encoding='utf8').read().replace('__SCIDATA__',json.dumps(SCI,ensure_ascii=False))
+SOC={4:[],7:[]}
+for f in sorted(glob.glob(H+'/banks/soc*.json')):
+    for u in json.load(open(f,encoding='utf8')):SOC[u['grade']].append(u)
+FISH=open(H+'/fish.js',encoding='utf8').read().replace('__SOCDATA__',json.dumps(SOC,ensure_ascii=False))
 EN=[]
 for f in sorted(glob.glob(H+'/banks/en*.json')):EN+=json.load(open(f,encoding='utf8'))
 UI=rep(UI,"BANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));","(__ENDATA__).forEach(u=>{const b=BANK.find(x=>x.id===u.id);if(b)b.qs.push(...u.qs);else BANK.push(u)});\nBANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));").replace("__ENDATA__",json.dumps(EN,ensure_ascii=False))
 k=UI.rindex('render();')
-UI=UI[:k]+CAVE+"\n"+UI[k:]
+UI=UI[:k]+CAVE+"\n"+FISH+"\n"+UI[k:]
 UI=rep(UI,'function hud(){','function hud(){\n if(screen==="cvfight"){$("#hud").innerHTML="";return}')
 UI=rep(UI,'const showStage=screen!=="tech"','const showStage=screen.slice(0,2)!=="cv"&&screen!=="tech"')
 UI=rep(UI,'hud();$("#ui").innerHTML=V[screen]();','hud();$("#ui").innerHTML=V[screen]();if(typeof cvAfter==="function")cvAfter();')
@@ -84,6 +89,19 @@ UI=rep(UI,'["洞穴 · 自然 🔒",null,false]','["洞穴 · 自然","cvmap",fa
 UI=rep(UI,'["nature","自然 · 洞穴","探險收集：往下挖、找礦物","即將開放",false,false]','["cvmap","自然 · 洞穴","探險打怪：答對攻擊、答錯被反擊",cvAccTxt(),false,true]')
 UI=UI.replace('function zones(){','function cvAccTxt(){try{const c=S.cave;return c&&c.runs?"已挑戰 "+c.runs+" 場・最深第 "+c.best+" 層":"還沒開始挑戰"}catch(e){return"還沒開始挑戰"}}\nfunction zones(){',1)
 UI=UI.replace('data-g="\'+l[0]+\'"','data-g="\'+(l[0]==="cvmap"?"nature":l[0])+\'"',1)
+# ---- 社會港口・釣魚 ----
+UI=rep(UI,'const enAcc=()=>{let a=0,c=0;for(const k in S.ustat){a+=','const enAcc=()=>{let a=0,c=0;const ids={};BANK.forEach(b=>ids[b.id]=1);for(const k in S.ustat){if(!ids[k])continue;a+=')
+UI=rep(UI,'if(screen==="cvfight"){$("#hud").innerHTML="";return}','if(screen==="cvfight"||screen==="fsfish"){$("#hud").innerHTML="";return}')
+UI=rep(UI,'const showStage=screen.slice(0,2)!=="cv"&&screen!=="tech"','const showStage=screen.slice(0,2)!=="cv"&&screen.slice(0,2)!=="fs"&&screen!=="tech"')
+UI=rep(UI,'if(typeof cvAfter==="function")cvAfter();','if(typeof cvAfter==="function")cvAfter();if(typeof fsAfter==="function")fsAfter();')
+UI=rep(UI,'["港口 · 社會 🔒",null,false]','[fsOpen()?"港口 · 社會":"港口 · 社會 🔒",fsOpen()?"fsmap":null,false]')
+UI=rep(UI,'["social","社會 · 港口","旅行收集：航海、集地圖碎片","即將開放",false,false]','[fsOpen()?"fsmap":"social","社會 · 港口","釣魚收集：答對釣到魚、答錯釣到垃圾",fsAccTxt(),false,fsOpen()]')
+UI=rep(UI,'data-g="\'+(l[0]==="cvmap"?"nature":l[0])+\'"','data-g="\'+(l[0]==="cvmap"?"nature":l[0]==="fsmap"?"social":l[0])+\'"')
+UI=rep(UI,'農場、小店和洞穴共用金幣。','農場、小店、洞穴和港口共用金幣。')
+UI=rep(UI,',["cave","⚔️","洞穴商店","武器、盾牌、頭盔、藥水",cvc[0]+" / "+cvc[1]]].forEach(',',["cave","⚔️","洞穴商店","武器、盾牌、頭盔、藥水",cvc[0]+" / "+cvc[1]],["harbor","🎣","港口商店","釣竿、魚餌、港口升級",(()=>{const x=fsShopCount();return x[0]+" / "+x[1]})()]].forEach(')
+UI=rep(UI,'cave:"⚔️ 洞穴商店"}[SHP];','cave:"⚔️ 洞穴商店",harbor:"🎣 港口商店"}[SHP];')
+UI=rep(UI,'   if(SHP==="cave"){','   if(SHP==="harbor"){if(["r","b","h"].indexOf(SHT)<0)SHT="r";\n    h+=\'<div class="row" style="gap:6px;margin:8px 0 10px">\'+[["r","釣竿"],["b","魚餌"],["h","港口升級"]].map(c=>tabBtn(c[1],0,SHT===c[0],"shopTab(\'"+c[0]+"\')")).join("")+\'</div>\'+fsShopHTML(SHT);\n   }else if(SHP==="cave"){')
+UI=rep(UI,"  if(S.flags.length)h+='<h2>被標記的題目</h2>","  h+=(typeof fsWeakHTML===\"function\"?fsWeakHTML():\"\");\n  if(S.flags.length)h+='<h2>被標記的題目</h2>")
 t=t[:i]+UI+"\n"+t[j:]
 t=rep(t,'.item .t{flex:1}','.item .t{flex:1}\n.card{display:block;width:100%;padding:0;overflow:hidden;text-align:left;margin:0 0 16px;position:relative;font-weight:500}\n.card canvas{width:100%;display:block;image-rendering:pixelated;border-bottom:3px solid var(--edge);aspect-ratio:160/72;background:#84C669}\n.card .cap{padding:8px 12px 10px;background:var(--panel)}\n.card .cap b{display:block;font-size:19px;font-weight:900}\n.card .cap span{display:block;font-size:13px;color:var(--sub);line-height:1.5}\n.card .bd{right:10px;top:8px}\n.card:disabled{opacity:1}\n\n#plates{position:absolute;inset:0;pointer-events:none}\n.plate{position:absolute;transform:translate(-50%,-50%);font-size:15px;line-height:1}\n.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}\n.dish{background:var(--panel);border:3px solid var(--edge);border-radius:8px;box-shadow:0 3px 0 var(--edge);padding:6px 2px;text-align:center;font-size:12px;line-height:1.35;font-weight:700}\n.dish b{display:block;font-size:24px;line-height:1.2}\n.dish.lock{opacity:.5;font-weight:500;display:flex;flex-direction:column;justify-content:center}\n.units{display:grid;gap:8px}\n.units button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 14px;min-height:56px}\n.units button.sel{background:var(--go)}\n.choices.one{grid-template-columns:1fr}\n\nbody{background-image:radial-gradient(rgba(60,120,50,.35) 2px,transparent 2px);background-size:22px 22px}\n.panel{box-shadow:0 4px 0 var(--edge),inset 0 0 0 3px #ffffff40}\n.chip{display:inline-flex;align-items:center;box-shadow:0 3px 0 var(--edge)}\n.coin{display:inline-block;width:14px;height:14px;border-radius:50%;background:#F2B33D;border:2px solid #3B2A2D;margin-right:5px;box-shadow:inset -2px -2px 0 #D18C1F}\nbutton.main{box-shadow:inset 0 4px 0 #ffffff55,inset 0 -4px 0 #00000022,0 4px 0 var(--edge)}\n.who .t{background:#ffffff66;border:3px solid var(--edge);border-radius:8px;padding:6px 10px}\n.nav{background:linear-gradient(#7B5842,#5A3F30);border-top:4px solid var(--edge);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}\n.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;max-width:150px;background:#9B7860;color:#F7E2B8;font-size:14px;padding:4px 6px;box-shadow:inset 0 3px 0 #ffffff30,0 4px 0 #0007}\n.nav button.on{background:var(--go);color:#2B1F20;transform:translateY(-5px);box-shadow:inset 0 3px 0 #ffffff66,0 6px 0 #0007}\n#zones{position:absolute;inset:0;pointer-events:none}\n#zones .zone{pointer-events:auto}\n.zone{border-radius:14px}\n.zl{font-size:12.5px;line-height:20px;padding:0 7px;box-shadow:0 2px 0 var(--edge)}\n.zone:disabled .zl{opacity:.85}\n\n.zone{position:absolute;background:transparent;border:0;box-shadow:none;min-height:0;padding:0;border-radius:12px}\n.zone:active{transform:none;box-shadow:none;background:#fff3}\n.zl{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);background:var(--panel);border:3px solid var(--edge);border-radius:8px;padding:0 8px;font-size:13px;line-height:22px;white-space:nowrap;font-weight:900}\n.bd{position:absolute;right:2px;top:-4px;background:var(--bad);color:#fff;border:3px solid var(--edge);border-radius:50%;width:26px;height:26px;line-height:20px;text-align:center;font-size:14px;animation:bump 1s infinite}\n@keyframes bump{50%{transform:translateY(-4px)}}\n.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.choices button{min-height:64px;font-size:20px;line-height:1.3}\n.lt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}\n.lt button{min-width:52px;min-height:52px;font-size:20px;padding:0 10px}')
 t=rep(t,'</style>','#stage{position:relative}.nav .aunav{flex:0 0 64px;padding:0 4px}.nav .auic{display:block;font-size:24px;line-height:32px}#aubtn{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:3px solid var(--edge);background:rgba(247,226,184,.88);font-size:17px;line-height:1;padding:0;min-height:0;z-index:5;cursor:pointer}</style>')
