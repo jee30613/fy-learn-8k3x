@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8ece6">
+<title>古今衣櫥（試玩）</title>
+<style>
+:root{--ink:#5b4a52;--soft:#8a7680;--rose:#e2909f;--rose2:#f6d3d8;--sage:#8fbfae;--sage2:#d9ede5;--cream:#fffaf4;--gold:#e9b96e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);
+ background:radial-gradient(circle at 15% 10%,#fde3e6 0,transparent 40%),radial-gradient(circle at 90% 30%,#e3f1ea 0,transparent 45%),radial-gradient(circle at 30% 95%,#fbecd6 0,transparent 45%),#fbf3ec;
+ display:flex;flex-direction:column;min-height:100%;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+header{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 14px 6px}
+.back{font-size:14px;color:var(--soft);text-decoration:none;background:#fff8;border-radius:20px;padding:6px 10px}
+h1{font-size:20px;margin:0;flex:1;text-align:center;letter-spacing:2px;font-weight:700;color:#7a5560}
+h1 small{display:block;font-size:11px;letter-spacing:1px;color:var(--soft);font-weight:400}
+.fab{background:#fff;border-radius:20px;padding:6px 12px;font-weight:700;box-shadow:0 2px 6px #c9a3a922;font-size:15px;white-space:nowrap}
+.fab.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25)}}
+main{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin:0 auto;padding:0 12px calc(env(safe-area-inset-bottom) + 12px)}
+.stage{position:relative;border-radius:26px;overflow:hidden;margin-top:4px;height:min(54vh,520px);
+ background:radial-gradient(ellipse at 50% 100%,#f3d9cf 0,transparent 60%),repeating-linear-gradient(90deg,#fdf1ea 0 26px,#fbeae3 26px 52px);
+ box-shadow:inset 0 0 0 6px #fff9,0 6px 18px #d9b3b333}
+.stage:before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:linear-gradient(#e6c3b2,#f2dccf);box-shadow:0 3px 0 #d9b29f}
+.stage .tag{position:absolute;left:12px;top:44px;background:#fffc;border-radius:14px;padding:6px 10px;font-size:12px;max-width:46%;line-height:1.45;box-shadow:0 2px 6px #0001}
+.stage .tag b{display:block;font-size:14px;color:#8a5562}
+.stage .tag i{font-style:normal;display:inline-block;background:var(--sage2);color:#4f7d6c;border-radius:8px;padding:0 6px;margin-left:4px;font-size:11px}
+.shadow{position:absolute;left:50%;bottom:4%;width:34%;height:4%;transform:translateX(-50%);background:radial-gradient(#c79d9555,transparent 70%);border-radius:50%}
+.doll{position:absolute;left:50%;bottom:3%;height:88%;aspect-ratio:451/1000;transform:translateX(-50%)}
+.doll .bob{position:absolute;inset:0;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-1.2%) scaleY(1.006)}}
+.doll img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.doll.pop .bob{animation:pop .45s ease-out,bob 3.2s ease-in-out .45s infinite}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.spark{position:absolute;font-size:22px;pointer-events:none;animation:spark .9s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1.2)}}
+.tabs{display:flex;gap:8px;margin:12px 0 8px}
+.tabs button{flex:1;border:0;border-radius:16px;padding:9px;font-size:16px;font-weight:700;background:#fff8;color:var(--soft);font-family:inherit}
+.tabs button.on{background:#fff;color:#8a5562;box-shadow:0 2px 8px #d9a9b033}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.card{position:relative;border-radius:16px;background:#fff;aspect-ratio:1;border:3px solid transparent;box-shadow:0 2px 6px #c9a3a922;overflow:hidden;padding:0}
+.card img{width:100%;height:100%;object-fit:contain;display:block}
+.card.sel{border-color:var(--rose)}
+.card.lock img{opacity:.45;filter:saturate(.5)}
+.card .cost{position:absolute;right:4px;bottom:4px;background:#fffe;border-radius:10px;font-size:12px;padding:1px 6px;font-weight:700}
+.card .nm{position:absolute;left:0;right:0;top:3px;text-align:center;font-size:11px;color:var(--soft)}
+.go{margin-top:14px;border:0;border-radius:22px;padding:14px;font-size:18px;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(135deg,#e99aa8,#d98393);box-shadow:0 4px 12px #d9839355}
+.go:active{transform:translateY(2px)}
+.veil{position:fixed;inset:0;background:#5b4a5244;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.veil.on{display:flex}
+.sheet{background:var(--cream);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);animation:up .25s ease-out;max-height:92vh;overflow:auto}
+@keyframes up{from{transform:translateY(40px);opacity:.3}}
+.sheet h2{margin:0 0 10px;font-size:18px;text-align:center;color:#8a5562}
+.row{display:flex;gap:10px;margin-top:14px}
+.row button{flex:1}
+.btn{border:0;border-radius:16px;padding:12px;font-size:16px;font-weight:700;font-family:inherit;background:#fff;color:var(--ink);box-shadow:0 2px 6px #0001}
+.btn.p{background:var(--rose);color:#fff}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.dots span{width:10px;height:10px;border-radius:50%;background:#eadbd8}
+.dots span.ok{background:var(--sage)}.dots span.no{background:#e7a2a2}.dots span.cur{outline:2px solid var(--rose)}
+.q{font-size:18px;line-height:1.6;background:#fff;border-radius:18px;padding:14px;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;border:2px solid #f1e3e0;background:#fff;border-radius:14px;padding:12px;font-size:16px;font-family:inherit;color:var(--ink);line-height:1.5}
+.opt.ok{border-color:var(--sage);background:var(--sage2)}
+.opt.no{border-color:#e7a2a2;background:#fbe4e4}
+.ex{background:#fff6e6;border-radius:14px;padding:12px;font-size:15px;line-height:1.65;margin-top:8px}
+.ex b{color:#8a5562}
+.float{position:fixed;font-weight:700;color:#d98393;font-size:22px;pointer-events:none;animation:flt 1s ease-out forwards;z-index:20}
+@keyframes flt{to{transform:translateY(-60px);opacity:0}}
+.mini{font-size:12px;color:var(--soft);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" href="../">← 村子</a>
+ <h1>古今衣櫥<small>國文・試玩版</small></h1>
+ <div class="fab" id="fab">🧵 0</div>
+</header>
+<main>
+ <div class="stage" id="stage">
+  <div class="tag" id="tag"></div>
+  <div class="shadow"></div>
+  <div class="doll" id="doll"><div class="bob">
+   <img id="L_hb" alt=""><img id="L_base" src="img/base.webp" alt=""><img id="L_out" alt=""><img id="L_hair" alt="">
+  </div></div>
+ </div>
+ <div class="tabs"><button id="tO" class="on">👗 衣服</button><button id="tH">🎀 髮型</button></div>
+ <div class="grid" id="grid"></div>
+ <button class="go" id="go">📖 答國文題拿布料</button>
+ <div class="mini">答對一題得 1 塊布料，一輪 5 題全對再送 2 塊</div>
+</main>
+<div class="veil" id="veil"><div class="sheet" id="sheet"></div></div>
+<script>
+// ===== 衣櫥資料：之後加新衣服，只要把圖放進 img/ 再加一行 =====
+const OUTFITS=[
+ {id:'summer',name:'夏日洋裝',era:'現代',cost:0,note:'碎花洋裝配白緞帶，夏天出門最清爽。'},
+ {id:'uniform',name:'學生制服',era:'現代',cost:3,note:'白襯衫、蝴蝶結配百褶裙，國中生的日常。'},
+ {id:'song',name:'宋朝褙子',era:'宋',cost:6,note:'宋朝女子常穿「褙子」：直領對襟的長外衣，裡面搭長裙。'},
+ {id:'tang',name:'唐朝襦裙',era:'唐',cost:8,note:'唐朝流行高腰的齊胸襦裙，肩上披著輕紗「披帛」。'},
+];
+const HAIRS=[
+ {id:'straight',name:'及肩直髮',cost:0},
+ {id:'ponytail',name:'高馬尾',cost:2},
+ {id:'buns',name:'雙丸子頭',cost:3},
+ {id:'long-curly',name:'長捲髮',cost:4},
+];
+const BANK=/*BANK*/[];
+const ROUND=5,KEY='zc_dressup_v1';
+let S={fab:3,own:['o:summer','h:straight'],o:'summer',h:'straight',right:0,total:0};
+try{const t=JSON.parse(localStorage.getItem(KEY));if(t)S=Object.assign(S,t)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+let tab='o';
+// 預先載入圖層，換裝時不閃
+[...OUTFITS.map(o=>'outfit-'+o.id),...HAIRS.flatMap(h=>['hair-'+h.id,'hair-'+h.id+'-back'])].forEach(n=>{const i=new Image();i.src='img/'+n+'.webp'});
+function render(pop){
+ $('L_out').src='img/outfit-'+S.o+'.webp';
+ $('L_hair').src='img/hair-'+S.h+'.webp';
+ $('L_hb').src='img/hair-'+S.h+'-back.webp';
+ const o=OUTFITS.find(x=>x.id===S.o)||OUTFITS[0];
+ $('tag').innerHTML='<b>'+o.name+'<i>'+o.era+'</i></b>'+o.note;
+ $('fab').textContent='🧵 '+S.fab;
+ const list=tab==='o'?OUTFITS:HAIRS;
+ $('grid').innerHTML=list.map(it=>{const k=tab+':'+it.id,own=S.own.includes(k),sel=(tab==='o'?S.o:S.h)===it.id;
+  return '<button class="card'+(sel?' sel':'')+(own?'':' lock')+'" data-id="'+it.id+'"><img src="img/th-'+(tab==='o'?'outfit-':'hair-')+it.id+'.webp" alt="'+it.name+'">'+
+   (own?'':'<span class="cost">🔒'+it.cost+'</span>')+'</button>'}).join('');
+ if(pop){const d=$('doll');d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop');sparkle()}
+}
+function sparkle(){const st=$('stage'),r=st.getBoundingClientRect();
+ for(let i=0;i<5;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✨','🌸','✨','💗','✨'][i];
+  s.style.left=(30+Math.random()*40)+'%';s.style.top=(15+Math.random()*60)+'%';s.style.animationDelay=(i*.08)+'s';st.appendChild(s);setTimeout(()=>s.remove(),1300)}}
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id,k=tab+':'+id;
+ const it=(tab==='o'?OUTFITS:HAIRS).find(x=>x.id===id);
+ if(S.own.includes(k)){if(tab==='o')S.o=id;else S.h=id;save();render(true);return}
+ sheet(it.cost<=S.fab
+  ?'<h2>用 '+it.cost+' 塊布料做「'+it.name+'」？</h2><div class="mini" style="font-size:14px">你現在有 🧵 '+S.fab+' 塊</div><div class="row"><button class="btn" data-a="close">再想想</button><button class="btn p" data-a="buy" data-k="'+k+'">做衣服 ✂️</button></div>'
+  :'<h2>「'+it.name+'」需要 🧵 '+it.cost+' 塊</h2><div class="mini" style="font-size:14px">還差 '+(it.cost-S.fab)+' 塊布料，去答題拿布料吧！</div><div class="row"><button class="btn" data-a="close">好</button><button class="btn p" data-a="quiz">去答題 📖</button></div>')};
+function sheet(h){$('sheet').innerHTML=h;$('veil').classList.add('on')}
+function close(){$('veil').classList.remove('on')}
+$('veil').onclick=e=>{if(e.target.id==='veil'&&!Q)close();const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='close'){Q=null;close();render()}
+ else if(a==='buy'){const k=b.dataset.k,[t,id]=k.split(':'),it=(t==='o'?OUTFITS:HAIRS).find(x=>x.id===id);
+  if(S.fab>=it.cost&&!S.own.includes(k)){S.fab-=it.cost;S.own.push(k);if(t==='o')S.o=id;else S.h=id;save()}close();render(true)}
+ else if(a==='quiz')startQuiz();
+ else if(a==='pick')answer(+b.dataset.i,b);
+ else if(a==='next')nextQ()};
+$('tO').onclick=()=>{tab='o';$('tO').classList.add('on');$('tH').classList.remove('on');render()};
+$('tH').onclick=()=>{tab='h';$('tH').classList.add('on');$('tO').classList.remove('on');render()};
+// ===== 答題 =====
+let Q=null;
+const ALL=BANK.flatMap(u=>u.qs);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){Q={list:shuffle(ALL.slice()).slice(0,ROUND),i:0,res:[],done:false};showQ()}
+$('go').onclick=startQuiz;
+function dots(){return '<div class="dots">'+Q.list.map((_,i)=>'<span class="'+(Q.res[i]===true?'ok':Q.res[i]===false?'no':'')+(i===Q.i?' cur':'')+'"></span>').join('')+'</div>'}
+function showQ(){const q=Q.list[Q.i];Q.order=shuffle([0,1,2,3]);
+ sheet(dots()+'<div class="q">'+q.q+'</div>'+Q.order.map(k=>'<button class="opt" data-a="pick" data-i="'+k+'">'+q.o[k]+'</button>').join('')+'<div id="exw"></div>')}
+function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);S.total++;
+ document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('ok');else if(i===k)b.classList.add('no');b.disabled=true});
+ if(ok){S.right++;S.fab++;floatAt(btn,'+1 🧵')}
+ save();$('fab').textContent='🧵 '+S.fab;$('fab').classList.remove('bump');void $('fab').offsetWidth;$('fab').classList.add('bump');
+ $('exw').innerHTML='<div class="ex"><b>'+(ok?'答對了！':'正確答案是：'+q.o[q.a])+'</b><br>'+q.ex+'</div><div class="row"><button class="btn p" data-a="next">'+(Q.i+1<Q.list.length?'下一題 →':'看結果')+'</button></div>';
+ document.querySelector('.dots').outerHTML=dots();
+ setTimeout(()=>{const x=$('exw');if(x)x.scrollIntoView({behavior:'smooth',block:'end'})},50)}
+function floatAt(el,t){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='float';f.textContent=t;f.style.left=(r.right-80)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
+ const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.fab+=2;save()}
+ sheet('<h2>'+(all?'全對！太厲害了 🎉':'這一輪完成了！')+'</h2>'+dots()+'<div class="q" style="text-align:center">答對 '+n+' / '+Q.list.length+' 題<br>得到 🧵 '+(n+(all?2:0))+' 塊布料'+(all?'（含全對獎勵 2 塊）':'')+'<br><span style="font-size:14px;color:var(--soft)">現在共有 🧵 '+S.fab+' 塊</span></div><div class="row"><button class="btn" data-a="close">去衣櫥換裝</button><button class="btn p" data-a="quiz">再答一輪</button></div>');
+ Q=null;$('fab').textContent='🧵 '+S.fab}
+render();
+</script>
+</body>
+</html>

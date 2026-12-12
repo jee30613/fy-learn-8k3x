@@ -64,3 +64,12 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 同時修正：英文正確率原本把洞穴、社會的統計也算進去，改成只算英文單元。
 - 港口畫面與魚、垃圾都是程式畫的像素圖，沒有新增外部素材。
 - 2026-12-11 晚上線（弟弟）。12-12 試玩版加入姊姊 翰林 7上 第三次段考範圍（地理、歷史、公民各第 5、6 章）83 題：src/banks/soc7.json（soc7g5/g6/h5/h6/c5/c6）。章節依其他學校翰林版課程計畫，豐陽國中第 3 次段考 1/19、20。
+
+## 國文・古今衣櫥（紙娃娃，試玩中，2026-12-12）
+- 獨立頁面 preview/dressup/index.html（不在 build.py 裡，沒有改村子畫面；進度存 localStorage「zc_dressup_v1」，和村子進度分開）。
+- 建置：python3 src/dressup/build.py（把 src/banks/chi7.json 嵌進 src/dressup/tpl.html）。
+- 圖層在 preview/dressup/img/：base、outfit-*、hair-*、hair-*-back（長髮垂在身體外側、肩膀以下的部分，畫在衣服後面）、th-*（縮圖）。疊法：hair-back → base → outfit → hair。
+- 原圖：家長在 Gemini 畫在同一個光頭娃娃上，1752x2336、洋紅 #FF00FF 背景（專案資料夾 zhishi-cun/dressup/v2/）。去背：洋紅色鍵去背＋邊緣去洋紅，再與 base-bald 做差（閾值 40、Max/Min 5、補洞、模糊 1.5）。腳本在專案資料夾 zhishi-cun/dressup/tools/extract.py。
+- 加新衣服：原圖檔名 outfit-xxx.jpg 放進 v2 → 跑 extract.py → 複製 webp 到 img/ → tpl.html 的 OUTFITS 加一行（id、名稱、朝代、布料價、介紹）。髮型同理（HAIRS）。
+- 題庫 chi7.json：翰林 7上 15 題（論語、兒時記趣、背影、母親的教誨、夏夜、標點）。課次依彰化秀水國中等翰林課程計畫；沒有看到課本本文。
+- 規則：答對 1 塊布料，一輪 5 題全對加 2 塊；起始 3 塊。衣服 制服3／宋6／唐8，髮型 馬尾2／丸子3／長捲4。
