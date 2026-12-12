@@ -73,3 +73,4 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 加新衣服：原圖檔名 outfit-xxx.jpg 放進 v2 → 跑 extract.py → 複製 webp 到 img/ → tpl.html 的 OUTFITS 加一行（id、名稱、朝代、布料價、介紹）。髮型同理（HAIRS）。
 - 題庫 chi7.json：翰林 7上 15 題（論語、兒時記趣、背影、母親的教誨、夏夜、標點）。課次依彰化秀水國中等翰林課程計畫；沒有看到課本本文。
 - 規則：答對 1 塊布料，一輪 5 題全對加 2 塊；起始 3 塊。衣服 制服3／宋6／唐8，髮型 馬尾2／丸子3／長捲4。
+- 2026-12-12 試玩版加入：弟弟 南一 4上 第一～三單元（soc4.json：soc4a1-3 交通與訊息 50 題、soc4b1-2 地圖上的家鄉 35 題、soc4c1-2 認識家鄉景觀 55 題），依南一「四上社會重點歸納（學用版）」；姊姊 翰林 7上 地理、歷史、公民第 1～4 章 143 題（src/banks/soc7-14.json，檔名排序在 soc7.json 前面，選單依章節順序），依翰林課程計畫的章節重點。兩者都只在試玩版；之後跑 deploy.py 會一起上正式版。
