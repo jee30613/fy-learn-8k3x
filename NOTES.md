@@ -66,7 +66,10 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 2026-12-11 晚上線（弟弟）。12-12 試玩版加入姊姊 翰林 7上 第三次段考範圍（地理、歷史、公民各第 5、6 章）83 題：src/banks/soc7.json（soc7g5/g6/h5/h6/c5/c6）。章節依其他學校翰林版課程計畫，豐陽國中第 3 次段考 1/19、20。
 
 ## 國文・古今衣櫥（紙娃娃，試玩中，2026-12-12）
-- 獨立頁面 preview/dressup/index.html（不在 build.py 裡，沒有改村子畫面；進度存 localStorage「zc_dressup_v1」，和村子進度分開）。
+- 獨立頁面 preview/dressup/index.html。每位玩家一個衣櫥：localStorage「zc_dressup_v1_<玩家id>」（村子用 dressup/?p=玩家id 進來；早期沒分玩家的「zc_dressup_v1」會交給第一位打開的玩家）。布料和金幣分開。
+- 村子入口（2026-12-12 家長看示意圖後說照這樣做）：build.py 把首頁鎖著的「國文 · 書院」卡改成「國文 · 衣櫥」，縮圖是 dressup/img/card.webp（水彩娃娃，不是像素圖），只給 7 年級；4 年級顯示準備中。
+- 入口開關 DRESSUP_LIVE（build.py）：False 時只有網址含 /preview/ 才出現入口，所以別的單元上正式版也不會把衣櫥帶上去。家長同意上正式版時：改成 True、把 preview/dressup 整個複製到根目錄 dressup/、再 deploy.py。
+- 試玩版首頁 = build/island.html 加 noindex、標題「知識村（試玩版）」、icon 用 ../icon-192.png。
 - 建置：python3 src/dressup/build.py（把 src/banks/chi7.json 嵌進 src/dressup/tpl.html）。
 - 圖層在 preview/dressup/img/：base、outfit-*、hair-*、hair-*-back（長髮垂在身體外側、肩膀以下的部分，畫在衣服後面）、th-*（縮圖）。疊法：hair-back → base → outfit → hair。
 - 原圖：家長在 Gemini 畫在同一個光頭娃娃上，1752x2336、洋紅 #FF00FF 背景（專案資料夾 zhishi-cun/dressup/v2/）。去背：洋紅色鍵去背＋邊緣去洋紅，再與 base-bald 做差（閾值 40、Max/Min 5、補洞、模糊 1.5）。腳本在專案資料夾 zhishi-cun/dressup/tools/extract.py。

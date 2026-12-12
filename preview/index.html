@@ -94,7 +94,7 @@ button.main{box-shadow:inset 0 4px 0 #ffffff55,inset 0 -4px 0 #00000022,0 4px 0 
 .choices button{min-height:64px;font-size:20px;line-height:1.3}
 .lt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
 .lt button{min-width:52px;min-height:52px;font-size:20px;padding:0 10px}
-#stage{position:relative}.nav .aunav{flex:0 0 64px;padding:0 4px}.nav .auic{display:block;font-size:24px;line-height:32px}#aubtn{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:3px solid var(--edge);background:rgba(247,226,184,.88);font-size:17px;line-height:1;padding:0;min-height:0;z-index:5;cursor:pointer}.item .eic{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:34px;flex:none}.units.u2{grid-template-columns:1fr 1fr}.units.u2 button{min-height:50px;padding:6px 10px}.units.u2 .sub{display:none}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px;font-size:.9em}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}.inp{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px solid var(--edge);border-radius:8px;background:#fff;color:#3B2A2D;margin-top:4px}
+#stage{position:relative}.nav .aunav{flex:0 0 64px;padding:0 4px}.nav .auic{display:block;font-size:24px;line-height:32px}#aubtn{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:3px solid var(--edge);background:rgba(247,226,184,.88);font-size:17px;line-height:1;padding:0;min-height:0;z-index:5;cursor:pointer}.card img.dsimg{width:100%;display:block;aspect-ratio:160/72;object-fit:cover;border-bottom:3px solid var(--edge)}.card .dsnew{position:absolute;right:10px;top:8px;background:#d98393;color:#fff;border:3px solid var(--edge);border-radius:14px;padding:0 10px;font-size:15px;line-height:26px}.item .eic{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:34px;flex:none}.units.u2{grid-template-columns:1fr 1fr}.units.u2 button{min-height:50px;padding:6px 10px}.units.u2 .sub{display:none}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px;font-size:.9em}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}.inp{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px solid var(--edge);border-radius:8px;background:#fff;color:#3B2A2D;margin-top:4px}
 .avs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:4px}
 .avs button{min-height:56px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .avs button.sel{background:var(--go)}
@@ -1409,6 +1409,13 @@ function nav(){const on=x=>screen===x||(x==="home"&&(screen==="farm"||screen==="
 const weakest=()=>{let b=null,r=0;TYPES.forEach(t=>{const s=S.stats[t.id];if(s&&s.a>=3){const e=(s.a-s.c)/s.a;if(e>r&&e>=.3){r=e;b=t.name}}});return b};
 const enWeak=()=>{const e=enAcc();return e.a>=3&&(e.a-e.c)/e.a>=.3};
 function cvAccTxt(){try{const c=S.cave;return c&&c.runs?"已挑戰 "+c.runs+" 場・最深第 "+c.best+" 層":"還沒開始挑戰"}catch(e){return"還沒開始挑戰"}}
+const DRESSUP_LIVE=false;
+function dsOn(){return DRESSUP_LIVE||location.pathname.indexOf("/preview/")>=0}
+function dsOpen(){return dsOn()&&grade()===7}
+function dsData(){try{return JSON.parse(localStorage.getItem("zc_dressup_v1_"+DB.cur))||null}catch(e){return null}}
+function dsNew(){const d=dsData();return !d||!d.total}
+function dsAccTxt(){const d=dsData();return d&&d.total?"已練 "+d.total+" 題・正確率 "+Math.round(d.right/d.total*100)+"%":"還沒開始練習"}
+function dsGo(){location.href="dressup/?p="+encodeURIComponent(DB.cur||"")}
 function zones(){
  const H=360,IS=[[44,52],[116,118],[44,184],[116,250],[44,316]];
  const L=[["農場 · 數學","farm",!!weakest()],["小鎮 · 英文","shop",enWeak()],["洞穴 · 自然","cvmap",false],["書院 · 國文 🔒",null,false],[fsOpen()?"港口 · 社會":"港口 · 社會 🔒",fsOpen()?"fsmap":null,false]];
@@ -1421,8 +1428,8 @@ const mathAcc=()=>{let a=0,c=0;for(const k in S.stats){a+=S.stats[k].a;c+=S.stat
 function cards(){
  const ma=mathAcc(),ea=enAcc(),pr=x=>x.a?"已練 "+x.a+" 題・正確率 "+Math.round(x.c/x.a*100)+"%":"還沒開始練習";
  const L=[["farm","數學 · 農場","養成：答對澆水、作物長大",pr(ma),!!weakest(),true],["shop","英文 · 小店","經營：答對上菜、客人坐滿店",pr(ea),enWeak(),true],
-  ["cvmap","自然 · 洞穴","探險打怪：答對攻擊、答錯被反擊",cvAccTxt(),false,true],["chinese","國文 · 書院","修復解謎：修書、找錯字、補成語","即將開放",false,false],[fsOpen()?"fsmap":"social","社會 · 港口","釣魚收集：答對釣到魚、答錯釣到垃圾",fsAccTxt(),false,fsOpen()]];
- return L.map(l=>'<button class="card'+(l[5]?"":" lock")+'" '+(l[5]?'onclick="go(\''+l[0]+'\')"':'disabled')+'><canvas class="thumb" data-g="'+(l[0]==="cvmap"?"nature":l[0]==="fsmap"?"social":l[0])+'" width="160" height="72"></canvas>'+(l[4]?'<b class="bd">！</b>':'')+'<div class="cap"><b>'+(l[5]?"":"🔒 ")+l[1]+'</b><span>'+l[2]+'</span><span>'+l[3]+'</span></div></button>').join("");
+  ["cvmap","自然 · 洞穴","探險打怪：答對攻擊、答錯被反擊",cvAccTxt(),false,true],[dsOpen()?"dressup":"chinese",dsOpen()?"國文 · 衣櫥":"國文 · 書院",dsOpen()?"換裝收集：答對拿布料、做新衣服":"修復解謎：修書、找錯字、補成語",dsOpen()?dsAccTxt():dsOn()?"國一先開放，國小的題目準備中":"即將開放",false,dsOpen()],[fsOpen()?"fsmap":"social","社會 · 港口","釣魚收集：答對釣到魚、答錯釣到垃圾",fsAccTxt(),false,fsOpen()]];
+ return L.map(l=>'<button class="card'+(l[5]?"":" lock")+'" '+(l[5]?'onclick="'+(l[0]==="dressup"?'dsGo()':'go(\''+l[0]+'\')')+'"':'disabled')+'>'+(l[0]==="dressup"?'<img class="dsimg" src="dressup/img/card.webp" alt="">':'<canvas class="thumb" data-g="'+(l[0]==="cvmap"?"nature":l[0]==="fsmap"?"social":l[0])+'" width="160" height="72"></canvas>')+(l[4]?'<b class="bd">！</b>':'')+(l[0]==="dressup"&&dsNew()?'<b class="dsnew">新！</b>':'')+'<div class="cap"><b>'+(l[5]?"":"🔒 ")+l[1]+'</b><span>'+l[2]+'</span><span>'+l[3]+'</span></div></button>').join("");
 }
 const V={
  code(){const o=XP.mode==="out";return '<h1>'+(o?"備份進度":"匯入進度")+'</h1><div class="panel"><div class="sub">'+(o?"把下面整段代碼複製起來，到另一台裝置按「用進度代碼匯入」貼上，進度就會過去。":"貼上另一台裝置複製的進度代碼。同名同年級的玩家會被覆蓋。")+'</div><textarea id="codeta" class="inp" rows="6" style="font-size:13px" '+(o?'readonly':'oninput="XP.text=this.value"')+'>'+esc(XP.text)+'</textarea>'+(XP.err?'<div style="margin-top:6px;font-weight:700">'+XP.err+'</div>':'')+'</div>'+(o?'<button class="main" onclick="cpCode()">複製代碼</button>':'<button class="main" onclick="impGo()">匯入</button>')+'<div style="text-align:center;margin-top:10px"><button class="link" onclick="go(\'profile\')">返回</button></div>'},

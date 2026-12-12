@@ -75,7 +75,7 @@ main{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin
 <body>
 <header>
  <a class="back" href="../">← 村子</a>
- <h1>古今衣櫥<small>國文・試玩版</small></h1>
+ <h1>古今衣櫥<small id="who">國文・試玩版</small></h1>
  <div class="fab" id="fab">🧵 0</div>
 </header>
 <main>
@@ -107,9 +107,16 @@ const HAIRS=[
  {id:'long-curly',name:'長捲髮',cost:4},
 ];
 const BANK=/*BANK*/[];
-const ROUND=5,KEY='zc_dressup_v1';
+const ROUND=5;
+// 每位玩家各自一個衣櫥：村子用 ?p=玩家id 帶進來；直接開這頁就用村子目前選的玩家
+let PID=new URLSearchParams(location.search).get('p')||'',PNAME='';
+try{const db=JSON.parse(localStorage.getItem('mathfarm_profiles_v2'))||{};if(!PID)PID=db.cur||'';const me=(db.list||[]).find(x=>x.id===PID);if(me)PNAME=me.name;else PID=''}catch(e){PID=''}
+const KEY='zc_dressup_v1_'+(PID||'guest');
 let S={fab:3,own:['o:summer','h:straight'],o:'summer',h:'straight',right:0,total:0};
-try{const t=JSON.parse(localStorage.getItem(KEY));if(t)S=Object.assign(S,t)}catch(e){}
+try{let t=JSON.parse(localStorage.getItem(KEY));
+ // 試玩版早期的存檔（還沒分玩家）交給第一位打開衣櫥的玩家
+ if(!t){const old=localStorage.getItem('zc_dressup_v1');if(old){t=JSON.parse(old);localStorage.setItem(KEY,old);localStorage.removeItem('zc_dressup_v1')}}
+ if(t)S=Object.assign(S,t)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 let tab='o';
@@ -169,6 +176,7 @@ function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
  const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.fab+=2;save()}
  sheet('<h2>'+(all?'全對！太厲害了 🎉':'這一輪完成了！')+'</h2>'+dots()+'<div class="q" style="text-align:center">答對 '+n+' / '+Q.list.length+' 題<br>得到 🧵 '+(n+(all?2:0))+' 塊布料'+(all?'（含全對獎勵 2 塊）':'')+'<br><span style="font-size:14px;color:var(--soft)">現在共有 🧵 '+S.fab+' 塊</span></div><div class="row"><button class="btn" data-a="close">去衣櫥換裝</button><button class="btn p" data-a="quiz">再答一輪</button></div>');
  Q=null;$('fab').textContent='🧵 '+S.fab}
+if(PNAME)$('who').textContent=PNAME+' 的衣櫥';
 render();
 </script>
 </body>
