@@ -95,6 +95,7 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 ## 新農場畫面 farm2（2026-12-13，只在試玩版）
 - 程式 src/farm2.js，位置設定 src/farm2-layout.json（原圖座標：田、動物活動區、設施位置）。build.py 會把它包進去。
 - 圖在 preview/farm/img/（媽媽用 Gemini 畫的 4 張背景、作物三階段、動物、設施；澆水動畫是她給的 GIF 轉成的長條圖 water-girl/water-boy）。原圖與工具在專案資料夾 zhishi-cun/farm/。
-- 開關：build.py 的 F2_LIVE=False 時只有 /preview/ 用新畫面，正式版仍是舊像素農場。上線時：F2_LIVE=True、把 preview/farm 複製成根目錄 farm/、照平常流程上線並備份。
+- 開關：build.py 的 F2_LIVE。2026-12-13 家長說上正式版，已改 True，根目錄 farm/ 是 preview/farm 的複本。以後換圖：改 preview/farm/img，試玩版確認後再複製到 farm/img 並跑 deploy.py。
+- 2026-12-13 上線前檢查數學題：64 種題型各 3 級、每級 120 題，用程式重算答案（算式、最大公因數、最小公倍數、方程式、化簡、質數、互質、分數比大小、倍數判別等）和抽讀應用題，沒有錯。只改了代數化簡題的寫法：1x 寫成 x，負號統一用 −。
 - 試玩版用 python3 src/build.py && python3 src/mkpreview.py 產生。
 - 音樂音效：src/minaudio.js（衣櫥和小鎮的 build.py 都會嵌進去），跟村子同一個開關 mf_audio（🔇／🔉只有音效／🔊加音樂），右下角按鈕。

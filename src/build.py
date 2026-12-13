@@ -82,7 +82,7 @@ for f in sorted(glob.glob(H+'/banks/en*.json')):EN+=json.load(open(f,encoding='u
 UI=rep(UI,"BANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));","(__ENDATA__).forEach(u=>{const b=BANK.find(x=>x.id===u.id);if(b)b.qs.push(...u.qs);else BANK.push(u)});\nBANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));").replace("__ENDATA__",json.dumps(EN,ensure_ascii=False))
 k=UI.rindex('render();')
 # ---- 新農場畫面（farm2.js，家長 Gemini 圖；F2_LIVE=False 只在試玩版出現，圖在 preview/farm/img/）----
-F2_LIVE=False
+F2_LIVE=True  # 2026-12-13 家長說新農場上正式版
 FARM2=open(H+'/farm2.js',encoding='utf8').read().replace('__F2LIVE__','true' if F2_LIVE else 'false').replace('__F2LAY__',open(H+'/farm2-layout.json',encoding='utf8').read())
 UI=UI[:k]+CAVE+"\n"+FISH+"\n"+FARM2+"\n"+UI[k:]
 UI=rep(UI,'{const H=112;if(cv&&cv.height!==H){','{const H=112;if(cv&&cv.height!==H&&!$("#stage").classList.contains("f2")){')
