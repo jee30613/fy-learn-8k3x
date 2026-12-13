@@ -71,12 +71,13 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 入口開關 DRESSUP_LIVE（build.py）：False 時只有網址含 /preview/ 才出現入口，所以別的單元上正式版也不會把衣櫥帶上去。家長同意上正式版時：改成 True、把 preview/dressup 整個複製到根目錄 dressup/、再 deploy.py。
 - 試玩版首頁 = build/island.html 加 noindex、標題「知識村（試玩版）」、icon 用 ../icon-192.png。
 - 建置：python3 src/dressup/build.py（把 src/banks/chi7.json 嵌進 src/dressup/tpl.html）。
-- 圖層在 preview/dressup/img/：base、outfit-*、hair-*、hair-*-back（長髮垂在身體外側、肩膀以下的部分，畫在衣服後面）、th-*（縮圖）。疊法：hair-back → base → outfit → hair。
+- 圖層在 preview/dressup/img/：base、outfit-*、hair-*、hair-*-back（長髮垂在身體外側、肩膀以下的部分，畫在衣服後面）、th-*（縮圖）。疊法：hair-back → outfit（整個娃娃）→ hair。
 - 原圖：家長在 Gemini 畫在同一個光頭娃娃上，1752x2336、洋紅 #FF00FF 背景（專案資料夾 zhishi-cun/dressup/v2/）。去背：洋紅色鍵去背＋邊緣去洋紅，再與 base-bald 做差（閾值 40、Max/Min 5、補洞、模糊 1.5）。腳本在專案資料夾 zhishi-cun/dressup/tools/extract.py。
 - 加新衣服：原圖檔名 outfit-xxx.jpg 放進 v2 → 跑 extract.py → 複製 webp 到 img/ → tpl.html 的 OUTFITS 加一行（id、名稱、朝代、布料價、介紹）。髮型同理（HAIRS）。
 - 題庫 chi7.json：翰林 7上 66 題，四個單元：chi7a 衣櫥題 15、chi7b 現代文 24（夏夜、無心的錯誤、母親的教誨、背影、心囚）、chi7c 文言與詩 17（論語、兒時記趣、朋友相交）、chi7d 小說與語文常識 10（音樂家與職籃巨星、玫瑰淚、標點、閱讀導航）。課次、作者依彰化芬園國中 115 學年翰林課程計畫；沒有看到課本本文，所以不出課文細節題，只出作者、主旨、修辭、字音字義和常識。〈音樂家與職籃巨星〉〈玫瑰淚〉的作者計畫裡沒寫，沒出作者題。
-- 客人回合（2026-12-13 家長看示意圖後說照這樣做）：GUESTS（tpl.html）每天一位客人，只找她已經有的衣服（沒有的衣服客人不來，感謝卡上寫「做好某套就會有新客人」）。穿對才出 3 題（用關鍵字從題庫挑，也是先出答錯和沒做過的），答對一題 +1，謝禮 +3，第一次招待得感謝卡。穿錯客人說「想要的是某套」。試玩版（網址含 /preview/）有「下一位（試玩用）」按鈕可不等隔天。
-- 客人：螢火蟲（〈夏夜〉提燈的螢火蟲，Gemini 不肯把近代真人楊喚做成動畫，改用詩裡的角色）→夏日洋裝；校刊社社長→學生制服；朱熹→宋朝褙子；李白→唐朝襦裙。動畫是家長在 Gemini 畫單人直式圖再按「製作 GIF」，去背後做成 img/cust-*.webp（高 220、約 150–300KB）和 cust-*-still.webp（感謝卡用）。原檔和去背腳本在專案資料夾 zhishi-cun/dressup/customers/、tools/key2.py、proc2.py。每加一套新衣服就配一位客人。
+- 熟客回合（2026-12-13 家長說一套衣服一位客人玩不久，同意改熟客）：GUESTS（tpl.html）4 位熟客輪流來，每天一位、每次一個委託（reqs，看場合，need 可以是好幾套，例如李白中秋賞月穿漢唐宋明都行）。只出她已經有衣服可以穿的委託；好感度最低的先來、不連續兩天同一位。穿對才出 3 題（客人那一課優先，答錯、沒做過的先；不夠從同單元 units 補），答對一題 +1，謝禮 +3，好感度 +1；5 顆集滿送禮（還沒有的最貴髮型，髮型都有就布料 +8）。存檔 S.gs[客人]={h 好感度, r 下一個委託}；舊存檔的感謝卡 S.cards 會轉成好感度 1。試玩版（網址含 /preview/）有「下一位（試玩用）」按鈕。
+- 熟客：螢火蟲（〈夏夜〉提燈的螢火蟲；Gemini 不肯把近代真人楊喚做成動畫）、校刊社社長、朱熹、李白。動畫：家長在 Gemini 畫單人直式圖再按「製作 GIF」，去背後做成 img/cust-*.webp（高 220）和 cust-*-still.webp（名單用）。原檔和腳本在專案資料夾 zhishi-cun/dressup/customers/、tools/key2.py、proc2.py。新衣服先加進熟客的委託，不一定要畫新客人。
+- 衣服 10 套（2026-12-13 加 6 套：運動服 4、星月睡衣 4、冬天大衣 5、民初學生裝 6、明朝馬面裙 9、漢朝曲裾 10 布料）。衣服層 outfit-* 現在是「整個娃娃穿衣服」，頁面不疊 base（褲子比 base 白短褲窄時會露出短褲）；縮圖 th-outfit-* 用只有衣服的 clo-*。疊法：hair-back → outfit → hair。娃娃比例 449/1000。
 - 出題：每輪 5 題，先出上次答錯的（最多 2 題），再出沒做過的，最後才是答對過的；每題對錯存在存檔的 qr。
 - 規則：答對 1 塊布料，一輪 5 題全對加 2 塊；起始 3 塊。衣服 制服3／宋6／唐8，髮型 馬尾2／丸子3／長捲4。
 - 2026-12-12 試玩版加入：弟弟 南一 4上 第一～三單元（soc4.json：soc4a1-3 交通與訊息 50 題、soc4b1-2 地圖上的家鄉 35 題、soc4c1-2 認識家鄉景觀 55 題），依南一「四上社會重點歸納（學用版）」；姊姊 翰林 7上 地理、歷史、公民第 1～4 章 143 題（src/banks/soc7-14.json，檔名排序在 soc7.json 前面，選單依章節順序），依翰林課程計畫的章節重點。兩者都只在試玩版；之後跑 deploy.py 會一起上正式版。
