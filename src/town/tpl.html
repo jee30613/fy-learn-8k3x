@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b8bc8">
+<title>國語小鎮（試玩）</title>
+<style>
+:root{--ink:#221a16;--paper:#fff7e4;--sub:#6e5a50;--sea:#2b8bc8;--go:#50b95f;--gold:#ffc94a;--blue:#c8e1ff;--red:#d9534f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--sea);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+.pn{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink)}
+button{font-family:inherit;color:var(--ink);cursor:pointer}
+.bt{border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);background:var(--paper);font-size:17px;font-weight:700;padding:10px 8px}
+.bt:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.bt:disabled{opacity:.5}
+.bt.y{background:var(--gold)}.bt.g{background:var(--go);color:#fff;text-shadow:0 0 3px var(--ink),1px 1px 0 var(--ink)}
+/* 頂欄 */
+.top{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.av{width:48px;height:48px;flex:none;border-radius:50%;background:var(--gold);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.ttl{flex:1;min-width:0}
+.ttl b{display:block;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-size:12px;color:var(--sub);white-space:nowrap}
+.mats{display:flex;gap:5px;flex:none}
+.mt{display:flex;flex-direction:column;align-items:center;min-width:30px}
+.mt .v{display:flex;align-items:center;gap:2px;font-weight:900;font-size:15px}
+.mt i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px;font-style:normal;font-size:10px;line-height:10px;text-align:center}
+.mt small{font-size:10px;color:var(--sub)}
+.mt.bump .v{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.35)}}
+.i-w{background:#bf7d46}.i-b{background:#c85a3c}.i-t{background:#d2734a}.i-g{background:#96d7eb}.i-s{background:#fac828}
+/* 島 */
+.sea{position:relative;overflow:hidden;margin:6px -12px 0}
+.isl{position:relative;width:116%;margin-left:-8%;aspect-ratio:1;background:url(img/island.webp) center/cover}
+.h{position:absolute;pointer-events:auto}
+.h img{display:block;width:100%}
+.h.bp img{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.6) brightness(1.15);opacity:.55}
+.h.night img{filter:brightness(.6) saturate(1.35) drop-shadow(0 0 5px #ffd45a)}
+.h.pop img{animation:pop .7s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.lb{position:absolute;transform:translate(-50%,-60%);background:var(--gold);border:2px solid var(--ink);border-radius:10px;box-shadow:2px 2px 0 var(--ink);font-size:11px;font-weight:700;padding:1px 6px;white-space:nowrap;pointer-events:none}
+.lb.bp{background:var(--blue)}
+.lb .pg{display:block;height:6px;background:#eee;border:1.5px solid var(--ink);border-radius:4px;margin:2px 0 1px;overflow:hidden}
+.lb .pg u{display:block;height:100%;background:var(--go)}
+/* 委託 */
+.req{display:flex;gap:10px;align-items:center;padding:8px 10px;margin-top:-4px;position:relative}
+.por{width:78px;height:78px;flex:none;border-radius:50%;border:3px solid var(--ink);background:#ffd696 no-repeat center 4%/92% auto;box-shadow:3px 3px 0 var(--ink)}
+.req .tx{flex:1;min-width:0}
+.req .tx b{color:#b4501e;font-size:16px}
+.req .tx p{margin:3px 0 6px;font-size:14px;line-height:1.5}
+.req .bt{font-size:14px;padding:6px 14px;border-radius:14px;float:right}
+.req .pr{font-size:13px;color:var(--sub)}
+.big{display:block;width:100%;margin-top:14px;font-size:26px;padding:14px;border-radius:24px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.row3 .bt{font-size:16px}
+.test{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.test button{border:2px dashed #fff;background:#fff3;color:#fff;border-radius:12px;padding:5px 10px;font-size:13px}
+.done{margin-top:12px;padding:10px 12px;font-size:15px;line-height:1.6;text-align:center}
+/* 彈出面板 */
+.veil{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.veil.on{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:520px;border:3px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;padding:16px 14px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h2{margin:0 0 8px;text-align:center;font-size:20px}
+.sheet .sub{text-align:center;color:var(--sub);font-size:14px;margin:-4px 0 10px}
+.r2{display:flex;gap:10px;margin-top:14px}.r2 .bt{flex:1}
+.ls{display:grid;gap:8px}
+.ls .bt{text-align:left;font-size:16px;padding:9px 12px;display:flex;align-items:center;gap:8px}
+.ls .bt small{margin-left:auto;font-size:12px;color:var(--sub);font-weight:400}
+/* 答題 */
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--sub)}
+.qx{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:4px 10px;font-size:13px}
+.dots{display:flex;justify-content:center;gap:5px;margin-bottom:10px}
+.dots span{width:11px;height:11px;border-radius:50%;background:#e6dccb;border:2px solid var(--ink)}
+.dots span.ok{background:var(--go)}.dots span.no{background:var(--red)}.dots span.cur{background:var(--gold)}
+.q{font-size:19px;line-height:1.6;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.q small{display:inline-block;background:#ffe9b0;border-radius:8px;padding:0 6px;font-size:12px;margin-right:6px;vertical-align:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;border:3px solid var(--ink);background:#fff;border-radius:14px;padding:11px 12px;font-size:18px;line-height:1.45;box-shadow:3px 3px 0 var(--ink)}
+.opt.ok{background:#c9f0c4}.opt.no{background:#f9c9c3}
+.ex{background:#fff1cf;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.65;margin-top:8px}
+.got{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:2px 8px;font-weight:700;margin:2px}
+.float{position:fixed;font-weight:900;font-size:22px;color:#fff;text-shadow:0 0 3px var(--ink),2px 2px 0 var(--ink);pointer-events:none;animation:flt 1s ease-out forwards;z-index:20}
+@keyframes flt{to{transform:translateY(-60px);opacity:0}}
+.res{text-align:center;font-size:17px;line-height:1.8}
+/* 蓋房子 */
+.hs{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px;margin-bottom:10px}
+.hs img{width:72px;flex:none}
+.hs.bp img{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.6);opacity:.6}
+.hs .tx{flex:1;min-width:0;font-size:13px;line-height:1.5}
+.hs .tx b{font-size:16px;display:block}
+.cost{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}
+.cost span{display:inline-flex;align-items:center;gap:3px;border-radius:8px;padding:0 5px;background:#f1ecdf;font-size:13px}
+.cost span.ok{background:#d4f1cf}
+.cost i{display:inline-block;width:11px;height:11px;border:2px solid var(--ink);border-radius:3px}
+.hs .bt{font-size:15px;padding:8px 12px;flex:none}
+.big-h{display:block;width:62%;margin:4px auto}
+/* 圖鑑 */
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.tabs .bt{font-size:15px;padding:7px}
+.tabs .bt.on{background:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cd{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:8px 4px 6px;text-align:center;font-size:12px;color:var(--sub);line-height:1.4}
+.cd .por{width:70px;height:70px;margin:0 auto 4px}
+.cd b{display:block;font-size:15px;color:var(--ink)}
+.cd .st{color:#e0a400;letter-spacing:1px}.cd .st i{color:#d5cfc2;font-style:normal}
+.cd.off{background:#ddd6c8;color:#8f867a}
+.cd.off .q2{font-size:40px;line-height:70px;height:74px;color:#b5ac9e}
+.cd.gold{background:linear-gradient(160deg,#fff4c2,#ffd86b)}
+.cd.sel{outline:3px solid var(--gold);outline-offset:2px}
+.cd img.hi{width:100%;aspect-ratio:1;object-fit:contain}
+.cd.off img.hi{filter:brightness(0);opacity:.18}
+.det{margin-top:12px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.6}
+.det b{color:#b4501e;font-size:17px}
+.zs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.zt{width:44px;height:50px;border:3px solid var(--ink);border-radius:10px;background:#e9e3d6;color:#a69c8c;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:900;line-height:1.05;box-shadow:2px 2px 0 var(--ink)}
+.zt small{font-size:10px;font-weight:400}
+.zt.on{background:var(--gold);color:var(--ink)}
+.zl{margin:10px 0 2px;font-weight:700;font-size:14px}
+.mini{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
+.spark{position:absolute;font-size:22px;pointer-events:none;animation:spark 1s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1.2)}}
+</style>
+</head>
+<body>
+<main>
+ <div class="pn top">
+  <div class="av" id="av">我</div>
+  <div class="ttl"><b id="who">我的小鎮</b><small id="isub">海邊島 · 7–12 課</small></div>
+  <div class="mats" id="mats"></div>
+ </div>
+ <div class="sea"><div class="isl" id="isl"></div></div>
+ <div class="pn req" id="req"></div>
+ <div id="fin"></div>
+ <button class="bt g big" id="go">答題蒐集材料</button>
+ <div class="row3"><button class="bt" id="bBuild">蓋房子</button><button class="bt" id="bBook">圖鑑</button><a class="bt" href="../" style="text-align:center;text-decoration:none">回村子</a></div>
+ <div class="test" id="test" style="display:none"><button id="t1">材料各 +10（試玩用）</button><button id="t2">換一個委託（試玩用）</button><button id="t3">生字全亮（試玩用）</button></div>
+</main>
+<div class="veil" id="veil"><div class="sheet" id="sheet"></div></div>
+<script>
+const BANK=/*BANK*/[];
+// ===== 材料 =====
+const MATS=[['w','木頭'],['b','磚塊'],['t','屋瓦'],['g','玻璃'],['s','金星']];
+const MN=Object.fromEntries(MATS);
+const ico=m=>'<i class="i-'+m+'">'+(m==='s'?'★':'')+'</i>';
+// ===== 海邊島：第 7–12 課，每課一棟房子和一位居民（房子和居民不照課文，題目照課文）=====
+// pos：房子在島圖上的位置（%），cost：要多少材料（先擬一版，家長可以調）
+const HOUSES=[
+ {l:'chi4l7',n:'七',id:'bakery',house:'麵包店',res:'松鼠先生',pos:{l:55.18,t:20.64,w:16.96},cost:{w:6,b:4,t:3,g:1,s:0},
+  ask:'麵包店想加一座烤爐！',give:'b'},
+ {l:'chi4l8',n:'八',id:'fire',house:'消防局',res:'柴犬隊長',pos:{l:17.7,t:31.98,w:17.39},cost:{w:5,b:6,t:3,g:2,s:0},
+  ask:'消防局要做新的水管架！',give:'w'},
+ {l:'chi4l9',n:'九',id:'castle',house:'城堡',res:'獅子國王',pos:{l:28.73,t:20.1,w:16.56},cost:{w:4,b:9,t:3,g:2,s:1},
+  ask:'城牆有一個洞要補！',give:'b'},
+ {l:'chi4l10',n:'十',id:'aquarium',house:'水族館',res:'海龜館長',pos:{l:56.52,t:51.15,w:17.39},cost:{w:3,b:4,t:2,g:8,s:1},
+  ask:'水族館要換新的玻璃！',give:'g'},
+ {l:'chi4l11',n:'十一',id:'stall',house:'小吃攤',res:'小熊老闆',pos:{l:27.48,t:54.55,w:16.47},cost:{w:8,b:3,t:4,g:1,s:1},
+  ask:'小吃攤要加一片遮雨的屋頂！',give:'t'},
+ {l:'chi4l12',n:'十二',id:'music',house:'音樂廳',res:'蟋蟀指揮家',pos:{l:66.25,t:38.22,w:16.56},cost:{w:6,b:6,t:4,g:4,s:2},
+  ask:'音樂廳要多擺幾排座位！',give:'w'},
+];
+const ROUND=10,REQ_N=5,REQ_AMT=3,LIT=2,PREVIEW=location.pathname.includes('/preview/');
+const UNIT=id=>BANK.find(u=>u.id===id);
+const HZ=h=>[...new Set(UNIT(h.l).qs.map(q=>q.z).filter(Boolean))];
+// ===== 存檔：每位玩家一份，試玩版和正式版分開 =====
+let PID=new URLSearchParams(location.search).get('p')||'',PNAME='';
+try{const db=JSON.parse(localStorage.getItem('mathfarm_profiles_v2'))||{};if(!PID)PID=db.cur||'';const me=(db.list||[]).find(x=>x.id===PID);if(me)PNAME=me.name;else PID=''}catch(e){PID=''}
+const KEY=(PREVIEW?'zc_town_v1_':'zc_town_live_')+(PID||'guest');
+let S={m:{w:0,b:0,t:0,g:0,s:0},built:{},zc:{},qr:{},gold:{},req:null,right:0,total:0};
+try{const t=JSON.parse(localStorage.getItem(KEY));if(t)S=Object.assign(S,t)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const por=(h,cls)=>'<div class="por'+(cls?' '+cls:'')+'" style="background-image:url(img/r-'+h.id+'.webp)"></div>';
+const lit=z=>(S.zc[z]||0)>=LIT;
+const isGold=h=>HZ(h).every(lit);
+const canBuild=h=>Object.keys(h.cost).every(m=>S.m[m]>=h.cost[m]);
+function prog(h){let n=0,d=0;for(const m in h.cost){d+=h.cost[m];n+=Math.min(S.m[m],h.cost[m])}return d?n/d:1}
+// ===== 主畫面 =====
+function render(popId){
+ $('mats').innerHTML=MATS.map(([m,nm])=>'<div class="mt" id="mt-'+m+'"><span class="v">'+ico(m)+S.m[m]+'</span><small>'+nm+'</small></div>').join('');
+ $('isl').innerHTML=HOUSES.slice().sort((a,b)=>a.pos.t-b.pos.t).map(h=>{const b=S.built[h.l],p=h.pos;
+  return '<div class="h'+(b?(isGold(h)?' night':''):' bp')+(popId===h.id?' pop':'')+'" data-h="'+h.id+'" style="left:'+p.l+'%;top:'+p.t+'%;width:'+p.w+'%"><img src="img/h-'+h.id+'.webp" alt="'+h.house+'"></div>'}).join('')+
+  HOUSES.map(h=>{const b=S.built[h.l],p=h.pos;
+  return '<div class="lb'+(b?'':' bp')+'" style="left:'+(p.l+p.w/2)+'%;top:'+(p.t+(h.id==='castle'?4:2))+'%">'+h.n+'課 '+h.house+(b?(isGold(h)?' ✨':''):'<span class="pg"><u style="width:'+Math.round(prog(h)*100)+'%"></u></span>')+'</div>'}).join('');
+ const nb=HOUSES.filter(h=>S.built[h.l]).length;
+ $('bBook').textContent='圖鑑 '+nb+'/'+HOUSES.length;
+ $('fin').innerHTML=nb===HOUSES.length?'<div class="pn done">🎉 六棟房子都蓋好了！<br>🌉 通往下一座島的橋正在修，第 1–6 課的島準備中。</div>':'';
+ renderReq();
+}
+$('isl').onclick=e=>{const d=e.target.closest('[data-h]');if(!d)return;const h=HOUSES.find(x=>x.id===d.dataset.h);
+ if(S.built[h.l])showBook('r',h.id);else showBuild()};
+// ===== 每日委託 =====
+function reqToday(){
+ if(S.req&&S.req.day===today())return S.req;
+ const last=S.req&&S.req.l,cnt=h=>UNIT(h.l).qs.filter(q=>S.qr[q.q]===1).length;
+ const pool=HOUSES.filter(h=>h.l!==last).sort((a,b)=>cnt(a)-cnt(b)),low=pool.filter(h=>cnt(h)===cnt(pool[0]));
+ const h=low[Math.random()*low.length|0];
+ S.req={day:today(),l:h.l,got:0,on:false,claimed:false};save();return S.req}
+const HOF=l=>HOUSES.find(h=>h.l===l);
+function renderReq(){const r=reqToday(),h=HOF(r.l),here=S.built[h.l];
+ let btn='',body;
+ if(r.claimed)body='謝謝你！明天會有新的委託喔。';
+ else{body='「'+h.ask+'幫我答對第'+h.n+'課 '+REQ_N+' 題，送你 '+REQ_AMT+' 個'+MN[h.give]+'。」';
+  btn=!r.on?'<button class="bt y" data-r="on">接委託</button>':r.got>=REQ_N?'<button class="bt y" data-r="claim">領獎勵 '+MN[h.give]+' +'+REQ_AMT+'</button>':'<button class="bt" data-r="go">去答第'+h.n+'課</button>'}
+ $('req').innerHTML=por(h)+'<div class="tx"><b>'+h.res+'的委託</b>'+(here?'':'<span class="pr">（房子蓋好就搬來）</span>')+'<p>'+body+'</p>'+
+  (r.on&&!r.claimed?'<span class="pr">進度 '+Math.min(r.got,REQ_N)+' / '+REQ_N+'</span>':'')+btn+'</div>'}
+$('req').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=S.req,h=HOF(r.l),a=b.dataset.r;
+ if(a==='on'){r.on=true;save();startQuiz(r.l)}
+ else if(a==='go')startQuiz(r.l);
+ else if(a==='claim'&&!r.claimed&&r.got>=REQ_N){r.claimed=true;S.m[h.give]+=REQ_AMT;save();render();bump(h.give);
+  sheet('<div style="display:flex;justify-content:center">'+por(h)+'</div><h2>'+h.res+'：謝謝你！</h2><div class="res">得到 <span class="got">'+ico(h.give)+MN[h.give]+' +'+REQ_AMT+'</span></div><div class="r2"><button class="bt y" data-a="close">好</button></div>')}};
+// ===== 答題 =====
+let Q=null;
+// 出題：先拿上次答錯的（最多 2 題），再拿沒做過的，最後才是答對過的
+function pickRound(pool,n){const qr=S.qr,f=r=>shuffle(pool.filter(q=>qr[q.q]===r));
+ const wrong=f(0),fresh=shuffle(pool.filter(q=>!(q.q in qr))),right=f(1);
+ return shuffle([...wrong.slice(0,2),...fresh,...wrong.slice(2),...right].slice(0,n))}
+function pickLesson(){
+ sheet('<h2>要答哪一課？</h2><div class="sub">一輪 '+ROUND+' 題，答對一題拿 1 個材料，全對再送 1 顆金星</div><div class="ls">'+
+  HOUSES.map(h=>{const u=UNIT(h.l),ok=u.qs.filter(q=>S.qr[q.q]===1).length;return '<button class="bt" data-a="quiz" data-l="'+h.l+'">'+u.name+'<small>答對過 '+ok+'/'+u.qs.length+'</small></button>'}).join('')+
+  '<button class="bt y" data-a="quiz" data-l="mix">第 7–12 課混合</button></div><div class="r2"><button class="bt" data-a="close">先不要</button></div>')}
+function startQuiz(l){const pool=l==='mix'?BANK.flatMap(u=>u.qs.map(q=>Object.assign({u:u.id},q))):UNIT(l).qs.map(q=>Object.assign({u:l},q));
+ Q={l,list:pickRound(pool,ROUND),i:0,res:[],gain:{w:0,b:0,t:0,g:0,s:0},lit:[]};showQ()}
+const lname=l=>l==='mix'?'第 7–12 課混合':UNIT(l).name;
+function dots(){return '<div class="dots">'+Q.list.map((_,i)=>'<span class="'+(Q.res[i]===true?'ok':Q.res[i]===false?'no':i===Q.i?'cur':'')+'"></span>').join('')+'</div>'}
+function showQ(){const q=Q.list[Q.i];Q.order=shuffle(q.o.map((_,i)=>i));
+ sheet('<div class="qtop"><span>'+lname(Q.l)+'</span><button class="qx" data-a="quit">✕ 先離開</button></div>'+dots()+
+  '<div class="q"><small>'+q.k+'</small>'+q.q+'</div>'+Q.order.map(k=>'<button class="opt" data-a="pick" data-i="'+k+'">'+q.o[k]+'</button>').join('')+'<div id="exw"></div>')}
+// 答對掉哪一種材料：還沒蓋的房子最缺什麼，就比較容易掉什麼
+function drop(){const need={w:1,b:1,t:1,g:1};
+ HOUSES.filter(h=>!S.built[h.l]).forEach(h=>{for(const m in need)need[m]+=Math.max(0,h.cost[m]-S.m[m])});
+ let r=Math.random()*Object.values(need).reduce((a,b)=>a+b,0);for(const m in need){r-=need[m];if(r<0)return m}return 'w'}
+function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);S.total++;S.qr[q.q]=ok?1:0;
+ document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('ok');else if(i===k)b.classList.add('no');b.disabled=true});
+ let extra='',m=null;
+ if(ok){S.right++;m=drop();S.m[m]++;Q.gain[m]++;floatAt(btn,'+1 '+MN[m]);
+  if(q.z){const was=lit(q.z);S.zc[q.z]=(S.zc[q.z]||0)+1;if(!was&&lit(q.z)){Q.lit.push(q.z);extra='<br>✨ 生字「'+q.z+'」亮起來了！'}}
+  const r=S.req;if(r&&r.on&&!r.claimed&&r.l===q.u)r.got++}
+ save();render();if(m)bump(m);
+ $('exw').innerHTML='<div class="ex"><b>'+(ok?'答對了！':'正確答案是：'+q.o[q.a])+'</b><br>'+q.ex+extra+'</div><div class="r2"><button class="bt y" data-a="next">'+(Q.i+1<Q.list.length?'下一題 →':'看結果')+'</button></div>';
+ document.querySelector('.dots').outerHTML=dots();
+ setTimeout(()=>{const x=$('exw');if(x)x.scrollIntoView({behavior:'smooth',block:'end'})},50)}
+function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
+ const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.m.s++;Q.gain.s++}
+ // 生字全亮的課：卡片變金卡，房子蓋好的話變夜景版
+ const newGold=HOUSES.filter(h=>!S.gold[h.l]&&isGold(h));newGold.forEach(h=>S.gold[h.l]=1);save();render();
+ const g=MATS.filter(([m])=>Q.gain[m]).map(([m,nm])=>'<span class="got">'+ico(m)+nm+' +'+Q.gain[m]+'</span>').join(' ')||'這次沒有拿到材料，看看解釋再試一次！';
+ sheet('<h2>'+(all?'全對！太厲害了 🎉':'這一輪完成了！')+'</h2>'+dots()+'<div class="res">答對 '+n+' / '+Q.list.length+' 題'+(all?'，多送 1 顆金星':'')+'<br>'+g+
+  (Q.lit.length?'<br>✨ 新亮起的生字：'+Q.lit.join('、'):'')+
+  newGold.map(h=>'<br>🌟 第'+h.n+'課的生字全亮了！'+h.res+'的卡變成金卡'+(S.built[h.l]?'，'+h.house+'變成夜景版':'')).join('')+
+  '</div><div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt y" data-a="build">去蓋房子</button></div><div class="r2"><button class="bt g" data-a="quiz" data-l="'+Q.l+'">再答一輪</button></div>');
+ Q=null}
+function floatAt(el,t){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='float';f.textContent=t;f.style.left=(r.right-110)+'px';f.style.top=r.top+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+function bump(m){const e=$('mt-'+m);if(!e)return;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+// ===== 蓋房子 =====
+function costHTML(h){return '<div class="cost">'+MATS.filter(([m])=>h.cost[m]).map(([m,nm])=>'<span class="'+(S.m[m]>=h.cost[m]?'ok':'')+'"><i class="i-'+m+'"></i>'+nm+' '+Math.min(S.m[m],h.cost[m])+'/'+h.cost[m]+'</span>').join('')+'</div>'}
+function showBuild(){
+ sheet('<h2>蓋房子</h2><div class="sub">材料夠了就能蓋，蓋好居民就會搬進來</div>'+HOUSES.map(h=>{const b=S.built[h.l];
+  return '<div class="hs'+(b?'':' bp')+'"><img src="img/h-'+h.id+'.webp" alt=""><div class="tx"><b>第'+h.n+'課・'+h.house+'</b>'+
+   (b?'✓ 蓋好了，'+h.res+'住在這裡'+(isGold(h)?'（夜景版 ✨）':''):costHTML(h))+'</div>'+
+   (b?'':'<button class="bt '+(canBuild(h)?'y':'')+'" data-a="mk" data-h="'+h.id+'"'+(canBuild(h)?'':' disabled')+'>蓋！</button>')+'</div>'}).join('')+
+  '<div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt g" data-a="pick">去答題</button></div>')}
+function build(h){if(S.built[h.l]||!canBuild(h))return;for(const m in h.cost)S.m[m]-=h.cost[m];S.built[h.l]=today();save();close();render(h.id);
+ setTimeout(()=>{sheet('<h2>'+h.house+'蓋好了！</h2><div style="position:relative" id="sp"><img class="big-h" src="img/h-'+h.id+'.webp" alt=""></div>'+
+  '<div style="display:flex;gap:10px;align-items:center;justify-content:center">'+por(h)+'<div style="font-size:17px;line-height:1.6"><b>'+h.res+'</b>搬進來了！<br><span style="font-size:14px;color:var(--sub)">已經收進圖鑑</span></div></div>'+
+  '<div class="mini">第'+h.n+'課的生字每個答對 '+LIT+' 次就會亮，全部亮起來，'+h.house+'會變成夜景版</div><div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt y" data-a="book" data-h="'+h.id+'">看圖鑑</button></div>');
+  sparkleIn($('sp'))},700)}
+function sparkleIn(el){if(!el)return;for(let i=0;i<6;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✨','⭐','✨','🎉','✨','⭐'][i];
+ s.style.left=(15+Math.random()*70)+'%';s.style.top=(Math.random()*70)+'%';s.style.animationDelay=(i*.1)+'s';el.appendChild(s);setTimeout(()=>s.remove(),1500)}}
+// ===== 圖鑑：建築／居民／生字卡 =====
+let BT='r',BSEL=null;
+function stars(h){const z=HZ(h),n=z.filter(lit).length;return '<span class="st">'+'★'.repeat(n)+'<i>'+'★'.repeat(z.length-n)+'</i></span>'}
+function ztiles(h){return '<div class="zs">'+HZ(h).map(z=>{const c=Math.min(S.zc[z]||0,LIT);return '<div class="zt'+(c>=LIT?' on':'')+'">'+z+'<small>'+c+'/'+LIT+'</small></div>'}).join('')+'</div>'}
+function showBook(tab,sel){if(tab)BT=tab;BSEL=sel||BSEL;const nb=HOUSES.filter(h=>S.built[h.l]).length;
+ let body='';
+ if(BT==='r'){body='<div class="cards">'+HOUSES.map(h=>{const b=S.built[h.l];
+   return b?'<div class="cd'+(isGold(h)?' gold':'')+(BSEL===h.id?' sel':'')+'" data-a="sel" data-h="'+h.id+'">'+por(h)+'<b>'+h.res+'</b>'+h.n+'課・'+h.house+'<br>'+stars(h)+'</div>'
+    :'<div class="cd off"><div class="q2">?</div>'+h.n+'課・'+h.house+'<br>房子蓋好就搬來</div>'}).join('')+'</div>';
+  const h=HOUSES.find(x=>x.id===BSEL&&S.built[x.l])||HOUSES.find(x=>S.built[x.l]);
+  body+=h?'<div class="det"><b>'+h.res+'</b> '+stars(h)+'<br>第'+h.n+'課的生字，每個答對 '+LIT+' 次就亮一個：'+ztiles(h)+'全亮 → 金卡，'+h.house+'變成夜景版'+(isGold(h)?' ✨ 已達成！':'')+'</div>'
+   :'<div class="det">還沒有居民。答題拿材料，蓋好第一棟房子，居民就會搬進來！</div>'}
+ else if(BT==='h'){body='<div class="cards">'+HOUSES.map(h=>{const b=S.built[h.l];
+   return '<div class="cd'+(b?(isGold(h)?' gold':''):' off')+'"><img class="hi" src="img/h-'+h.id+'.webp" alt=""><b>'+(b?h.house:'？？？')+'</b>第'+h.n+'課'+(b&&isGold(h)?'・夜景版':'')+'</div>'}).join('')+'</div>'}
+ else{body=HOUSES.map(h=>'<div class="zl">'+UNIT(h.l).name+'</div>'+ztiles(h)).join('')+'<div class="mini">每個字答對 '+LIT+' 次就會亮。現在的字是從課文語詞挑的，之後會換成課本的生字表。</div>'}
+ sheet('<h2>小鎮圖鑑</h2><div class="sub">已收集 '+nb+' / '+HOUSES.length+'</div><div class="tabs">'+[['h','建築'],['r','居民'],['z','生字卡']].map(([k,t])=>'<button class="bt'+(BT===k?' on':'')+'" data-a="tab" data-t="'+k+'">'+t+'</button>').join('')+'</div>'+body+
+  '<div class="r2"><button class="bt y" data-a="close">回小鎮</button></div>')}
+// ===== 面板 =====
+function sheet(h){$('sheet').innerHTML=h;$('veil').classList.add('on');$('sheet').scrollTop=0}
+function close(){$('veil').classList.remove('on')}
+$('veil').onclick=e=>{if(e.target.id==='veil'&&!Q){close();return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='close'){Q=null;close()}
+ else if(a==='quit'){Q=null;close();render()}
+ else if(a==='quiz')startQuiz(b.dataset.l);
+ else if(a==='pick'&&b.dataset.i!=null)answer(+b.dataset.i,b);
+ else if(a==='pick')pickLesson();
+ else if(a==='next')nextQ();
+ else if(a==='build')showBuild();
+ else if(a==='mk')build(HOUSES.find(h=>h.id===b.dataset.h));
+ else if(a==='book')showBook('r',b.dataset.h);
+ else if(a==='tab')showBook(b.dataset.t);
+ else if(a==='sel')showBook('r',b.dataset.h)};
+$('go').onclick=pickLesson;$('bBuild').onclick=showBuild;$('bBook').onclick=()=>showBook();
+if(PREVIEW){$('test').style.display='flex';
+ $('t1').onclick=()=>{MATS.forEach(([m])=>S.m[m]+=10);save();render()};
+ $('t2').onclick=()=>{S.req.day='';reqToday();render()};
+ $('t3').onclick=()=>{HOUSES.forEach(h=>HZ(h).forEach(z=>S.zc[z]=Math.max(S.zc[z]||0,LIT)));HOUSES.forEach(h=>S.gold[h.l]=1);save();render()}}
+if(PNAME){$('who').textContent=PNAME+'的小鎮';$('av').textContent=PNAME[0]}
+render();
+</script>
+</body>
+</html>
