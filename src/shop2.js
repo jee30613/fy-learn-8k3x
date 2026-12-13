@@ -17,8 +17,15 @@ const persp=y=>{const p=LAY.py,t=Math.max(0,Math.min(1,(y-p[0])/(p[1]-p[0])));re
 const rnd=(a,b)=>a+Math.random()*(b-a);
 // ---- 位置 ----
 function tbl(L,i){const t=LAY.lv[L].tables;return t[i]||t[0]}
-function seatPos(L,s){const t=tbl(L,s>>1),o=LAY.tt[L].seats[s&1],p=persp(t[1]);return[t[0]+o[0]*p,t[1]+o[1]*p]}
-function dishPos(L,s){const t=tbl(L,s>>1),o=LAY.tt[L].dish[s&1],p=persp(t[1]);return[t[0]+o[0]*p,t[1]+o[1]*p]}
+// 桌椅圖上的座位、盤子位置用桌椅圖本身的像素（shop2-layout.json 的 tt），換算到背景座標
+function tGeo(L,i){const t=tbl(L,i),im=IM["t"+L],p=persp(t[1]),iw=im&&im.width||300,ih=im&&im.height||250,s=LAY.tt[L].w*p/iw;return{x0:t[0]-iw*s/2,y0:t[1]-ih*s,s,p,t}}
+function seatPos(L,s){const g=tGeo(L,s>>1),f=LAY.tt[L].seats[s&1];return[g.x0+f[0]*g.s,g.y0+f[1]*g.s,g.p,!!f[2]]}
+function dishPos(L,s){const g=tGeo(L,s>>1),f=LAY.tt[L].dish[s&1];return[g.x0+f[0]*g.s,g.y0+f[1]*g.s,g.p]}
+const SITC={};
+function sitIm(k){if(SITC[k])return SITC[k];const im=IM["c"+k];if(!im||!im.width)return null;const w=im.width,h=Math.round(im.height*LAY.cf),c=document.createElement("canvas");c.width=w;c.height=h;
+ const x=c.getContext("2d");x.drawImage(im,0,0,w,h,0,0,w,h);x.globalCompositeOperation="destination-out";const gr=x.createLinearGradient(0,h*.86,0,h);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,1)");x.fillStyle=gr;x.fillRect(0,0,w,h);return SITC[k]=c}
+function sitter(g,o,T){const im=IM["c"+(o.k||0)],c=sitIm(o.k||0);if(!im||!c)return;const H=LAY.chH*o.p,w=im.width*H/im.height,h=H*LAY.cf,by=Math.sin(T*2.4+(o.w||0))*1.5;
+ g.save();g.translate(o.X,o.Y+H*.05+by);if(o.dir>0)g.scale(-1,1);g.drawImage(c,-w/2,-h,w,h);g.restore()}
 function servePos(L,s){const t=tbl(L,s>>1),p=persp(t[1]),w=LAY.tt[L].w*p;return[t[0]+(s&1?.42:-.42)*w,t[1]+18]}
 // ---- 店員 ----
 const girl={x:0,y:0,st:"idle",dir:1,L:"",job:null,t:0},boy={wave:0};
@@ -52,14 +59,14 @@ function update(L,dt,T){
   if(c.st==="in"){if(walk(c,V.wait[0],V.wait[1],300,dt)){c.st="wait";c.dir=-1}}
   if(c.st==="wait"&&lastWait!==c){lastWait=c;boy.wave=1.6}}
  Sc.crowd.forEach(o=>{place(o,L);
-  if(o.st==="toSeat"){const p=seatPos(L,o.seat);if(walk(o,p[0],p[1],320,dt)){o.st="sit";o.dir=(o.seat&1)?-1:1;jobs.push(o)}}
+  if(o.st==="toSeat"){const p=seatPos(L,o.seat),fy=p[1]+LAY.chH*p[2]*.3;if(walk(o,p[0],fy,320,dt)){o.st="sit";o.X=p[0];o.Y=p[1];o.p=p[2];o.dir=(o.seat&1)?-1:1;jobs.push(o)}}
   else if(o.st==="out"){const e=V.exit;if(walk(o,e[0],e[1],o.ok?300:170,dt)){if(L==="1")o.gone=true;else{o.a-=dt*3;if(o.a<=0)o.gone=true}}}});
  Sc.crowd=Sc.crowd.filter(o=>!o.gone);
  // 姊姊端盤子
  if(girl.st==="idle"){jobs=jobs.filter(o=>o.st==="sit"&&!o.served);if(jobs.length){girl.job=jobs.shift();girl.st="go"}}
  if(girl.st==="go"){const o=girl.job;if(!o||o.st!=="sit"){girl.st="back";girl.job=null}
   else{const p=servePos(L,o.seat),g={X:girl.x,Y:girl.y,dir:girl.dir};const done=walk(g,p[0],p[1],360,dt);girl.x=g.X;girl.y=g.Y;girl.dir=g.dir;
-   if(done){o.served=true;girl.st="put";girl.t=0;girl.dir=p[0]>tbl(L,o.seat>>1)[0]?-1:1;const d=dishPos(L,o.seat);burst(d[0],d[1],["#fff6b0","#ffd24a"],8,1);hearts(o.X,o.Y-LAY.chH*persp(o.Y))}}}
+   if(done){o.served=true;girl.st="put";girl.t=0;girl.dir=p[0]>tbl(L,o.seat>>1)[0]?-1:1;const d=dishPos(L,o.seat);burst(d[0],d[1],["#fff6b0","#ffd24a"],8,1);hearts(o.X,o.Y-LAY.chH*o.p*.6)}}}
  else if(girl.st==="put"){girl.t+=dt;if(girl.t>.45){girl.st="back";girl.job=null}}
  else if(girl.st==="back"){const g={X:girl.x,Y:girl.y,dir:girl.dir};if(walk(g,V.girl[0],V.girl[1],360,dt)){girl.st="idle";g.dir=1}girl.x=g.X;girl.y=g.Y;girl.dir=g.dir}
  if(boy.wave>0)boy.wave-=dt;
@@ -87,7 +94,8 @@ function person(g,o,T,L,full){
 function curItem(){try{return typeof Q!=="undefined"&&Q&&Q.subj==="en"?Q.item:null}catch(e){return null}}
 function curVip(){const it=curItem();return!!(it&&it.vip)}
 function scene(g,L,T,full){
- const V=LAY.lv[L],t=S.tech||{},items=[],tt=LAY.tt[L],n=SEATN[S.shop.lv-1]>>1;
+ const V=LAY.lv[L],t=S.tech||{},items=[],tt=LAY.tt[L],n=SEATN[S.shop.lv-1]>>1,fake=[];
+ if(!full)for(let s=0;s<Math.min(n*2,4);s++){const p=seatPos(L,s);fake.push({X:p[0],Y:p[1],p:p[2],k:(s*3+1)%NC,st:"sit",seat:s,w:s,dir:s&1?-1:1,served:true,dish:{e:["🍔","🍰","🍜","🍕"][s]}})}
  g.drawImage(IM["bg"+L],0,0,1200,900);
  const deco=(k,n2,ok)=>{const d=V[k];if(d&&ok)items.push([d[1],()=>spr(g,n2||k,d[0],d[1],d[2])])};
  (t.bunting?V.bunting:[]).forEach(b=>items.push([0,()=>spr(g,"bunting",b[0],b[1]+Math.sin(T*1.5)*2,b[2])]));
@@ -104,11 +112,14 @@ function scene(g,L,T,full){
   g.fillStyle="rgba(255,255,255,.75)";for(let i=0;i<4;i++){const p=((T*.5+i/4)%1);g.beginPath();g.arc(d[0]-w*.25+i*w*.15,d[1]-h*.2-p*h*.55,3+i%2,0,7);g.fill()}}])}
  // 桌子＋盤子（坐著的客人在桌子後面，先畫）
  for(let i=0;i<n;i++){const tp=tbl(L,i),p=persp(tp[1]);items.push([tp[1],()=>{
+  const sit=full?Scene.crowd.filter(o=>o.st==="sit"&&(o.seat>>1)===i):fake.filter(o=>(o.seat>>1)===i),bk=o=>!!tt.seats[o.seat&1][2];
+  sit.filter(bk).forEach(o=>sitter(g,o,T));
   const im=IM["t"+L];if(im&&im.width)spr(g,"t"+L,tp[0],tp[1],tt.w*p/im.width);
   if(t.tables){const d=dishPos(L,i*2),d2=dishPos(L,i*2+1);spr(g,"vase",(d[0]+d2[0])/2,(d[1]+d2[1])/2-6*p,.3*p)}
-  Scene.crowd.forEach(o=>{if(o.st==="sit"&&o.served&&(o.seat>>1)===i){const d=dishPos(L,o.seat);g.fillStyle="rgba(255,255,255,.9)";g.beginPath();g.ellipse(d[0],d[1]+14*p,34*p,11*p,0,0,7);g.fill();emoji(g,o.dish.e,d[0],d[1],50*p)}})}])}
+  sit.forEach(o=>{if(o.served){const d=dishPos(L,o.seat);g.fillStyle="rgba(255,255,255,.9)";g.beginPath();g.ellipse(d[0],d[1]+14*p,34*p,11*p,0,0,7);g.fill();emoji(g,o.dish.e,d[0],d[1],50*p)}});
+  sit.filter(o=>!bk(o)).forEach(o=>sitter(g,o,T))}])}
  if(full){
-  Scene.crowd.forEach(o=>items.push([o.Y,()=>person(g,o,T,L,true)]));
+  Scene.crowd.forEach(o=>{if(o.st!=="sit")items.push([o.Y,()=>person(g,o,T,L,true)])});
   if(Scene.cust&&Scene.cust.X!=null){const c=Scene.cust;items.push([c.Y,()=>person(g,c,T,L,true)])}
   const bh=LAY.kidH*persp(V.boy[1]),wv=boy.wave>0;
   items.push([V.boy[1],()=>{shadow(g,V.boy[0],V.boy[1],bh*.2);sprH(g,"boy",V.boy[0],V.boy[1]+(wv?-Math.abs(Math.sin(T*8))*12:Math.sin(T*2)*2),bh,false,wv?Math.sin(T*8)*.06:0)}]);
@@ -118,7 +129,6 @@ function scene(g,L,T,full){
    const o=girl.job;if(girl.st==="go"&&o&&o.dish){const im=IM.girl,w=im.width*gh/im.height;emoji(g,o.dish.e,girl.x+(girl.dir<0?-1:1)*w*.23,girl.y+by-gh*.6,gh*.2)}}]);
  }else{
   // 首頁小卡：放幾位坐著的客人、店員
-  const cnt=Math.min(n*2,4);for(let s=0;s<cnt;s++){const p=seatPos(L,s),o={X:p[0],Y:p[1],k:(s*3+1)%NC,st:"sit",w:s,dir:s&1?-1:1};items.push([o.Y,()=>person(g,o,T,L,false)])}
   const bh=LAY.kidH*persp(V.boy[1]);items.push([V.boy[1],()=>sprH(g,"boy",V.boy[0],V.boy[1]+Math.sin(T*2)*2,bh)]);
   const gh=LAY.kidH*persp(V.girl[1]);items.push([V.girl[1],()=>sprH(g,"girl",V.girl[0],V.girl[1]+Math.sin(T*2.2)*2,gh,true)]);
  }
