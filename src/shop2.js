@@ -8,7 +8,8 @@ const on=()=>SH2_LIVE||location.pathname.indexOf("/preview/")>=0;
 window.sh2On=on;
 const IM={},NC=10;let ready=false,loading=false;
 function load(){if(loading)return;loading=true;
- const L=["bg1","bg2","bg3","bg4","T1","T2","T3","T4","H1","H2","H3","H4","girl","boy","girl1","girl2","girl3","girl4","boy1","boy2","boy3","boy4","sign","vase","plant","lamp","paint","bunting","cat","phono","tank"];
+ const L=["bg1","bg2","bg3","bg4","T1","T2","T3","T4","H1","H2","H3","H4","girl","boy","girl1","girl2","girl3","girl4","boy1","boy2","boy3","boy4","sign","vase"];
+ for(let a=1;a<=4;a++)"abcd".split("").forEach(c=>L.push("d"+a+c)); // 每間餐廳自己的 4 樣擺飾
  for(let i=0;i<NC;i++)L.push("c"+i,"p"+i);
  let left=L.length;L.forEach(n=>{const i=new Image();i.onload=i.onerror=()=>{if(--left===0)ready=true};i.src=B+n+".webp";IM[n]=i})}
 const SK=(n,L)=>{const k=n+L,i=IM[k];return i&&i.width?k:n}; // 每一級店員各自的造型
@@ -100,19 +101,22 @@ function scene(g,L,T,full){
  const V=LAY.lv[L],t=S.tech||{},items=[],n=SEATN[S.shop.lv-1]>>1,fake=[];
  if(!full)for(let s=0;s<Math.min(n*2,4);s++){const p=seatPos(L,s);fake.push({X:p[0],Y:p[1],p:p[2],k:(s*3+1)%NC,st:"sit",seat:s,w:s,dir:s&1?-1:1,served:true,dish:{e:["🍔","🍰","🍜","🍕"][s]}})}
  g.drawImage(IM["bg"+L],0,0,1200,900);
- const deco=(k,n2,ok)=>{const d=V[k];if(d&&ok)items.push([d[1],()=>spr(g,n2||k,d[0],d[1],d[2])])};
- (t.bunting?V.bunting:[]).forEach(b=>items.push([0,()=>spr(g,"bunting",b[0],b[1]+Math.sin(T*1.5)*2,b[2])]));
- deco("paint",0,t.paint&&V.paint);
- if(t.sign&&V.sign){const d=V.sign;items.push([d[1],()=>{const im=IM.sign;spr(g,"sign",d[0],d[1],d[2],false,Math.sin(T*1.2)*.02);if(!im||!im.width)return;
-  const w=im.width*d[2],h=im.height*d[2];g.save();g.fillStyle="#4a2a14";g.font="900 "+Math.round(w*.15)+"px 'Comic Sans MS','Chalkboard SE',sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("Welcome!",d[0]+w*.08,d[1]-h*.34);g.restore()}])}
- if(t.lamp&&V.lamp){const d=V.lamp;items.push([d[1],()=>{spr(g,"lamp",d[0],d[1],d[2]);const im=IM.lamp;if(!im||!im.width)return;const h=im.height*d[2];
-  g.save();g.globalAlpha=.25+.08*Math.sin(T*3);const gr=g.createRadialGradient(d[0],d[1]-h*.86,4,d[0],d[1]-h*.86,90);gr.addColorStop(0,"#fff3a0");gr.addColorStop(1,"rgba(255,243,160,0)");g.fillStyle=gr;g.fillRect(d[0]-90,d[1]-h*.86-90,180,180);g.restore()}])}
- if(t.plant)V.plant.forEach(d=>items.push([d[1],()=>spr(g,"plant",d[0],d[1],d[2],false,Math.sin(T*1.3+d[0])*.02)]));
- if(t.cat&&V.cat){const d=V.cat;items.push([d[1],()=>spr(g,"cat",d[0],d[1],d[2],false,Math.sin(T*5)*.04)])}
- if(t.phono&&V.phono){const d=V.phono;items.push([d[1],()=>{spr(g,"phono",d[0],d[1],d[2]);const im=IM.phono;if(!im||!im.width)return;const h=im.height*d[2],w=im.width*d[2];
-  [0,1,2].forEach(k=>{const p=((T*.6+k/3)%1);g.globalAlpha=1-p;emoji(g,k%2?"♪":"♫",d[0]-w*.2+Math.sin(T*2+k)*12-p*20,d[1]-h*.9-p*90,30);g.globalAlpha=1})}])}
- if(t.tank&&V.tank){const d=V.tank;items.push([d[1],()=>{spr(g,"tank",d[0],d[1],d[2]);const im=IM.tank;if(!im||!im.width)return;const h=im.height*d[2],w=im.width*d[2];
-  g.fillStyle="rgba(255,255,255,.75)";for(let i=0;i<4;i++){const p=((T*.5+i/4)%1);g.beginPath();g.arc(d[0]-w*.25+i*w*.15,d[1]-h*.2-p*h*.55,3+i%2,0,7);g.fill()}}])}
+ // 招牌：原本的吊掛木招牌，上面寫這間店的英文店名（LAY.name，| 換行）
+ if(t.sign&&V.sign){const d=V.sign;items.push([0,()=>{const im=IM.sign;spr(g,"sign",d[0],d[1],d[2],false,Math.sin(T*1.2)*.02);if(!im||!im.width)return;
+  const w=im.width*d[2],h=im.height*d[2],ln=String((LAY.name||{})[L]||"Welcome!").split("|"),lh=h*.17;g.save();g.fillStyle="#4a2a14";g.textAlign="center";g.textBaseline="middle";
+  ln.forEach((s2,i)=>{let z=Math.round(lh);do{g.font="900 "+z+"px 'Comic Sans MS','Chalkboard SE',sans-serif";z--}while(z>8&&g.measureText(s2).width>w*.62);g.fillText(s2,d[0]+w*.08,d[1]-h*.34+(i-(ln.length-1)/2)*lh*1.05)});g.restore()}])}
+ // 每間餐廳自己的 4 樣擺飾（LAY.lv[L].deco = {id:[x,底y,縮放,掛牆]}），只畫這一級、而且買過的
+ const DC=V.deco||{};Object.keys(DC).forEach(id=>{if(!t[id])return;const d=DC[id],x=d[0],y=d[1],sc=d[2],im=IM[id];
+  items.push([d[3]?0:y,()=>{if(!im||!im.width)return;const w=im.width*sc,h=im.height*sc;
+   if(id==="d1a"){spr(g,id,x,y,sc);[.23,.38,.54,.7,.86].forEach((fx,i)=>{const bx=x-w/2+w*fx,byy=y-h+h*.37;g.save();g.globalAlpha=.3+.18*Math.sin(T*4+i*1.7);
+     const gr=g.createRadialGradient(bx,byy,2,bx,byy,h*.22);gr.addColorStop(0,"#fff6b0");gr.addColorStop(1,"rgba(255,246,176,0)");g.fillStyle=gr;g.fillRect(bx-h*.22,byy-h*.22,h*.44,h*.44);g.restore()})}
+   else if(id==="d1d"){spr(g,id,x,y,sc);const x0=x-w/2,y0=y-h;g.save();g.fillStyle="#f5f5eb";g.textAlign="center";g.textBaseline="middle";g.font="900 "+Math.round(h*.12)+"px 'Comic Sans MS','Chalkboard SE',sans-serif";g.fillText("MENU",x0+w*.42,y0+h*.24);g.restore();
+     const it=curItem(),es=[(it&&it.dish&&it.dish.e)||"🍔","🍰","🍜"];es.forEach((e,i)=>emoji(g,e,x0+w*(.27+.15*i),y0+h*.45,h*.1))}
+   else if(id==="d2c")spr(g,id,x,y+Math.sin(T*1.5)*2,sc,false,Math.sin(T*1.1)*.01);
+   else if(id==="d3a")spr(g,id,x,y,sc,false,Math.sin(T*1.3)*.015);
+   else if(id==="d3d")spr(g,id,x,y,sc,false,Math.max(0,Math.sin(T*2.2))*.06);
+   else if(id==="d4a"){spr(g,id,x,y,sc);[0,1,2].forEach(k=>{const p=((T*.6+k/3)%1);g.globalAlpha=1-p;emoji(g,k%2?"♪":"♫",x+w*.1+Math.sin(T*2+k)*12+p*15,y-h*.8-p*80,26);g.globalAlpha=1})}
+   else spr(g,id,x,y,sc)}])});
  // 桌子 → 左右椅子 → 坐著的客人 → 盤子（照試畫合成圖的順序）
  for(let i=0;i<n;i++){const tp=tbl(L,i),p=persp(tp[1]);items.push([tp[1],()=>{
   const sit=full?Scene.crowd.filter(o=>o.st==="sit"&&(o.seat>>1)===i):fake.filter(o=>(o.seat>>1)===i),G=tGeo(L,i);

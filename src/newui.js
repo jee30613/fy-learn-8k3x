@@ -511,6 +511,12 @@ TECH.push(
  {id:"cat",e:"🐱",name:"招財貓",cost:30,desc:"【小店】櫃台上放一隻會招手的貓",g:"shop"},
  {id:"phono",e:"🎵",name:"留聲機",cost:40,desc:"【小店】播放音樂，飄出音符",g:"shop"},
  {id:"tank",e:"🐠",name:"水族箱",cost:50,desc:"【小店】有小魚游來游去的魚缸",g:"shop"});
+// 2026-12-13 新餐廳畫面：每間餐廳各自 4 樣擺飾（sl=哪一級店面），只在那一級的商城和畫面出現。圖是家長 Gemini 畫的 shop/img/d*.webp
+[["d1a","碼頭串燈","攤子旁掛一串會發亮的小燈泡",15],["d1b","木桶花盆","木桶種滿小花",15],["d1c","漁網浮球","木架掛上漁網和彩色浮球",20],["d1d","菜單小黑板","立一塊寫著今日菜色的小黑板",20],
+ ["d2a","地球儀","擺一個旅行用的地球儀",25],["d2b","行李箱堆","疊起三個貼滿貼紙的旅行箱",25],["d2c","各國國旗串","窗邊掛上一串各國小國旗",30],["d2d","明信片軟木板","牆上釘滿世界各地的明信片",30],
+ ["d3a","檸檬樹","陶盆種一棵結滿檸檬的小樹",35],["d3b","藍白陶罐","地上擺幾個藍白花紋陶罐",35],["d3c","木頭船舵","吧台前掛一個船舵",40],["d3d","彩色鸚鵡","窗邊站著一隻會點頭的鸚鵡",40],
+ ["d4a","三角鋼琴","擺一台會飄出音符的三角鋼琴",45],["d4b","甜點塔","櫃台放一座三層甜點塔",45],["d4c","紅絨布圍欄","鋼琴前圍上紅絨布繩",50],["d4d","船長帽立架","立一個掛著船長帽的衣帽架",50]
+].forEach(d=>{const L=+d[0][1];TECH.push({id:d[0],img:"shop/img/"+d[0]+".webp",e:"🎁",name:d[1],cost:d[3],sl:L,desc:"【小店】"+d[2]+"（只放在第 "+L+" 級店面）",g:"shop"})});
 
 let LG=null;
 const CAP=()=>100+40*(FL()-1)+20*(((S.shop&&S.shop.lv)||1)-1);
@@ -530,7 +536,10 @@ const RMV={petals:250,plot:30,bucket:10,sunfl:15,berry:20,scare:25,trough:25,fee
 Object.keys(RMV).forEach(id=>{const i=TECH.findIndex(t=>t.id===id);if(i>=0)TECH.splice(i,1)});
 [["axe","🧪","幸運藥水","每答對一題，多得 1 金幣（藥水效果，畫面上不會出現）"],["wheel","🌱","成長肥料","每答對一題，再多得 1 金幣（肥料效果，畫面上不會出現）"],["irr","💧","神奇灌溉水","每次收成的獎勵加倍（灌溉效果，畫面上不會出現）"]].forEach(p=>{const t=TECH.find(x=>x.id===p[0]);if(t){t.e=p[1];t.ic=p[1];t.name=p[2];t.desc="【農場】"+p[3]}});
 const lampT=TECH.find(t=>t.id==="lamp");if(lampT){lampT.name="餐車小燈串";lampT.desc="【小店】餐車旁掛上街燈（只有餐車等級用得到）"}
-const hideT=t=>(t.id==="lamp"&&S.shop&&S.shop.lv>1&&!S.tech.lamp)||(t.id==="paint"&&S.shop&&(S.shop.lv<2||S.shop.lv>3)&&!S.tech.paint);
+const OLDD=["plant","lamp","paint","bunting","cat","phono","tank"],NEWSHOP=()=>typeof sh2On==="function"&&sh2On();
+// 新畫面：舊的純裝飾退掉金幣（買過才退，退了就從存檔拿掉，所以只退一次）
+function refundOld(){if(!NEWSHOP()||!S.tech)return;let r=0;OLDD.forEach(id=>{if(S.tech[id]){const t=TECH.find(x=>x.id===id);r+=t?t.cost:0;delete S.tech[id]}});if(r){S.coins+=r;S.refund2=(S.refund2||0)+r;save()}}
+const hideT=t=>t.sl?(!NEWSHOP()||!S.shop||S.shop.lv!==t.sl):(NEWSHOP()&&OLDD.indexOf(t.id)>=0)||(t.id==="lamp"&&S.shop&&S.shop.lv>1&&!S.tech.lamp)||(t.id==="paint"&&S.shop&&(S.shop.lv<2||S.shop.lv>3)&&!S.tech.paint);
 const NEWT=["num","opp","asm","pow","sci","fac","pf","gcd","lcm","fr","pl","alg","eq","eqa","cop","pfc","div","mset","lap","cmp","pcmp","exp","jdg","axm","mk","dis"];
 const UNITS7=[
  {id:"u11",n:"1-1 負數與數線",t:["num","abs","opp"]},{id:"u12",n:"1-2 整數的加減",t:["add","sub","asm"]},
@@ -841,8 +850,8 @@ const V={
  },
  farm(){ensureShop();return bubble("今天的任務是 10 題，讓田地長大吧。")+farmPanel()+(grade()===7?unitPick():unitPick4())+'<button class="main" onclick="start(\'math\')">開始練習（10 題）</button>'+nav()},
  shop(){
-  ensureShop();const lv=S.shop.lv,un=unlocked(),ids=un.map(d=>d.id),nxt=LVC[lv];
-  let h='<div class="panel"><div class="row"><b>店面：'+LVN[lv-1]+'（座位 '+SEATN[lv-1]+'）</b>'+(lv<4?'<button '+(S.coins<nxt?"disabled":"")+' onclick="upShop()" style="min-height:40px">升級 <i class="coin"></i>'+nxt+'</button>':'<span class="chip">已滿級</span>')+'</div><div class="sub" style="margin-top:4px">'+(lv<4?"升級後可以賣更貴的菜，也有更多座位。":"貴賓客人會付雙倍。")+'</div></div>';
+  ensureShop();refundOld();const lv=S.shop.lv,un=unlocked(),ids=un.map(d=>d.id),nxt=LVC[lv];
+  let h=(S.refund2?'<div class="panel" style="margin-bottom:10px">🎁 小店換新裝潢了！以前買的擺飾已經退還 <b>'+S.refund2+'</b> 金幣，可以到餐廳商店買新店的擺飾。</div>':'')+'<div class="panel"><div class="row"><b>店面：'+LVN[lv-1]+'（座位 '+SEATN[lv-1]+'）</b>'+(lv<4?'<button '+(S.coins<nxt?"disabled":"")+' onclick="upShop()" style="min-height:40px">升級 <i class="coin"></i>'+nxt+'</button>':'<span class="chip">已滿級</span>')+'</div><div class="sub" style="margin-top:4px">'+(lv<4?"升級後可以賣更貴的菜，也有更多座位。":"貴賓客人會付雙倍。")+'</div></div>';
   h+='<h2>菜單牆</h2><div class="menu">'+DISHES.map(d=>ids.indexOf(d.id)>=0?dishCard(d):'<div class="dish lock"><b>🔒</b>'+(d.tier>LVT[lv-1]?"店面升級後":"答對更多題")+'</div>').join("")+'</div><p class="sub">客人付的錢和菜單上的價格有關，同一道菜賣越多次，星星越多、賣得越貴。</p>';
   h+='<h2>今天練哪個範圍？</h2><div class="units">'+[{id:"all",name:"全部混合",tag:"全部範圍一起練"}].concat(BANK.filter(b=>b.grade===grade())).map(u=>{const s=u.id==="all"?enAcc():(S.ustat[u.id]||{a:0,c:0});return '<button class="'+(S.shop.unit===u.id?"sel":"")+'" onclick="setUnit(\''+u.id+'\')"><b>'+u.name+'</b><span class="sub">'+u.tag+(s.a?" ・ 正確率 "+Math.round(s.c/s.a*100)+"%":"")+'</span></button>'}).join("")+'</div>';
   h+='<div class="sub" style="margin:6px 0 12px">'+(grade()===4?'目前是暫用的食物單字題，等拿到課本資料再換成真正對應的內容。':'範圍名稱是學校段考範圍，目前題目是暫用的一般國一題，等拿到課本內容再換成真正的題目。')+'</div>';
@@ -898,7 +907,7 @@ const V={
  tech(){
   const blk='<span style="display:inline-block;width:48px;height:48px;background:#8C3B34;border:3px solid #3B2A2D"></span>';
   const ic={sign:sp("ct",91,3),tables:sp("dg",72,3),plant:sp("ct",79,3),lamp:sp("ct",86,3),rug:blk};
-  const grp=t=>t.g||(t.desc.indexOf("【小店】")===0?"shop":"farm"),icon=t=>ic[t.id]||'<span class="eic">'+(t.e||"🎁")+'</span>';
+  const grp=t=>t.g||(t.desc.indexOf("【小店】")===0?"shop":"farm"),icon=t=>ic[t.id]||(t.img?'<img src="'+t.img+'" alt="" style="width:52px;height:52px;object-fit:contain;flex:none">':'<span class="eic">'+(t.e||"🎁")+'</span>');
   const tabBtn=(a,b,on,fn)=>'<button class="'+(on?"main":"")+'" style="flex:1;min-width:0;padding:6px 4px;min-height:44px;font-size:15px;'+(on?"":"background:var(--btn)")+'" onclick="'+fn+'">'+a+'</button>';
   const shopLi=k=>TECH.filter(t=>grp(t)===k&&!hideT(t)).sort((a,b)=>(S.tech[a.id]?1:0)-(S.tech[b.id]?1:0)||(LVREQ[a.id]||1)-(LVREQ[b.id]||1)||a.cost-b.cost);
   let h;
@@ -914,6 +923,7 @@ const V={
     const cats=[["w","武器"],["s","盾牌"],["e","頭盔"],["p","藥水"]];
     h+='<div class="row" style="gap:6px;margin:8px 0 10px">'+cats.map(c=>tabBtn(c[1],0,SHT===c[0],"shopTab('"+c[0]+"')")).join("")+'</div>'+cvShopHTML(SHT);
    }else{
+    if(SHP==="shop"){refundOld();if(S.refund2){h+='<div class="panel" style="margin-bottom:10px">🎁 以前買的擺飾已經退還 <b>'+S.refund2+'</b> 金幣。每間店有自己的 4 樣擺飾，升級店面後會換成新店的擺飾。</div>';S.refund2=0;save()}}
     const li=shopLi(SHP),PP=6,np=Math.max(1,Math.ceil(li.length/PP));if(SHPG>=np)SHPG=np-1;
     h+='<p class="sub" style="margin-bottom:8px">已買 '+li.filter(t=>S.tech[t.id]).length+' / '+li.length+'</p>';
     li.slice(SHPG*PP,SHPG*PP+PP).forEach(t=>{h+='<div class="panel item">'+icon(t)+'<div class="t"><b>'+t.name+'</b><div class="sub">'+t.desc.replace(/^【.*?】/,"")+(LVREQ[t.id]?'（需要農場升到'+FLN[LVREQ[t.id]-1]+'）':'')+'</div></div>'+buyBtn(t)+'</div>'});
