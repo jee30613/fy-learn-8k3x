@@ -91,3 +91,9 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 村子入口：src/build.py 的 TOWN_LIVE（2026-12-13 上線，True）。小四玩家的國語卡進小鎮。存檔：試玩 zc_town_v1_<id>，正式 zc_town_live_<id>。
 - 海邊島 = 第 7–12 課，80 題。課文內容題只留至少兩個公開來源對得上的；生字卡的字是暫定（從課文語詞挑），拿到課本生字表再換。
 - 所有島、房子、居民都用媽媽的 Gemini 圖，不要用程式畫。試玩用按鈕只在 /preview/ 出現。
+
+## 新農場畫面 farm2（2026-12-13，只在試玩版）
+- 程式 src/farm2.js，位置設定 src/farm2-layout.json（原圖座標：田、動物活動區、設施位置）。build.py 會把它包進去。
+- 圖在 preview/farm/img/（媽媽用 Gemini 畫的 4 張背景、作物三階段、動物、設施；澆水動畫是她給的 GIF 轉成的長條圖 water-girl/water-boy）。原圖與工具在專案資料夾 zhishi-cun/farm/。
+- 開關：build.py 的 F2_LIVE=False 時只有 /preview/ 用新畫面，正式版仍是舊像素農場。上線時：F2_LIVE=True、把 preview/farm 複製成根目錄 farm/、照平常流程上線並備份。
+- 試玩版用 python3 src/build.py && python3 src/mkpreview.py 產生。
