@@ -8,9 +8,10 @@ const on=()=>SH2_LIVE||location.pathname.indexOf("/preview/")>=0;
 window.sh2On=on;
 const IM={},NC=10;let ready=false,loading=false;
 function load(){if(loading)return;loading=true;
- const L=["bg1","bg2","bg3","bg4","T1","T2","T3","T4","H1","H2","H3","H4","girl","boy","sign","vase","plant","lamp","paint","bunting","cat","phono","tank"];
+ const L=["bg1","bg2","bg3","bg4","T1","T2","T3","T4","H1","H2","H3","H4","girl","boy","girl1","girl2","girl3","girl4","boy1","boy2","boy3","boy4","sign","vase","plant","lamp","paint","bunting","cat","phono","tank"];
  for(let i=0;i<NC;i++)L.push("c"+i,"p"+i);
  let left=L.length;L.forEach(n=>{const i=new Image();i.onload=i.onerror=()=>{if(--left===0)ready=true};i.src=B+n+".webp";IM[n]=i})}
+const SK=(n,L)=>{const k=n+L,i=IM[k];return i&&i.width?k:n}; // 每一級店員各自的造型
 const WIN=LAY.win,CW=960,CH=Math.round(960*WIN[3]/WIN[2]);
 const lv=()=>String(Math.min(4,Math.max(1,(S.shop&&S.shop.lv)||1)));
 const persp=y=>{const p=LAY.py,t=Math.max(0,Math.min(1,(y-p[0])/(p[1]-p[0])));return p[2]+(p[3]-p[2])*t};
@@ -124,15 +125,15 @@ function scene(g,L,T,full){
   Scene.crowd.forEach(o=>{if(o.st!=="sit")items.push([o.Y,()=>person(g,o,T,L,true)])});
   if(Scene.cust&&Scene.cust.X!=null){const c=Scene.cust;items.push([c.Y,()=>person(g,c,T,L,true)])}
   const bh=LAY.kidH*persp(V.boy[1]),wv=boy.wave>0;
-  items.push([V.boy[1],()=>{shadow(g,V.boy[0],V.boy[1],bh*.2);sprH(g,"boy",V.boy[0],V.boy[1]+(wv?-Math.abs(Math.sin(T*8))*12:Math.sin(T*2)*2),bh,false,wv?Math.sin(T*8)*.06:0)}]);
+  items.push([V.boy[1],()=>{shadow(g,V.boy[0],V.boy[1],bh*.2);sprH(g,SK("boy",L),V.boy[0],V.boy[1]+(wv?-Math.abs(Math.sin(T*8))*12:Math.sin(T*2)*2),bh,false,wv?Math.sin(T*8)*.06:0)}]);
   const gh=LAY.kidH*persp(girl.y),gm=girl.st==="go"||girl.st==="back";
   items.push([girl.y,()=>{shadow(g,girl.x,girl.y,gh*.2);const by=gm?-Math.abs(Math.sin(T*10))*12:Math.sin(T*2.2)*2;
-   sprH(g,"girl",girl.x,girl.y+by,gh,girl.dir<0,gm?Math.sin(T*10)*.04:0);
-   const o=girl.job;if(girl.st==="go"&&o&&o.dish){const im=IM.girl,w=im.width*gh/im.height;emoji(g,o.dish.e,girl.x+(girl.dir<0?-1:1)*w*.23,girl.y+by-gh*.6,gh*.2)}}]);
+   sprH(g,SK("girl",L),girl.x,girl.y+by,gh,girl.dir<0,gm?Math.sin(T*10)*.04:0);
+   const o=girl.job;if(girl.st==="go"&&o&&o.dish){const im=IM[SK("girl",L)],w=im.width*gh/im.height;emoji(g,o.dish.e,girl.x+(girl.dir<0?-1:1)*w*.23,girl.y+by-gh*.6,gh*.2)}}]);
  }else{
   // 首頁小卡：放幾位坐著的客人、店員
-  const bh=LAY.kidH*persp(V.boy[1]);items.push([V.boy[1],()=>sprH(g,"boy",V.boy[0],V.boy[1]+Math.sin(T*2)*2,bh)]);
-  const gh=LAY.kidH*persp(V.girl[1]);items.push([V.girl[1],()=>sprH(g,"girl",V.girl[0],V.girl[1]+Math.sin(T*2.2)*2,gh,true)]);
+  const bh=LAY.kidH*persp(V.boy[1]);items.push([V.boy[1],()=>sprH(g,SK("boy",L),V.boy[0],V.boy[1]+Math.sin(T*2)*2,bh)]);
+  const gh=LAY.kidH*persp(V.girl[1]);items.push([V.girl[1],()=>sprH(g,SK("girl",L),V.girl[0],V.girl[1]+Math.sin(T*2.2)*2,gh,true)]);
  }
  items.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
  if(full)parts.forEach(p=>{const k=T-p.t0;if(k<0)return;const x=p.x+p.vx*k,y=p.y+p.vy*k+p.g*k*k/2;g.globalAlpha=Math.max(0,1-k/p.life);
