@@ -1952,6 +1952,18 @@ AU.sfx=function(n){if(CVS.indexOf(n)>=0){if(this.st.m<1||!this.init()||this.ctx.
 AU.TH.cave={bpm:76,mel:[69,0,72,0,76,0,72,0, 67,0,71,0,74,0,71,0, 65,0,69,0,72,0,69,0, 64,0,68,0,71,0,68,0],bass:[45,0,0,0,52,0,0,0, 43,0,0,0,50,0,0,0, 41,0,0,0,48,0,0,0, 40,0,0,0,47,0,0,0],mt:"triangle",mv:.08,bt:"sine",bv:.09,md:.5,bd:.6};
 AU.TH.fight={bpm:104,mel:[69,0,72,0,71,0,69,0, 67,0,0,0,69,0,72,0, 74,0,72,0,71,0,67,0, 69,0,0,0,0,0,0,0],bass:[45,0,52,0,45,0,52,0, 43,0,50,0,43,0,50,0, 41,0,48,0,41,0,48,0, 40,0,47,0,40,0,47,0],mt:"triangle",mv:.075,bt:"sine",bv:.08,md:.3,bd:.28};
 AU.TH.boss={bpm:92,mel:[74,0,0,77,0,76,74,0, 72,0,0,76,0,74,72,0, 70,0,0,74,0,72,70,0, 69,0,72,0,69,0,0,0],bass:[38,0,0,0,45,0,0,0, 36,0,0,0,43,0,0,0, 34,0,0,0,41,0,0,0, 33,0,0,0,40,0,0,0],mt:"triangle",mv:.08,bt:"sine",bv:.1,md:.38,bd:.6};
+// 遊戲選單的洞穴小圖（新畫面）
+if(typeof Scene!=="undefined"){const oTN=Scene.th_nature;Scene.th_nature=function(T){
+ if(cv2On()){cv2Load();if(cv2Ok){const c=ctx.canvas,w=480,h=216;if(c.width!==w){c.width=w;c.height=h;c.style.imageRendering="auto"}
+  const g=c.getContext("2d");g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;const best=(S.cave&&S.cave.best)||0,th=Math.min(4,Math.floor(best/6)),bg=CVI["bg"+th],bh=w*bg.height/bg.width;
+  g.drawImage(bg,0,-(bh-h)*.62,w,bh);
+  const m=CVI["m"+th+"-5"],ms=Math.min(150/m.height,190/m.width),mw=m.width*ms,mh=m.height*ms;g.fillStyle="#0007";g.beginPath();g.ellipse(372,206,mw*.34,7,0,0,7);g.fill();g.drawImage(m,372-mw/2,206-mh+Math.sin(T*2.2)*3,mw,mh);
+  const hk=grade()===4?"hero-boy":"hero-girl",hi=CVI[hk],H0=HERO[grade()===4?"boy":"girl"],hs=170/hi.height,lx=Math.max(0,Math.sin(T*1.6))*18;
+  g.beginPath();g.ellipse(48+lx+hi.width*hs/2,206,40,7,0,0,7);g.fill();g.drawImage(hi,48+lx,206-170,hi.width*hs,170);
+  const c0=CV(),wi=CVI[ICM[WPN[c0.wpn].ic]],ws=74/wi.height;g.save();g.translate(48+lx+H0.f[0]*hs,206-170+H0.f[1]*hs);g.rotate(Math.sin(T*1.6)>0?Math.sin(T*1.6)*.6:0);g.drawImage(wi,-wi.width*ws*.17,-74*.82,wi.width*ws,74);g.restore();
+  const ph=(T*1.6/(2*Math.PI))%1;if(ph>.12&&ph<.32){const q=(ph-.12)/.2;g.save();g.globalCompositeOperation="lighter";g.globalAlpha=1-q;g.strokeStyle="#bff2ff";g.shadowColor="#7fe4ff";g.shadowBlur=14;g.lineWidth=9*(1-q)+2;g.beginPath();g.arc(352,206-mh/2,mh*.55,-2.5+q*.5,-2.5+Math.min(1,q*2.2)*2.6);g.stroke();g.restore()}
+  return}}
+ return oTN.apply(this,arguments)}}
 const _want=AU.want.bind(AU);AU.want=function(){if(screen==="cvfight")return cvBossNow()?"boss":"fight";if(screen==="cvmap"||screen==="cvres")return"cave";return _want()};
 })();
 
