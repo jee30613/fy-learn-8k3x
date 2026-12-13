@@ -102,5 +102,6 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 
 ## 新洞穴畫面（cave.js 的 cv2 段，2026-12-13）
 - 家長用 Gemini 畫 13 張（原圖 /mnt/project-files/zhishi-cun/cave/raw/，切圖工具 cave/tools/cutcave.py）。圖在 <頁面>/cave/img/：bg0–4 背景、m{關}-{0..5} 怪物（5 是 Boss，順序同 TH）、hero-girl/hero-boy、w0–4 劍、s0/s1 盾、h0/h1 頭盔、p0/p1 藥水。
-- build.py 的 CV2_LIVE=False：只在試玩版 /preview/ 用新畫面（1024×720 畫布、斬擊光弧、火花、震動、爪痕、Boss 光暈、勇者握劍）。玩法、題目、數值都沒改。
+- build.py 的 CV2_LIVE=True（2026-12-13 家長說上正式版，根目錄 cave/ 是 preview/cave 的複本）。原本 False 時只在試玩版 /preview/ 用新畫面（1024×720 畫布、斬擊光弧、火花、震動、爪痕、Boss 光暈、勇者握劍）。玩法、題目、數值都沒改。
 - 上正式版：CV2_LIVE=True，把 preview/cave 複製到根目錄 cave/，再 deploy。
+- 2026-12-13 自然題庫（sci4/sci7b/sci7bio 共 405 題）逐題看過：修正 4 題「錯誤選項其實也是對的」（臺灣板塊、三角洲、蝙蝠回聲、短路），5 題用詞（漏斗、水黽、油漬、恆定、恆溫動物）。
