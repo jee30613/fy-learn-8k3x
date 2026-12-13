@@ -105,3 +105,9 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - build.py 的 CV2_LIVE=True（2026-12-13 家長說上正式版，根目錄 cave/ 是 preview/cave 的複本）。原本 False 時只在試玩版 /preview/ 用新畫面（1024×720 畫布、斬擊光弧、火花、震動、爪痕、Boss 光暈、勇者握劍）。玩法、題目、數值都沒改。
 - 上正式版：CV2_LIVE=True，把 preview/cave 複製到根目錄 cave/，再 deploy。
 - 2026-12-13 自然題庫（sci4/sci7b/sci7bio 共 405 題）逐題看過：修正 4 題「錯誤選項其實也是對的」（臺灣板塊、三角洲、蝙蝠回聲、短路），5 題用詞（漏斗、水黽、油漬、恆定、恆溫動物）。
+
+## 新英文餐廳畫面 shop2（2026-12-13，只在試玩版）
+- 家長選「世界旅人餐廳」，用 Gemini 畫 9 張（原圖 /mnt/project-files/zhishi-cun/restaurant/raw/，切圖工具 restaurant/tools/cutshop.py，位置預排工具 restaurant/tools/mock.py）。
+- 程式 src/shop2.js，位置 src/shop2-layout.json（背景原圖 1200×900 座標：每級的門口、等候點、店員、桌子、裝飾）。圖在 <頁面>/shop/img/：bg1–4（碼頭小餐車、地中海咖啡館、旅人餐廳、豪華郵輪）、t1–4 各級桌椅、c0–9 十國客人、girl（姊姊端盤）、boy（弟弟招手）、9 件裝飾。
+- 玩法、題目、價錢、座位數都沒改：接手 Scene.customer/serve/resetCrowd/drawShop/th_shop，答對客人入座、姊姊端菜過去；答錯客人掉眼淚慢慢走；貴賓有皇冠和金光；等候客人頭上泡泡顯示想吃的菜。
+- 開關：build.py 的 SH2_LIVE=False（只在試玩版）。上正式版：改 True，把 preview/shop 複製到根目錄 shop/，跑 deploy.py。

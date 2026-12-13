@@ -86,8 +86,11 @@ k=UI.rindex('render();')
 # ---- 新農場畫面（farm2.js，家長 Gemini 圖；F2_LIVE=False 只在試玩版出現，圖在 preview/farm/img/）----
 F2_LIVE=True  # 2026-12-13 家長說新農場上正式版
 FARM2=open(H+'/farm2.js',encoding='utf8').read().replace('__F2LIVE__','true' if F2_LIVE else 'false').replace('__F2LAY__',open(H+'/farm2-layout.json',encoding='utf8').read())
-UI=UI[:k]+CAVE+"\n"+FISH+"\n"+FARM2+"\n"+UI[k:]
-UI=rep(UI,'{const H=112;if(cv&&cv.height!==H){','{const H=112;if(cv&&cv.height!==H&&!$("#stage").classList.contains("f2")){')
+# ---- 新英文餐廳畫面（shop2.js，家長 Gemini 圖；SH2_LIVE=False 只在試玩版出現，圖在 preview/shop/img/）----
+SH2_LIVE=False
+SHOP2=open(H+'/shop2.js',encoding='utf8').read().replace('__SH2LIVE__','true' if SH2_LIVE else 'false').replace('__SH2LAY__',open(H+'/shop2-layout.json',encoding='utf8').read())
+UI=UI[:k]+CAVE+"\n"+FISH+"\n"+FARM2+"\n"+SHOP2+"\n"+UI[k:]
+UI=rep(UI,'{const H=112;if(cv&&cv.height!==H){','{const H=112;if(cv&&cv.height!==H&&!$("#stage").classList.contains("f2")&&!$("#stage").classList.contains("s2")){')
 UI=rep(UI,'function hud(){','function hud(){\n if(screen==="cvfight"){$("#hud").innerHTML="";return}')
 UI=rep(UI,'const showStage=screen!=="tech"','const showStage=screen.slice(0,2)!=="cv"&&screen!=="tech"')
 UI=rep(UI,'hud();$("#ui").innerHTML=V[screen]();','hud();$("#ui").innerHTML=V[screen]();if(typeof cvAfter==="function")cvAfter();')
@@ -159,6 +162,6 @@ t=rep(t,'__CT__',uri(H+'/tiles/city/Tilemap/tilemap_packed.png'))
 t=t.replace("用資源研發，讓村莊成長。農場和小店共用資源。","用金幣買東西，讓村莊更好。農場和小店共用金幣。")
 for x,y in [("科技樹","商城"),("已研發","已購買"),("研發","購買"),("資源","金幣"),("\"科技\"","\"商城\""),("🔧 科技","🛒 商城")]:
     t=t.replace(x,y)
-t=rep(t,'</style>','#stage.f2{aspect-ratio:1449/1230}#stage.f2 #cv{image-rendering:auto}</style>')
+t=rep(t,'</style>','#stage.f2{aspect-ratio:1449/1230}#stage.f2 #cv{image-rendering:auto}#stage.s2 #cv{image-rendering:auto}</style>')
 open(H+'/../build/island.html','w',encoding='utf8').write(t)
 print(len(t))
