@@ -72,6 +72,8 @@ main{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin
 .row button{flex:1}
 .btn{border:0;border-radius:16px;padding:12px;font-size:16px;font-weight:700;font-family:inherit;background:#fff;color:var(--ink);box-shadow:0 2px 6px #0001}
 .btn.p{background:var(--rose);color:#fff}
+.qtop{display:flex;justify-content:flex-end;margin:-6px 0 4px}
+.qx{border:0;background:#fff;color:var(--soft);border-radius:14px;padding:6px 12px;font-size:14px;font-family:inherit;box-shadow:0 2px 6px #0001}
 .dots{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
 .dots span{width:10px;height:10px;border-radius:50%;background:#eadbd8}
 .dots span.ok{background:var(--sage)}.dots span.no{background:#e7a2a2}.dots span.cur{outline:2px solid var(--rose)}
@@ -229,6 +231,7 @@ function sheet(h){$('sheet').innerHTML=h;$('veil').classList.add('on')}
 function close(){$('veil').classList.remove('on')}
 $('veil').onclick=e=>{if(sewing)return;if(e.target.id==='veil'&&!Q)close();const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='close'){Q=null;close();render()}
+ else if(a==='quit'){const g=Q&&Q.g;Q=null;close();render();if(g)renderGuest()}
  else if(a==='buy'){const k=b.dataset.k,[t,id]=k.split(':'),it=(t==='o'?OUTFITS:HAIRS).find(x=>x.id===id);
   if(S.fab>=it.cost&&!S.own.includes(k)){S.fab-=it.cost;S.own.push(k);if(t==='o')S.o=id;else S.h=id;save();sew(t,it)}else{close();render(true)}}
  else if(a==='quiz')startQuiz();
@@ -305,7 +308,7 @@ function showCards(){
   '</div><div class="mini">招待一次好感度 +1，'+G_HEARTS+' 顆集滿送禮物</div><div class="row"><button class="btn p" data-a="close">好</button></div>')}
 function dots(){return '<div class="dots">'+Q.list.map((_,i)=>'<span class="'+(Q.res[i]===true?'ok':Q.res[i]===false?'no':'')+(i===Q.i?' cur':'')+'"></span>').join('')+'</div>'}
 function showQ(){const q=Q.list[Q.i];Q.order=shuffle([0,1,2,3]);
- sheet(dots()+'<div class="q">'+q.q+'</div>'+Q.order.map(k=>'<button class="opt" data-a="pick" data-i="'+k+'">'+q.o[k]+'</button>').join('')+'<div id="exw"></div>')}
+ sheet('<div class="qtop"><button class="qx" data-a="quit">✕ 先離開</button></div>'+dots()+'<div class="q">'+q.q+'</div>'+Q.order.map(k=>'<button class="opt" data-a="pick" data-i="'+k+'">'+q.o[k]+'</button>').join('')+'<div id="exw"></div>')}
 function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);S.total++;(S.qr=S.qr||{})[q.q]=ok?1:0;
  document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('ok');else if(i===k)b.classList.add('no');b.disabled=true});
  if(ok){S.right++;S.fab++;floatAt(btn,'+1 🧵')}
