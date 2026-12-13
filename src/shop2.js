@@ -9,7 +9,7 @@ window.sh2On=on;
 const IM={},NC=10;let ready=false,loading=false;
 function load(){if(loading)return;loading=true;
  const L=["bg1","bg2","bg3","bg4","t1","t2","t3","t4","girl","boy","sign","vase","plant","lamp","paint","bunting","cat","phono","tank"];
- for(let i=0;i<NC;i++)L.push("c"+i);
+ for(let i=0;i<NC;i++)L.push("c"+i,"s"+i);
  let left=L.length;L.forEach(n=>{const i=new Image();i.onload=i.onerror=()=>{if(--left===0)ready=true};i.src=B+n+".webp";IM[n]=i})}
 const WIN=LAY.win,CW=960,CH=Math.round(960*WIN[3]/WIN[2]);
 const lv=()=>String(Math.min(4,Math.max(1,(S.shop&&S.shop.lv)||1)));
@@ -21,11 +21,10 @@ function tbl(L,i){const t=LAY.lv[L].tables;return t[i]||t[0]}
 function tGeo(L,i){const t=tbl(L,i),im=IM["t"+L],p=persp(t[1]),iw=im&&im.width||300,ih=im&&im.height||250,s=LAY.tt[L].w*p/iw;return{x0:t[0]-iw*s/2,y0:t[1]-ih*s,s,p,t}}
 function seatPos(L,s){const g=tGeo(L,s>>1),f=LAY.tt[L].seats[s&1];return[g.x0+f[0]*g.s,g.y0+f[1]*g.s,g.p,!!f[2]]}
 function dishPos(L,s){const g=tGeo(L,s>>1),f=LAY.tt[L].dish[s&1];return[g.x0+f[0]*g.s,g.y0+f[1]*g.s,g.p]}
-const SITC={};
-function sitIm(k){if(SITC[k])return SITC[k];const im=IM["c"+k];if(!im||!im.width)return null;const w=im.width,h=Math.round(im.height*LAY.cf),c=document.createElement("canvas");c.width=w;c.height=h;
- const x=c.getContext("2d");x.drawImage(im,0,0,w,h,0,0,w,h);x.globalCompositeOperation="destination-out";const gr=x.createLinearGradient(0,h*.86,0,h);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,1)");x.fillStyle=gr;x.fillRect(0,0,w,h);return SITC[k]=c}
-function sitter(g,o,T){const im=IM["c"+(o.k||0)],c=sitIm(o.k||0);if(!im||!c)return;const H=LAY.chH*o.p,w=im.width*H/im.height,h=H*LAY.cf,by=Math.sin(T*2.4+(o.w||0))*1.5;
- g.save();g.translate(o.X,o.Y+H*.05+by);if(o.dir>0)g.scale(-1,1);g.drawImage(c,-w/2,-h,w,h);g.restore()}
+// 坐姿圖 s0–s9：身體朝右；臀部（hf）對準椅面座位點，座位在桌子右半邊就左右翻成朝左
+function seatFlip(L,s){const im=IM["t"+L],iw=im&&im.width||300;return LAY.tt[L].seats[s&1][0]>iw/2}
+function sitter(g,o,T){const k=o.k||0,im=IM["s"+k];if(!im||!im.width)return;const H=LAY.chH*LAY.sitH*o.p,w=im.width*H/im.height,hf=LAY.hf[k]||.65,by=Math.sin(T*2.4+(o.w||0))*1.5;
+ g.save();g.translate(o.X,o.Y+by);if(seatFlip(lv(),o.seat||0))g.scale(-1,1);g.drawImage(im,-w/2,-H*hf,w,H);g.restore()}
 function servePos(L,s){const t=tbl(L,s>>1),p=persp(t[1]),w=LAY.tt[L].w*p;return[t[0]+(s&1?.42:-.42)*w,t[1]+18]}
 // ---- 店員 ----
 const girl={x:0,y:0,st:"idle",dir:1,L:"",job:null,t:0},boy={wave:0};
