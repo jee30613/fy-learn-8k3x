@@ -178,6 +178,7 @@ const GUESTS=[
   {ask:'中秋節要一起賞月吟詩，穿哪一套古代的衣服都可以喔！',need:ANCIENT,label:'古代的衣服（漢、唐、宋、明都可以）'},
   {ask:'天氣變冷了，我們去山上看雪吧！請穿暖和的大衣。',need:['coat']}]},
 ];
+const snd=n=>{if(window.AU)AU.sfx(n)};
 const G_N=3,G_THANKS=3,G_HEARTS=5,G_GIFT=8,PREVIEW=location.pathname.includes('/preview/');
 const ROUND=5;
 // 每位玩家各自一個衣櫥：村子用 ?p=玩家id 帶進來；直接開這頁就用村子目前選的玩家
@@ -223,7 +224,7 @@ $('grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const id=c.
 new Image().src='img/tailor.webp';
 let sewing=false;
 function granny(h){return '<div class="gm"><img class="tl" src="img/tailor.webp" alt="裁縫奶奶"><div class="bub">'+h+'</div></div>'}
-function sew(t,it){sewing=true;
+function sew(t,it){sewing=true;snd('sew');
  const cl=[['#e8aab4',8,30],['#aabed2',80,42],['#f0d296',12,70],['#c8aad2',82,76]].map(([c,x,y],i)=>'<span class="cl" style="background:'+c+';left:'+x+'%;top:'+y+'%;animation-delay:'+(i*.25)+'s"></span>').join('');
  sheet('<div class="sew"><h2>裁縫奶奶縫製中…</h2>'+cl+'<img class="tl" src="img/tailor.webp" alt="裁縫奶奶"><div class="bar"><i></i></div></div>');
  setTimeout(()=>{sewing=false;close();render(true);
@@ -295,7 +296,7 @@ function pickGuest(g){const qr=S.qr||{},prim=ALL.filter(q=>g.kw.test(q.q)),unit=
 function startGuestQuiz(){const g=G(S.cust.id);Q={list:pickGuest(g),i:0,res:[],done:false,g:g.id};showQ()}
 function giftFor(){const h=HAIRS.filter(x=>!S.own.includes('h:'+x.id)).sort((a,b)=>b.cost-a.cost)[0];
  if(h){S.own.push('h:'+h.id);return '新髮型「'+h.name+'」'}S.fab+=G_GIFT;return '布料 🧵 +'+G_GIFT}
-function finishGuest(n){const g=G(Q.g),st=gs(g.id);S.fab+=G_THANKS;st.h++;st.r=S.cust.req+1;S.cust.done=true;
+function finishGuest(n){snd('bell');const g=G(Q.g),st=gs(g.id);S.fab+=G_THANKS;st.h++;st.r=S.cust.req+1;S.cust.done=true;
  let gift='';if(st.h===G_HEARTS)gift=giftFor();save();
  sheet('<div class="cpic happy" id="cp"><img src="img/cust-'+g.id+'.webp" alt=""></div><h2>'+g.thanks+'</h2><div class="q" style="text-align:center">答對 '+n+' 題：🧵 +'+n+'<br>客人謝禮：🧵 +'+G_THANKS+
   '<br>'+g.name+'的好感度 '+hearts(g.id)+(gift?'<br><b style="color:#4f7d6c">好感度集滿了！'+g.name+'送妳'+gift+'</b>':'')+'<br><span style="font-size:14px;color:var(--soft)">現在共有 🧵 '+S.fab+' 塊</span></div><div class="row"><button class="btn" data-a="cards">熟客名單</button><button class="btn p" data-a="close">回衣櫥</button></div>');
@@ -310,7 +311,7 @@ function showCards(){
 function dots(){return '<div class="dots">'+Q.list.map((_,i)=>'<span class="'+(Q.res[i]===true?'ok':Q.res[i]===false?'no':'')+(i===Q.i?' cur':'')+'"></span>').join('')+'</div>'}
 function showQ(){const q=Q.list[Q.i];Q.order=shuffle([0,1,2,3]);
  sheet('<div class="qtop"><button class="qx" data-a="quit">✕ 先離開</button></div>'+dots()+'<div class="q">'+q.q+'</div>'+Q.order.map(k=>'<button class="opt" data-a="pick" data-i="'+k+'">'+q.o[k]+'</button>').join('')+'<div id="exw"></div>')}
-function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);S.total++;(S.qr=S.qr||{})[q.q]=ok?1:0;
+function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);snd(ok?'ok':'no');S.total++;(S.qr=S.qr||{})[q.q]=ok?1:0;
  document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('ok');else if(i===k)b.classList.add('no');b.disabled=true});
  if(ok){S.right++;S.fab++;floatAt(btn,'+1 🧵')}
  save();$('fab').textContent='🧵 '+S.fab;$('fab').classList.remove('bump');void $('fab').offsetWidth;$('fab').classList.add('bump');
@@ -320,7 +321,7 @@ function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a
 function floatAt(el,t){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='float';f.textContent=t;f.style.left=(r.right-80)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
 function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
  if(Q.g){const n=Q.res.filter(x=>x).length;finishGuest(n);Q=null;$('fab').textContent='🧵 '+S.fab;return}
- const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.fab+=2;save()}
+ const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.fab+=2;save()}snd(all?'harvest':'coin');
  sheet('<h2>'+(all?'全對！太厲害了 🎉':'這一輪完成了！')+'</h2>'+dots()+'<div class="q" style="text-align:center">答對 '+n+' / '+Q.list.length+' 題<br>得到 🧵 '+(n+(all?2:0))+' 塊布料'+(all?'（含全對獎勵 2 塊）':'')+'<br><span style="font-size:14px;color:var(--soft)">現在共有 🧵 '+S.fab+' 塊</span></div><div class="row"><button class="btn" data-a="close">去衣櫥換裝</button><button class="btn p" data-a="quiz">再答一輪</button></div>');
  Q=null;$('fab').textContent='🧵 '+S.fab}
 if(PNAME)$('who').textContent=PNAME+' 的衣櫥';

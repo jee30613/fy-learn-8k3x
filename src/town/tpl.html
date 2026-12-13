@@ -161,6 +161,7 @@ const HOUSES=[
  {l:'chi4l12',n:'十二',id:'music',house:'音樂廳',res:'蟋蟀指揮家',pos:{l:66.25,t:38.22,w:16.56},cost:{w:6,b:6,t:4,g:4,s:2},
   ask:'音樂廳要多擺幾排座位！',give:'w'},
 ];
+const snd=n=>{if(window.AU)AU.sfx(n)};
 const ROUND=10,REQ_N=5,REQ_AMT=3,LIT=2,PREVIEW=location.pathname.includes('/preview/');
 const UNIT=id=>BANK.find(u=>u.id===id);
 const HZ=h=>[...new Set(UNIT(h.l).qs.map(q=>q.z).filter(Boolean))];
@@ -211,7 +212,7 @@ function renderReq(){const r=reqToday(),h=HOF(r.l),here=S.built[h.l];
 $('req').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=S.req,h=HOF(r.l),a=b.dataset.r;
  if(a==='on'){r.on=true;save();startQuiz(r.l)}
  else if(a==='go')startQuiz(r.l);
- else if(a==='claim'&&!r.claimed&&r.got>=REQ_N){r.claimed=true;S.m[h.give]+=REQ_AMT;save();render();bump(h.give);
+ else if(a==='claim'&&!r.claimed&&r.got>=REQ_N){r.claimed=true;S.m[h.give]+=REQ_AMT;save();render();bump(h.give);snd('bell');
   sheet('<div style="display:flex;justify-content:center">'+por(h)+'</div><h2>'+h.res+'：謝謝你！</h2><div class="res">得到 <span class="got">'+ico(h.give)+MN[h.give]+' +'+REQ_AMT+'</span></div><div class="r2"><button class="bt y" data-a="close">好</button></div>')}};
 // ===== 答題 =====
 let Q=null;
@@ -234,18 +235,18 @@ function showQ(){const q=Q.list[Q.i];Q.order=shuffle(q.o.map((_,i)=>i));
 function drop(){const need={w:1,b:1,t:1,g:1};
  HOUSES.filter(h=>!S.built[h.l]).forEach(h=>{for(const m in need)need[m]+=Math.max(0,h.cost[m]-S.m[m])});
  let r=Math.random()*Object.values(need).reduce((a,b)=>a+b,0);for(const m in need){r-=need[m];if(r<0)return m}return 'w'}
-function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);S.total++;S.qr[q.q]=ok?1:0;
+function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);snd(ok?'ok':'no');S.total++;S.qr[q.q]=ok?1:0;
  document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('ok');else if(i===k)b.classList.add('no');b.disabled=true});
  let extra='',m=null;
  if(ok){S.right++;m=drop();S.m[m]++;Q.gain[m]++;floatAt(btn,'+1 '+MN[m]);
-  if(q.z){const was=lit(q.z);S.zc[q.z]=(S.zc[q.z]||0)+1;if(!was&&lit(q.z)){Q.lit.push(q.z);extra='<br>✨ 生字「'+q.z+'」亮起來了！'}}
+  if(q.z){const was=lit(q.z);S.zc[q.z]=(S.zc[q.z]||0)+1;if(!was&&lit(q.z)){Q.lit.push(q.z);setTimeout(()=>snd('coin'),280);extra='<br>✨ 生字「'+q.z+'」亮起來了！'}}
   const r=S.req;if(r&&r.on&&!r.claimed&&r.l===q.u)r.got++}
  save();render();if(m)bump(m);
  $('exw').innerHTML='<div class="ex"><b>'+(ok?'答對了！':'正確答案是：'+q.o[q.a])+'</b><br>'+q.ex+extra+'</div><div class="r2"><button class="bt y" data-a="next">'+(Q.i+1<Q.list.length?'下一題 →':'看結果')+'</button></div>';
  document.querySelector('.dots').outerHTML=dots();
  setTimeout(()=>{const x=$('exw');if(x)x.scrollIntoView({behavior:'smooth',block:'end'})},50)}
 function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
- const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.m.s++;Q.gain.s++}
+ const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.m.s++;Q.gain.s++}snd(all?'harvest':'coin');
  // 生字全亮的課：卡片變金卡，房子蓋好的話變夜景版
  const newGold=HOUSES.filter(h=>!S.gold[h.l]&&isGold(h));newGold.forEach(h=>S.gold[h.l]=1);save();render();
  const g=MATS.filter(([m])=>Q.gain[m]).map(([m,nm])=>'<span class="got">'+ico(m)+nm+' +'+Q.gain[m]+'</span>').join(' ')||'這次沒有拿到材料，看看解釋再試一次！';
@@ -264,11 +265,11 @@ function showBuild(){
    (b?'✓ 蓋好了，'+h.res+'住在這裡'+(isGold(h)?'（夜景版 ✨）':''):costHTML(h))+'</div>'+
    (b?'':'<button class="bt '+(canBuild(h)?'y':'')+'" data-a="mk" data-h="'+h.id+'"'+(canBuild(h)?'':' disabled')+'>蓋！</button>')+'</div>'}).join('')+
   '<div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt g" data-a="pick">去答題</button></div>')}
-function build(h){if(S.built[h.l]||!canBuild(h))return;for(const m in h.cost)S.m[m]-=h.cost[m];S.built[h.l]=today();save();close();render(h.id);
+function build(h){if(S.built[h.l]||!canBuild(h))return;for(const m in h.cost)S.m[m]-=h.cost[m];S.built[h.l]=today();save();close();render(h.id);snd('build');
  setTimeout(()=>{sheet('<h2>'+h.house+'蓋好了！</h2><div style="position:relative" id="sp"><img class="big-h" src="img/h-'+h.id+'.webp" alt=""></div>'+
   '<div style="display:flex;gap:10px;align-items:center;justify-content:center">'+por(h)+'<div style="font-size:17px;line-height:1.6"><b>'+h.res+'</b>搬進來了！<br><span style="font-size:14px;color:var(--sub)">已經收進圖鑑</span></div></div>'+
   '<div class="mini">第'+h.n+'課的生字每個答對 '+LIT+' 次就會亮，全部亮起來，'+h.house+'會變成夜景版</div><div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt y" data-a="book" data-h="'+h.id+'">看圖鑑</button></div>');
-  sparkleIn($('sp'))},700)}
+  sparkleIn($('sp'));snd('level')},700)}
 function sparkleIn(el){if(!el)return;for(let i=0;i<6;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✨','⭐','✨','🎉','✨','⭐'][i];
  s.style.left=(15+Math.random()*70)+'%';s.style.top=(Math.random()*70)+'%';s.style.animationDelay=(i*.1)+'s';el.appendChild(s);setTimeout(()=>s.remove(),1500)}}
 // ===== 圖鑑：建築／居民／生字卡 =====

@@ -161,6 +161,7 @@ const HOUSES=[
  {l:'chi4l12',n:'十二',id:'music',house:'音樂廳',res:'蟋蟀指揮家',pos:{l:66.25,t:38.22,w:16.56},cost:{w:6,b:6,t:4,g:4,s:2},
   ask:'音樂廳要多擺幾排座位！',give:'w'},
 ];
+const snd=n=>{if(window.AU)AU.sfx(n)};
 const ROUND=10,REQ_N=5,REQ_AMT=3,LIT=2,PREVIEW=location.pathname.includes('/preview/');
 const UNIT=id=>BANK.find(u=>u.id===id);
 const HZ=h=>[...new Set(UNIT(h.l).qs.map(q=>q.z).filter(Boolean))];
@@ -211,7 +212,7 @@ function renderReq(){const r=reqToday(),h=HOF(r.l),here=S.built[h.l];
 $('req').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=S.req,h=HOF(r.l),a=b.dataset.r;
  if(a==='on'){r.on=true;save();startQuiz(r.l)}
  else if(a==='go')startQuiz(r.l);
- else if(a==='claim'&&!r.claimed&&r.got>=REQ_N){r.claimed=true;S.m[h.give]+=REQ_AMT;save();render();bump(h.give);
+ else if(a==='claim'&&!r.claimed&&r.got>=REQ_N){r.claimed=true;S.m[h.give]+=REQ_AMT;save();render();bump(h.give);snd('bell');
   sheet('<div style="display:flex;justify-content:center">'+por(h)+'</div><h2>'+h.res+'：謝謝你！</h2><div class="res">得到 <span class="got">'+ico(h.give)+MN[h.give]+' +'+REQ_AMT+'</span></div><div class="r2"><button class="bt y" data-a="close">好</button></div>')}};
 // ===== 答題 =====
 let Q=null;
@@ -234,18 +235,18 @@ function showQ(){const q=Q.list[Q.i];Q.order=shuffle(q.o.map((_,i)=>i));
 function drop(){const need={w:1,b:1,t:1,g:1};
  HOUSES.filter(h=>!S.built[h.l]).forEach(h=>{for(const m in need)need[m]+=Math.max(0,h.cost[m]-S.m[m])});
  let r=Math.random()*Object.values(need).reduce((a,b)=>a+b,0);for(const m in need){r-=need[m];if(r<0)return m}return 'w'}
-function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);S.total++;S.qr[q.q]=ok?1:0;
+function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);snd(ok?'ok':'no');S.total++;S.qr[q.q]=ok?1:0;
  document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('ok');else if(i===k)b.classList.add('no');b.disabled=true});
  let extra='',m=null;
  if(ok){S.right++;m=drop();S.m[m]++;Q.gain[m]++;floatAt(btn,'+1 '+MN[m]);
-  if(q.z){const was=lit(q.z);S.zc[q.z]=(S.zc[q.z]||0)+1;if(!was&&lit(q.z)){Q.lit.push(q.z);extra='<br>✨ 生字「'+q.z+'」亮起來了！'}}
+  if(q.z){const was=lit(q.z);S.zc[q.z]=(S.zc[q.z]||0)+1;if(!was&&lit(q.z)){Q.lit.push(q.z);setTimeout(()=>snd('coin'),280);extra='<br>✨ 生字「'+q.z+'」亮起來了！'}}
   const r=S.req;if(r&&r.on&&!r.claimed&&r.l===q.u)r.got++}
  save();render();if(m)bump(m);
  $('exw').innerHTML='<div class="ex"><b>'+(ok?'答對了！':'正確答案是：'+q.o[q.a])+'</b><br>'+q.ex+extra+'</div><div class="r2"><button class="bt y" data-a="next">'+(Q.i+1<Q.list.length?'下一題 →':'看結果')+'</button></div>';
  document.querySelector('.dots').outerHTML=dots();
  setTimeout(()=>{const x=$('exw');if(x)x.scrollIntoView({behavior:'smooth',block:'end'})},50)}
 function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
- const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.m.s++;Q.gain.s++}
+ const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.m.s++;Q.gain.s++}snd(all?'harvest':'coin');
  // 生字全亮的課：卡片變金卡，房子蓋好的話變夜景版
  const newGold=HOUSES.filter(h=>!S.gold[h.l]&&isGold(h));newGold.forEach(h=>S.gold[h.l]=1);save();render();
  const g=MATS.filter(([m])=>Q.gain[m]).map(([m,nm])=>'<span class="got">'+ico(m)+nm+' +'+Q.gain[m]+'</span>').join(' ')||'這次沒有拿到材料，看看解釋再試一次！';
@@ -264,11 +265,11 @@ function showBuild(){
    (b?'✓ 蓋好了，'+h.res+'住在這裡'+(isGold(h)?'（夜景版 ✨）':''):costHTML(h))+'</div>'+
    (b?'':'<button class="bt '+(canBuild(h)?'y':'')+'" data-a="mk" data-h="'+h.id+'"'+(canBuild(h)?'':' disabled')+'>蓋！</button>')+'</div>'}).join('')+
   '<div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt g" data-a="pick">去答題</button></div>')}
-function build(h){if(S.built[h.l]||!canBuild(h))return;for(const m in h.cost)S.m[m]-=h.cost[m];S.built[h.l]=today();save();close();render(h.id);
+function build(h){if(S.built[h.l]||!canBuild(h))return;for(const m in h.cost)S.m[m]-=h.cost[m];S.built[h.l]=today();save();close();render(h.id);snd('build');
  setTimeout(()=>{sheet('<h2>'+h.house+'蓋好了！</h2><div style="position:relative" id="sp"><img class="big-h" src="img/h-'+h.id+'.webp" alt=""></div>'+
   '<div style="display:flex;gap:10px;align-items:center;justify-content:center">'+por(h)+'<div style="font-size:17px;line-height:1.6"><b>'+h.res+'</b>搬進來了！<br><span style="font-size:14px;color:var(--sub)">已經收進圖鑑</span></div></div>'+
   '<div class="mini">第'+h.n+'課的生字每個答對 '+LIT+' 次就會亮，全部亮起來，'+h.house+'會變成夜景版</div><div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt y" data-a="book" data-h="'+h.id+'">看圖鑑</button></div>');
-  sparkleIn($('sp'))},700)}
+  sparkleIn($('sp'));snd('level')},700)}
 function sparkleIn(el){if(!el)return;for(let i=0;i<6;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✨','⭐','✨','🎉','✨','⭐'][i];
  s.style.left=(15+Math.random()*70)+'%';s.style.top=(Math.random()*70)+'%';s.style.animationDelay=(i*.1)+'s';el.appendChild(s);setTimeout(()=>s.remove(),1500)}}
 // ===== 圖鑑：建築／居民／生字卡 =====
@@ -310,6 +311,51 @@ if(PREVIEW){$('test').style.display='flex';
  $('t3').onclick=()=>{HOUSES.forEach(h=>HZ(h).forEach(z=>S.zc[z]=Math.max(S.zc[z]||0,LIT)));HOUSES.forEach(h=>S.gold[h.l]=1);save();render()}}
 if(PNAME){$('who').textContent=PNAME+'的小鎮';$('av').textContent=PNAME[0]}
 render();
+</script>
+<script>
+// 小遊戲頁（衣櫥、國語小鎮）共用的音效和音樂：跟村子同一個開關（mf_audio：0 靜音、1 只有音效、2 音效加音樂）
+var AU={ctx:null,mg:null,st:(()=>{try{const r=JSON.parse(localStorage.getItem("mf_audio"));if(r&&typeof r.m==="number")return r}catch(e){}return{m:1}})(),theme:"",timer:null,step:0,next:0,
+ icon(){return this.st.m===0?"🔇":this.st.m===1?"🔉":"🔊"},
+ init(){if(this.ctx)return true;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;this.ctx=new C();this.mg=this.ctx.createGain();this.mg.gain.value=.5;this.mg.connect(this.ctx.destination);return true}catch(e){return false}},
+ unlock(){if(!this.init())return;try{if(this.ctx.state!=="running")this.ctx.resume()}catch(e){}},
+ save(){try{localStorage.setItem("mf_audio",JSON.stringify(this.st))}catch(e){}},
+ cycle(){this.unlock();this.st.m=(this.st.m+1)%3;this.save();this.btn();if(this.st.m>=1)this.sfx("tap");this.sync()},
+ btn(){const b=document.getElementById("aubtn");if(b)b.textContent=this.icon()},
+ f(m){return 440*Math.pow(2,(m-69)/12)},
+ tone(fr,t,d,type,v,to){if(!this.ctx||!this.mg)return;const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type||"square";o.frequency.setValueAtTime(fr,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.mg);o.start(t);o.stop(t+d+.05)},
+ sfx(n){if(this.st.m<1||!this.init()||this.ctx.state!=="running")return;const t=this.ctx.currentTime+.01,m=this.f.bind(this);
+  if(n==="ok"){this.tone(m(76),t,.12,"square",.16);this.tone(m(83),t+.1,.22,"square",.16)}
+  else if(n==="no"){this.tone(150,t,.28,"sawtooth",.14,80)}
+  else if(n==="tap"){this.tone(m(84),t,.05,"triangle",.07)}
+  else if(n==="coin"){this.tone(m(83),t,.08,"square",.12);this.tone(m(88),t+.07,.25,"square",.12)}
+  else if(n==="harvest"){[72,76,79,84].forEach((x,i)=>this.tone(m(x),t+i*.09,.18,"square",.13))}
+  else if(n==="bell"){this.tone(m(88),t,.5,"sine",.18);this.tone(m(95),t+.12,.6,"sine",.12)}
+  else if(n==="sew"){[0,1,2,3,4,5].forEach(i=>this.tone(m(i%2?79:84),t+i*.07,.06,"triangle",.09))}
+  else if(n==="build"){[0,1,2].forEach(i=>this.tone(110,t+i*.16,.09,"square",.12,70))}
+  else if(n==="level"){[72,76,79,84,79,84,88].forEach((x,i)=>this.tone(m(x),t+i*.12,i===6?.5:.14,"square",.13))}},
+ TH:{
+  // 國語小鎮：輕快的海邊小調
+  town:{bpm:104,mel:[72,0,76,79,81,0,79,0, 77,0,76,74,76,0,0,0, 74,0,77,81,84,0,81,0, 79,0,77,74,72,0,0,0],bass:[48,0,55,0,52,0,55,0, 41,0,48,0,45,0,48,0, 43,0,50,0,47,0,50,0, 48,0,43,0,48,0,0,0],mt:"triangle",mv:.08,bt:"sine",bv:.07,md:.32,bd:.4},
+  // 古今衣櫥：溫柔的五聲音階小曲，有古風的感覺
+  wardrobe:{bpm:76,mel:[74,0,0,76,78,0,81,0, 83,0,81,0,78,0,0,0, 76,0,0,78,81,0,78,76, 74,0,0,0,0,0,0,0],bass:[50,0,57,0,62,0,57,0, 47,0,54,0,59,0,54,0, 43,0,50,0,55,0,50,0, 45,0,52,0,57,0,52,0],mt:"triangle",mv:.08,bt:"sine",bv:.06,md:.6,bd:.45},
+  // 答題時：和村子一樣的安靜讀書曲
+  study:{bpm:80,mel:[77,0,0,0,81,0,79,0, 76,0,0,0,79,0,76,0, 74,0,0,0,77,0,74,0, 72,0,76,0,79,0,0,0],bass:[41,48,52,57,41,48,52,57, 40,47,52,55,40,47,52,55, 38,45,50,53,38,45,50,53, 36,43,48,52,36,43,48,52],mt:"sine",mv:.09,bt:"triangle",bv:.05,md:.6,bd:.35}},
+ home:"town",
+ want(){return(typeof Q!=="undefined"&&Q)?"study":this.home},
+ sync(){const on=this.st.m>=2&&this.ctx&&this.ctx.state==="running"&&!document.hidden,th=this.want();
+  if(!on){if(this.timer){clearInterval(this.timer);this.timer=null}this.theme="";return}
+  if(this.theme!==th||!this.timer){this.theme=th;this.step=0;this.next=this.ctx.currentTime+.1;if(this.timer)clearInterval(this.timer);this.timer=setInterval(()=>this.sched(),100)}},
+ sched(){const T=this.TH[this.theme];if(!T||!this.ctx)return;const dur=60/T.bpm/2;
+  while(this.next<this.ctx.currentTime+.35){const i=this.step%T.mel.length,t=this.next;
+   if(T.mel[i])this.tone(this.f(T.mel[i]),t,T.md,T.mt,T.mv);if(T.bass[i])this.tone(this.f(T.bass[i]),t,T.bd,T.bt,T.bv);
+   this.step++;this.next+=dur}},
+ mount(){if(document.getElementById("aubtn"))return;const b=document.createElement("button");b.id="aubtn";b.textContent=this.icon();b.setAttribute("aria-label","音效與音樂");b.onclick=e=>{e.stopPropagation();AU.cycle()};document.body.appendChild(b)}
+};
+(function(){const st=document.createElement("style");st.textContent="#aubtn{position:fixed;right:10px;bottom:12px;width:42px;height:42px;border-radius:50%;border:3px solid #3a2a1a;background:rgba(255,247,228,.95);font-size:19px;line-height:1;padding:0;z-index:999;cursor:pointer;box-shadow:2px 2px 0 rgba(0,0,0,.25)}";document.head.appendChild(st)})();
+document.addEventListener("pointerdown",e=>{AU.unlock();AU.sync();if(AU.st.m>=1&&e.target.closest&&e.target.closest("button")&&e.target.id!=="aubtn")AU.sfx("tap")},true);
+document.addEventListener("visibilitychange",()=>AU.sync());
+AU.mount();setInterval(()=>AU.sync(),700);
+AU.home="town";
 </script>
 </body>
 </html>
