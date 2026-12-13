@@ -21,7 +21,7 @@ h1 small{display:block;font-size:11px;letter-spacing:1px;color:var(--soft);font-
 .fab.bump{animation:bump .5s}
 @keyframes bump{40%{transform:scale(1.25)}}
 main{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin:0 auto;padding:0 12px calc(env(safe-area-inset-bottom) + 12px)}
-.stage{position:relative;border-radius:26px;overflow:hidden;margin-top:4px;height:min(54vh,520px);
+.stage{position:relative;border-radius:26px;overflow:hidden;margin-top:8px;height:min(46vh,500px);
  background:radial-gradient(ellipse at 50% 100%,#f3d9cf 0,transparent 60%),repeating-linear-gradient(90deg,#fdf1ea 0 26px,#fbeae3 26px 52px);
  box-shadow:inset 0 0 0 6px #fff9,0 6px 18px #d9b3b333}
 .stage:before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:linear-gradient(#e6c3b2,#f2dccf);box-shadow:0 3px 0 #d9b29f}
@@ -70,6 +70,28 @@ main{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin
 .float{position:fixed;font-weight:700;color:#d98393;font-size:22px;pointer-events:none;animation:flt 1s ease-out forwards;z-index:20}
 @keyframes flt{to{transform:translateY(-60px);opacity:0}}
 .mini{font-size:12px;color:var(--soft);text-align:center;margin-top:10px}
+/* 客人 */
+.guest{display:flex;align-items:flex-end;gap:8px;background:#fff6ec;border:2px solid #f0d6be;border-radius:22px;padding:8px 10px 10px;margin-top:6px}
+.guest .pic{width:74px;height:110px;flex:none;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.guest .pic img,.cpic img{max-width:100%;max-height:100%;object-fit:contain}
+.guest .say{flex:1;min-width:0}
+.guest .nm{font-size:12px;color:var(--soft)}
+.guest .bub{background:#fff;border-radius:16px;padding:8px 10px;font-size:14px;line-height:1.5;margin:3px 0 7px}
+.guest .bub em{font-style:normal;display:inline-block;background:var(--sage2);color:#4f7d6c;border-radius:8px;padding:0 6px;font-size:12px}
+.guest .acts{display:flex;gap:6px}
+.guest .acts button{flex:1;border:0;border-radius:14px;padding:8px 6px;font-size:14px;font-weight:700;font-family:inherit;background:#fff;color:var(--ink);box-shadow:0 2px 6px #0001}
+.guest .acts button.p{background:var(--rose);color:#fff}
+.cpic{position:relative;height:170px;display:flex;justify-content:center;align-items:flex-end;margin:4px 0 8px}
+.happy img{animation:hop .6s ease-out 2}
+@keyframes hop{30%{transform:translateY(-14%) scale(1.04)}60%{transform:translateY(0)}80%{transform:translateY(-4%)}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ccard{background:#fff;border-radius:18px;border:3px solid var(--rose2);padding:8px;text-align:center;font-size:12px;color:var(--soft);line-height:1.5}
+.ccard .ci{height:96px;display:flex;justify-content:center;align-items:flex-end}
+.ccard .ci img{max-height:100%;max-width:100%}
+.ccard b{display:block;font-size:16px;color:var(--ink)}
+.ccard.off{background:#f7f0ee;border-color:#ece0e0}
+.ccard.off img{filter:brightness(0);opacity:.15}
+.ccard.off b{color:var(--soft)}
 </style>
 </head>
 <body>
@@ -79,6 +101,7 @@ main{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin
  <div class="fab" id="fab">🧵 0</div>
 </header>
 <main>
+ <div class="guest" id="guest"></div>
  <div class="stage" id="stage">
   <div class="tag" id="tag"></div>
   <div class="shadow"></div>
@@ -107,6 +130,18 @@ const HAIRS=[
  {id:'long-curly',name:'長捲髮',cost:4},
 ];
 const BANK=/*BANK*/[];
+// ===== 客人：每天來一位，只找她已經有的衣服。題目用關鍵字從題庫挑 =====
+const GUESTS=[
+ {id:'firefly',name:'螢火蟲',from:'楊喚〈夏夜〉',o:'summer',topic:'夏夜・童詩',kw:/夏夜|楊喚|童詩|火輪子/,
+  ask:'夏天的晚上，我要提著燈籠去散步。請穿涼快的夏天衣服陪我！',ok:'好涼快！走之前，先考妳幾題〈夏夜〉。',thanks:'謝謝妳陪我散步！'},
+ {id:'shezhang',name:'校刊社社長',from:'學校校刊社',o:'uniform',topic:'標點符號・查字典',kw:/標點|頓號|刪節號|引號|分號|查字典|查什麼/,
+  ask:'校刊要拍「國中生的一天」，請穿學生制服來當模特兒！',ok:'就是這套！拍照前先考妳幾題標點符號。',thanks:'謝謝妳幫校刊拍照！'},
+ {id:'zhuxi',name:'朱熹',from:'宋朝',o:'song',topic:'論語',kw:/論語|孔子|仲尼|四書|語錄|舉一反三|患得患失|循循善誘|教師節|知之/,
+  ask:'我在書院講《論語》，請穿宋朝的衣服來聽課！',ok:'穿得真端莊！先考妳幾題《論語》。',thanks:'學而時習之，妳學得真好！'},
+ {id:'libai',name:'李白',from:'唐朝',o:'tang',topic:'朋友相交・唐詩',kw:/朋友相交|益者三友|汪倫|黃鶴樓|君子之交/,
+  ask:'今天在黃鶴樓辦送別會，送我的好朋友孟浩然。請穿唐朝的衣服來參加！',ok:'就是這件！先考妳幾題朋友和唐詩。',thanks:'謝謝妳來送別會！'},
+];
+const G_N=3,G_THANKS=3,PREVIEW=location.pathname.includes('/preview/');
 const ROUND=5;
 // 每位玩家各自一個衣櫥：村子用 ?p=玩家id 帶進來；直接開這頁就用村子目前選的玩家
 let PID=new URLSearchParams(location.search).get('p')||'',PNAME='';
@@ -151,6 +186,8 @@ $('veil').onclick=e=>{if(e.target.id==='veil'&&!Q)close();const b=e.target.close
  else if(a==='buy'){const k=b.dataset.k,[t,id]=k.split(':'),it=(t==='o'?OUTFITS:HAIRS).find(x=>x.id===id);
   if(S.fab>=it.cost&&!S.own.includes(k)){S.fab-=it.cost;S.own.push(k);if(t==='o')S.o=id;else S.h=id;save()}close();render(true)}
  else if(a==='quiz')startQuiz();
+ else if(a==='gquiz')startGuestQuiz();
+ else if(a==='cards')showCards();
  else if(a==='pick')answer(+b.dataset.i,b);
  else if(a==='next')nextQ()};
 $('tO').onclick=()=>{tab='o';$('tO').classList.add('on');$('tH').classList.remove('on');render()};
@@ -160,11 +197,45 @@ let Q=null;
 const ALL=BANK.flatMap(u=>u.qs);
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 // 出題：先拿上次答錯的（最多 2 題），再拿沒做過的，最後才是答對過的
-function pickRound(){const qr=S.qr||{},f=r=>shuffle(ALL.filter(q=>qr[q.q]===r));
- const wrong=f(0),fresh=shuffle(ALL.filter(q=>!(q.q in qr))),right=f(1);
- return shuffle([...wrong.slice(0,2),...fresh,...wrong.slice(2),...right].slice(0,ROUND))}
+function pickRound(pool=ALL,n=ROUND){const qr=S.qr||{},f=r=>shuffle(pool.filter(q=>qr[q.q]===r));
+ const wrong=f(0),fresh=shuffle(pool.filter(q=>!(q.q in qr))),right=f(1);
+ return shuffle([...wrong.slice(0,2),...fresh,...wrong.slice(2),...right].slice(0,n))}
 function startQuiz(){Q={list:pickRound(),i:0,res:[],done:false};showQ()}
 $('go').onclick=startQuiz;
+// ===== 客人回合 =====
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const G=id=>GUESTS.find(g=>g.id===id);
+const oname=id=>(OUTFITS.find(o=>o.id===id)||{}).name;
+const gpool=g=>ALL.filter(q=>g.kw.test(q.q));
+function guestToday(){S.cards=S.cards||[];
+ if(S.cust&&S.cust.day===today()&&G(S.cust.id))return S.cust;
+ const ok=GUESTS.filter(g=>S.own.includes('o:'+g.o)),fresh=ok.filter(g=>!S.cards.includes(g.id));
+ let pick=fresh[0];
+ if(!pick){const last=S.cust&&S.cust.id,alt=ok.filter(g=>g.id!==last);pick=(alt.length?alt:ok)[Math.random()*(alt.length||ok.length)|0]}
+ S.cust={day:today(),id:pick.id,done:false};save();return S.cust}
+function renderGuest(){const c=guestToday(),g=G(c.id),n=(S.cards||[]).length;
+ $('guest').innerHTML='<div class="pic"><img src="img/cust-'+g.id+'.webp" alt="'+g.name+'"></div><div class="say"><div class="nm">今天的客人・'+g.name+'（'+g.from+'）</div>'+
+  (c.done?'<div class="bub">'+g.thanks+' 明天會有新的客人喔。</div>'
+         :'<div class="bub">'+g.ask+'<br><em>要穿：'+oname(g.o)+'</em></div>')+
+  '<div class="acts">'+(c.done?(PREVIEW?'<button data-g="next">下一位（試玩用）</button>':''):'<button class="p" data-g="show">換好了，給客人看</button>')+
+  '<button data-g="cards">感謝卡 '+n+'/'+GUESTS.length+'</button></div></div>'}
+$('guest').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g,c=S.cust,g=G(c.id);
+ if(a==='cards')return showCards();
+ if(a==='next'){S.cust={day:'',id:c.id};guestToday();S.cust.day=today();save();return renderGuest()}
+ if(S.o!==g.o)return sheet('<div class="cpic"><img src="img/cust-'+g.id+'.webp" alt=""></div><h2>這件是「'+oname(S.o)+'」耶</h2><div class="q" style="text-align:center">'+g.name+'想要的是「'+oname(g.o)+'」，再找找看！</div><div class="row"><button class="btn p" data-a="close">好，我去換</button></div>');
+ sheet('<div class="cpic happy" id="cp"><img src="img/cust-'+g.id+'.webp" alt=""></div><h2>'+g.ok+'</h2><div class="mini" style="font-size:14px">共 '+G_N+' 題，答對一題 🧵 +1，答完還有謝禮 🧵 +'+G_THANKS+'</div><div class="row"><button class="btn p" data-a="gquiz">開始回答</button></div>');
+ sparkleIn($('cp'))};
+function sparkleIn(el){for(let i=0;i<5;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✨','⭐','✨','💛','✨'][i];
+ s.style.left=(15+Math.random()*70)+'%';s.style.top=(Math.random()*60)+'%';s.style.animationDelay=(i*.1)+'s';el.appendChild(s);setTimeout(()=>s.remove(),1400)}}
+function startGuestQuiz(){const g=G(S.cust.id);Q={list:pickRound(gpool(g),G_N),i:0,res:[],done:false,g:g.id};showQ()}
+function finishGuest(n){const g=G(Q.g),first=!(S.cards||[]).includes(g.id);S.fab+=G_THANKS;if(first)S.cards.push(g.id);S.cust.done=true;save();
+ sheet('<div class="cpic happy" id="cp"><img src="img/cust-'+g.id+'.webp" alt=""></div><h2>'+g.thanks+'</h2><div class="q" style="text-align:center">答對 '+n+' 題：🧵 +'+n+'<br>客人謝禮：🧵 +'+G_THANKS+(first?'<br><b style="color:#4f7d6c">得到「'+g.name+'的感謝卡」</b>':'')+'<br><span style="font-size:14px;color:var(--soft)">現在共有 🧵 '+S.fab+' 塊</span></div><div class="row"><button class="btn" data-a="cards">看感謝卡</button><button class="btn p" data-a="close">回衣櫥</button></div>');
+ sparkleIn($('cp'));renderGuest()}
+function showCards(){const have=S.cards||[];
+ sheet('<h2>感謝卡 '+have.length+' / '+GUESTS.length+'</h2><div class="cards">'+GUESTS.map(g=>{const on=have.includes(g.id),own=S.own.includes('o:'+g.o);
+  return '<div class="ccard'+(on?'':' off')+'"><div class="ci"><img src="img/cust-'+g.id+'-still.webp" alt=""></div><b>'+(on?g.name:'？？？')+'</b>'+
+   (on?'要穿：'+oname(g.o)+'<br>題目：'+g.topic:own?'還沒來過，<br>之後會來喔':'做好「'+oname(g.o)+'」，<br>就會有新客人')+'</div>'}).join('')+
+  '</div><div class="mini">以後每多一套新衣服，就多一位客人</div><div class="row"><button class="btn p" data-a="close">好</button></div>')}
 function dots(){return '<div class="dots">'+Q.list.map((_,i)=>'<span class="'+(Q.res[i]===true?'ok':Q.res[i]===false?'no':'')+(i===Q.i?' cur':'')+'"></span>').join('')+'</div>'}
 function showQ(){const q=Q.list[Q.i];Q.order=shuffle([0,1,2,3]);
  sheet(dots()+'<div class="q">'+q.q+'</div>'+Q.order.map(k=>'<button class="opt" data-a="pick" data-i="'+k+'">'+q.o[k]+'</button>').join('')+'<div id="exw"></div>')}
@@ -177,11 +248,12 @@ function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a
  setTimeout(()=>{const x=$('exw');if(x)x.scrollIntoView({behavior:'smooth',block:'end'})},50)}
 function floatAt(el,t){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='float';f.textContent=t;f.style.left=(r.right-80)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
 function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
+ if(Q.g){const n=Q.res.filter(x=>x).length;finishGuest(n);Q=null;$('fab').textContent='🧵 '+S.fab;return}
  const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.fab+=2;save()}
  sheet('<h2>'+(all?'全對！太厲害了 🎉':'這一輪完成了！')+'</h2>'+dots()+'<div class="q" style="text-align:center">答對 '+n+' / '+Q.list.length+' 題<br>得到 🧵 '+(n+(all?2:0))+' 塊布料'+(all?'（含全對獎勵 2 塊）':'')+'<br><span style="font-size:14px;color:var(--soft)">現在共有 🧵 '+S.fab+' 塊</span></div><div class="row"><button class="btn" data-a="close">去衣櫥換裝</button><button class="btn p" data-a="quiz">再答一輪</button></div>');
  Q=null;$('fab').textContent='🧵 '+S.fab}
 if(PNAME)$('who').textContent=PNAME+' 的衣櫥';
-render();
+render();renderGuest();
 </script>
 </body>
 </html>
