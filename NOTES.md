@@ -106,7 +106,8 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 上正式版：CV2_LIVE=True，把 preview/cave 複製到根目錄 cave/，再 deploy。
 - 2026-12-13 自然題庫（sci4/sci7b/sci7bio 共 405 題）逐題看過：修正 4 題「錯誤選項其實也是對的」（臺灣板塊、三角洲、蝙蝠回聲、短路），5 題用詞（漏斗、水黽、油漬、恆定、恆溫動物）。
 
-## 新英文餐廳畫面 shop2（2026-12-13，只在試玩版）
+## 新英文餐廳畫面 shop2（2026-12-13 上正式版，SH2_LIVE=True，圖在 shop/img/ 和 preview/shop/img/）
+- 2026-12-13 正式上線：四間店（碼頭小攤／世界旅人餐廳／地中海海邊小館／豪華郵輪）、座位 4/6/8/10、每間店 4 樣擺飾 d1a–d4d（只在那一級出現和販售）、招牌寫英文店名、舊純裝飾下架並退金幣（refundOld）。遊戲選單封面 th_shop 用 LAY.thumbL 每級取景、客人坐滿。詳細見 /mnt/project-files/zhishi-cun/restaurant/接手說明.md。
 - 家長選「世界旅人餐廳」，用 Gemini 畫 9 張（原圖 /mnt/project-files/zhishi-cun/restaurant/raw/，切圖工具 restaurant/tools/cutshop.py，位置預排工具 restaurant/tools/mock.py）。
 - 程式 src/shop2.js，位置 src/shop2-layout.json（背景原圖 1200×900 座標：每級的門口、等候點、店員、桌子、裝飾）。圖在 <頁面>/shop/img/：bg1–4（碼頭小餐車、地中海咖啡館、旅人餐廳、豪華郵輪）、t1–4 各級桌椅、c0–9 十國客人、girl（姊姊端盤）、boy（弟弟招手）、9 件裝飾。
 - 玩法、題目、價錢、座位數都沒改：接手 Scene.customer/serve/resetCrowd/drawShop/th_shop，答對客人入座、姊姊端菜過去；答錯客人掉眼淚慢慢走；貴賓有皇冠和金光；等候客人頭上泡泡顯示想吃的菜。
