@@ -99,3 +99,8 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 2026-12-13 上線前檢查數學題：64 種題型各 3 級、每級 120 題，用程式重算答案（算式、最大公因數、最小公倍數、方程式、化簡、質數、互質、分數比大小、倍數判別等）和抽讀應用題，沒有錯。只改了代數化簡題的寫法：1x 寫成 x，負號統一用 −。
 - 試玩版用 python3 src/build.py && python3 src/mkpreview.py 產生。
 - 音樂音效：src/minaudio.js（衣櫥和小鎮的 build.py 都會嵌進去），跟村子同一個開關 mf_audio（🔇／🔉只有音效／🔊加音樂），右下角按鈕。
+
+## 新洞穴畫面（cave.js 的 cv2 段，2026-12-13）
+- 家長用 Gemini 畫 13 張（原圖 /mnt/project-files/zhishi-cun/cave/raw/，切圖工具 cave/tools/cutcave.py）。圖在 <頁面>/cave/img/：bg0–4 背景、m{關}-{0..5} 怪物（5 是 Boss，順序同 TH）、hero-girl/hero-boy、w0–4 劍、s0/s1 盾、h0/h1 頭盔、p0/p1 藥水。
+- build.py 的 CV2_LIVE=False：只在試玩版 /preview/ 用新畫面（1024×720 畫布、斬擊光弧、火花、震動、爪痕、Boss 光暈、勇者握劍）。玩法、題目、數值都沒改。
+- 上正式版：CV2_LIVE=True，把 preview/cave 複製到根目錄 cave/，再 deploy。
