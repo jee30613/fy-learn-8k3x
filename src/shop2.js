@@ -102,9 +102,9 @@ function scene(g,L,T,full){
  if(!full)for(let s=0;s<Math.min(n*2,4);s++){const p=seatPos(L,s);fake.push({X:p[0],Y:p[1],p:p[2],k:(s*3+1)%NC,st:"sit",seat:s,w:s,dir:s&1?-1:1,served:true,dish:{e:["🍔","🍰","🍜","🍕"][s]}})}
  g.drawImage(IM["bg"+L],0,0,1200,900);
  // 招牌：原本的吊掛木招牌，上面寫這間店的英文店名（LAY.name，| 換行）
- if(t.sign&&V.sign){const d=V.sign;items.push([0,()=>{const im=IM.sign;spr(g,"sign",d[0],d[1],d[2],false,Math.sin(T*1.2)*.02);if(!im||!im.width)return;
+ if(t.sign&&V.sign){const d=V.sign;items.push([0,()=>{const im=IM.sign;spr(g,"sign",d[0],d[1],d[2],!!d[3],Math.sin(T*1.2)*.02);if(!im||!im.width)return;
   const w=im.width*d[2],h=im.height*d[2],ln=String((LAY.name||{})[L]||"Welcome!").split("|"),lh=h*.17;g.save();g.fillStyle="#4a2a14";g.textAlign="center";g.textBaseline="middle";
-  ln.forEach((s2,i)=>{let z=Math.round(lh);do{g.font="900 "+z+"px 'Comic Sans MS','Chalkboard SE',sans-serif";z--}while(z>8&&g.measureText(s2).width>w*.62);g.fillText(s2,d[0]+w*.08,d[1]-h*.34+(i-(ln.length-1)/2)*lh*1.05)});g.restore()}])}
+  ln.forEach((s2,i)=>{let z=Math.round(lh);do{g.font="900 "+z+"px 'Comic Sans MS','Chalkboard SE',sans-serif";z--}while(z>8&&g.measureText(s2).width>w*.62);g.fillText(s2,d[0]+(d[3]?-1:1)*w*.08,d[1]-h*.34+(i-(ln.length-1)/2)*lh*1.05)});g.restore()}])}
  // 每間餐廳自己的 4 樣擺飾（LAY.lv[L].deco = {id:[x,底y,縮放,掛牆]}），只畫這一級、而且買過的
  const DC=V.deco||{};Object.keys(DC).forEach(id=>{if(!t[id])return;const d=DC[id],x=d[0],y=d[1],sc=d[2],im=IM[id];
   items.push([d[3]?0:y,()=>{if(!im||!im.width)return;const w=im.width*sc,h=im.height*sc;
