@@ -27,7 +27,7 @@ function seatPos(L,s){const c=chairPos(L,s),f=F.seat[L];return[c.x0+c.g.cw*(c.r?
 function dishPos(L,s){const g=tGeo(L,s>>1),f=F.dish[L][s&1];return[g.x0+g.tw*f[0],g.y0+g.th*f[1],g.p]}
 function chair(g,L,s){const c=chairPos(L,s),im=IM["H"+L];if(!im||!im.width)return;g.save();g.translate(c.x0+(c.r?c.g.cw:0),c.y0);if(c.r)g.scale(-1,1);g.drawImage(im,0,0,c.g.cw,c.g.ch);g.restore()}
 function sitter(g,o,T){const k=o.k||0,im=IM["p"+k];if(!im||!im.width)return;const sc=F.k*o.p,w=im.width*sc,h=im.height*sc,hp=F.hip[k]||[.32,.65],r=(o.seat||0)&1,by=Math.sin(T*2.4+(o.w||0))*1.2;
- g.save();g.translate(o.X,o.Y+by);if(r)g.scale(-1,1);g.drawImage(im,-w*hp[0],-h*hp[1],w,h);g.restore()}
+ g.save();g.translate(o.X,o.Y+by);if(!r)g.scale(-1,1);g.drawImage(im,-w*hp[0],-h*hp[1],w,h);g.restore()}
 function servePos(L,s){const g=tGeo(L,s>>1);return[g.t[0]+(s&1?.22:-.22)*g.tw,g.t[1]+16*g.p]}
 // ---- 店員 ----
 const girl={x:0,y:0,st:"idle",dir:1,L:"",job:null,t:0},boy={wave:0};
