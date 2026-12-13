@@ -73,7 +73,7 @@ for f in sorted(glob.glob(H+'/banks/sci*.json')):
         if ex:ex[0]['qs'].extend(u['qs'])
         else:SCI[u['grade']].append(u)
 # 新洞穴畫面（cave.js 裡的 cv2 段，家長 Gemini 圖在 <頁面>/cave/img/）：CV2_LIVE=False 只在試玩版出現
-CV2_LIVE=False
+CV2_LIVE=True  # 2026-12-13 家長說新洞穴上正式版
 CAVE=open(H+'/cave.js',encoding='utf8').read().replace('__SCIDATA__',json.dumps(SCI,ensure_ascii=False)).replace('__CV2LIVE__','true' if CV2_LIVE else 'false')
 SOC={4:[],7:[]}
 for f in sorted(glob.glob(H+'/banks/soc*.json')):
