@@ -97,3 +97,4 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 圖在 preview/farm/img/（媽媽用 Gemini 畫的 4 張背景、作物三階段、動物、設施；澆水動畫是她給的 GIF 轉成的長條圖 water-girl/water-boy）。原圖與工具在專案資料夾 zhishi-cun/farm/。
 - 開關：build.py 的 F2_LIVE=False 時只有 /preview/ 用新畫面，正式版仍是舊像素農場。上線時：F2_LIVE=True、把 preview/farm 複製成根目錄 farm/、照平常流程上線並備份。
 - 試玩版用 python3 src/build.py && python3 src/mkpreview.py 產生。
+- 音樂音效：src/minaudio.js（衣櫥和小鎮的 build.py 都會嵌進去），跟村子同一個開關 mf_audio（🔇／🔉只有音效／🔊加音樂），右下角按鈕。
