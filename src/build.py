@@ -87,7 +87,7 @@ k=UI.rindex('render();')
 F2_LIVE=True  # 2026-12-13 家長說新農場上正式版
 FARM2=open(H+'/farm2.js',encoding='utf8').read().replace('__F2LIVE__','true' if F2_LIVE else 'false').replace('__F2LAY__',open(H+'/farm2-layout.json',encoding='utf8').read())
 # ---- 新英文餐廳畫面（shop2.js，家長 Gemini 圖；SH2_LIVE=False 只在試玩版出現，圖在 preview/shop/img/）----
-SH2_LIVE=False
+SH2_LIVE=True
 SHOP2=open(H+'/shop2.js',encoding='utf8').read().replace('__SH2LIVE__','true' if SH2_LIVE else 'false').replace('__SH2LAY__',open(H+'/shop2-layout.json',encoding='utf8').read())
 UI=UI[:k]+CAVE+"\n"+FISH+"\n"+FARM2+"\n"+SHOP2+"\n"+UI[k:]
 UI=rep(UI,'{const H=112;if(cv&&cv.height!==H){','{const H=112;if(cv&&cv.height!==H&&!$("#stage").classList.contains("f2")&&!$("#stage").classList.contains("s2")){')

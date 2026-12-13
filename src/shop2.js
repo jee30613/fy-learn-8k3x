@@ -99,7 +99,7 @@ function curItem(){try{return typeof Q!=="undefined"&&Q&&Q.subj==="en"?Q.item:nu
 function curVip(){const it=curItem();return!!(it&&it.vip)}
 function scene(g,L,T,full){
  const V=LAY.lv[L],t=S.tech||{},items=[],n=SEATN[S.shop.lv-1]>>1,fake=[];
- if(!full)for(let s=0;s<Math.min(n*2,4);s++){const p=seatPos(L,s);fake.push({X:p[0],Y:p[1],p:p[2],k:(s*3+1)%NC,st:"sit",seat:s,w:s,dir:s&1?-1:1,served:true,dish:{e:["🍔","🍰","🍜","🍕"][s]}})}
+ if(!full)for(let s=0;s<n*2;s++){const p=seatPos(L,s);fake.push({X:p[0],Y:p[1],p:p[2],k:(s*3+1)%NC,st:"sit",seat:s,w:s,dir:s&1?-1:1,served:true,dish:{e:["🍔","🍰","🍜","🍕","🥗","🍣","🍦","🥛","🍝","🍩"][s%10]}})}
  g.drawImage(IM["bg"+L],0,0,1200,900);
  // 招牌：原本的吊掛木招牌，上面寫這間店的英文店名（LAY.name，| 換行）
  if(t.sign&&V.sign){const d=V.sign;items.push([0,()=>{const im=IM.sign;spr(g,"sign",d[0],d[1],d[2],!!d[3],Math.sin(T*1.2)*.02);if(!im||!im.width)return;
@@ -156,7 +156,7 @@ Scene.drawShop=function(){
 Scene.drawFarm=function(){off();lastT=0;return oF.apply(this,arguments)};
 Scene.drawHome=function(){off();lastT=0;return oH.apply(this,arguments)};
 Scene.th_shop=function(T){
- if(on()){load();if(ready){const c=ctx.canvas,w=480,h=216,TW=LAY.thumb;if(c.width!==w){c.width=w;c.height=h;c.style.imageRendering="auto"}
+ if(on()){load();if(ready){const c=ctx.canvas,w=480,h=216,TW=(LAY.thumbL||{})[lv()]||LAY.thumb;/* 遊戲選單封面：每一級各自取景，客人坐滿 */if(c.width!==w){c.width=w;c.height=h;c.style.imageRendering="auto"}
   const g=c.getContext("2d");g.imageSmoothingEnabled=true;g.setTransform(w/TW[2],0,0,h/TW[3],-TW[0]*w/TW[2],-TW[1]*h/TW[3]);scene(g,lv(),T,false);g.setTransform(1,0,0,1,0,0);return}}
  return oT.apply(this,arguments)};
 })();
