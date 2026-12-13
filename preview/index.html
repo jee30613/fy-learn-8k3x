@@ -1412,7 +1412,7 @@ function cvAccTxt(){try{const c=S.cave;return c&&c.runs?"已挑戰 "+c.runs+" �
 const DRESSUP_LIVE=false;
 function dsOn(){return DRESSUP_LIVE||location.pathname.indexOf("/preview/")>=0}
 function dsOpen(){return dsOn()&&grade()===7}
-function dsData(){try{return JSON.parse(localStorage.getItem("zc_dressup_v1_"+DB.cur))||null}catch(e){return null}}
+function dsData(){try{return JSON.parse(localStorage.getItem((location.pathname.indexOf("/preview/")>=0?"zc_dressup_v1_":"zc_dressup_live_")+DB.cur))||null}catch(e){return null}}
 function dsNew(){const d=dsData();return !d||!d.total}
 function dsAccTxt(){const d=dsData();return d&&d.total?"已練 "+d.total+" 題・正確率 "+Math.round(d.right/d.total*100)+"%":"還沒開始練習"}
 function dsGo(){location.href="dressup/?p="+encodeURIComponent(DB.cur||"")}

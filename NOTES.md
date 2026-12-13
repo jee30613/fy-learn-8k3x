@@ -65,7 +65,9 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 港口畫面與魚、垃圾都是程式畫的像素圖，沒有新增外部素材。
 - 2026-12-11 晚上線（弟弟）。12-12 試玩版加入姊姊 翰林 7上 第三次段考範圍（地理、歷史、公民各第 5、6 章）83 題：src/banks/soc7.json（soc7g5/g6/h5/h6/c5/c6）。章節依其他學校翰林版課程計畫，豐陽國中第 3 次段考 1/19、20。
 
-## 國文・古今衣櫥（紙娃娃，試玩中，2026-12-12）
+## 國文・古今衣櫥（紙娃娃，2026-12-13 上正式版）
+- 2026-12-13 家長說上正式版：DRESSUP_LIVE=True。正式版頁面 dressup/ 由 src/dressup/release.py 從 preview/dressup 複製（標題去掉「試玩」）。以後改衣櫥：先改 tpl.html → build.py 只更新試玩版 → 家長說好才跑 release.py。
+- 存檔分開：試玩版 zc_dressup_v1_<玩家>，正式版 zc_dressup_live_<玩家>（同一個網域，避免家長試玩的布料、衣服跑到孩子的正式版）。試玩用按鈕（+20 布料、下一位）只在 /preview/ 出現。
 - 獨立頁面 preview/dressup/index.html。每位玩家一個衣櫥：localStorage「zc_dressup_v1_<玩家id>」（村子用 dressup/?p=玩家id 進來；早期沒分玩家的「zc_dressup_v1」會交給第一位打開的玩家）。布料和金幣分開。
 - 村子入口（2026-12-12 家長看示意圖後說照這樣做）：build.py 把首頁鎖著的「國文 · 書院」卡改成「國文 · 衣櫥」，縮圖是 dressup/img/card.webp（水彩娃娃，不是像素圖），只給 7 年級；4 年級顯示準備中。
 - 入口開關 DRESSUP_LIVE（build.py）：False 時只有網址含 /preview/ 才出現入口，所以別的單元上正式版也不會把衣櫥帶上去。家長同意上正式版時：改成 True、把 preview/dressup 整個複製到根目錄 dressup/、再 deploy.py。

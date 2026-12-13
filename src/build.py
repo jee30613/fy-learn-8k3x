@@ -104,11 +104,11 @@ UI=rep(UI,'   if(SHP==="cave"){','   if(SHP==="harbor"){if(["r","b","h"].indexOf
 UI=rep(UI,"  if(S.flags.length)h+='<h2>被標記的題目</h2>","  h+=(typeof fsWeakHTML===\"function\"?fsWeakHTML():\"\");\n  if(S.flags.length)h+='<h2>被標記的題目</h2>")
 # ---- 國文・古今衣櫥（獨立頁 dressup/，村子首頁的國文卡片是入口）----
 # DRESSUP_LIVE=False：只有試玩版（網址含 /preview/）會出現入口；家長說可以上正式版時改成 True，並把 preview/dressup 複製到根目錄 dressup/
-DRESSUP_LIVE=False
+DRESSUP_LIVE=True  # 2026-12-13 家長說衣櫥上正式版
 DS='''const DRESSUP_LIVE=__LIVE__;
 function dsOn(){return DRESSUP_LIVE||location.pathname.indexOf("/preview/")>=0}
 function dsOpen(){return dsOn()&&grade()===7}
-function dsData(){try{return JSON.parse(localStorage.getItem("zc_dressup_v1_"+DB.cur))||null}catch(e){return null}}
+function dsData(){try{return JSON.parse(localStorage.getItem((location.pathname.indexOf("/preview/")>=0?"zc_dressup_v1_":"zc_dressup_live_")+DB.cur))||null}catch(e){return null}}
 function dsNew(){const d=dsData();return !d||!d.total}
 function dsAccTxt(){const d=dsData();return d&&d.total?"已練 "+d.total+" 題・正確率 "+Math.round(d.right/d.total*100)+"%":"還沒開始練習"}
 function dsGo(){location.href="dressup/?p="+encodeURIComponent(DB.cur||"")}

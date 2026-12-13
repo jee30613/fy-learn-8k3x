@@ -183,11 +183,12 @@ const ROUND=5;
 // 每位玩家各自一個衣櫥：村子用 ?p=玩家id 帶進來；直接開這頁就用村子目前選的玩家
 let PID=new URLSearchParams(location.search).get('p')||'',PNAME='';
 try{const db=JSON.parse(localStorage.getItem('mathfarm_profiles_v2'))||{};if(!PID)PID=db.cur||'';const me=(db.list||[]).find(x=>x.id===PID);if(me)PNAME=me.name;else PID=''}catch(e){PID=''}
-const KEY='zc_dressup_v1_'+(PID||'guest');
+// 試玩版和正式版在同一個網域，存檔分開：家長試玩的進度不會跑到孩子的正式版
+const KEY=(PREVIEW?'zc_dressup_v1_':'zc_dressup_live_')+(PID||'guest');
 let S={fab:3,own:['o:summer','h:straight'],o:'summer',h:'straight',right:0,total:0};
 try{let t=JSON.parse(localStorage.getItem(KEY));
  // 試玩版早期的存檔（還沒分玩家）交給第一位打開衣櫥的玩家
- if(!t){const old=localStorage.getItem('zc_dressup_v1');if(old){t=JSON.parse(old);localStorage.setItem(KEY,old);localStorage.removeItem('zc_dressup_v1')}}
+ if(!t&&PREVIEW){const old=localStorage.getItem('zc_dressup_v1');if(old){t=JSON.parse(old);localStorage.setItem(KEY,old);localStorage.removeItem('zc_dressup_v1')}}
  if(t)S=Object.assign(S,t)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
