@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b8bc8">
+<title>國語小鎮</title>
+<style>
+:root{--ink:#221a16;--paper:#fff7e4;--sub:#6e5a50;--sea:#2b8bc8;--go:#50b95f;--gold:#ffc94a;--blue:#c8e1ff;--red:#d9534f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--sea);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+.pn{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink)}
+button{font-family:inherit;color:var(--ink);cursor:pointer}
+.bt{border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);background:var(--paper);font-size:17px;font-weight:700;padding:10px 8px}
+.bt:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.bt:disabled{opacity:.5}
+.bt.y{background:var(--gold)}.bt.g{background:var(--go);color:#fff;text-shadow:0 0 3px var(--ink),1px 1px 0 var(--ink)}
+/* 頂欄 */
+.top{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.av{width:48px;height:48px;flex:none;border-radius:50%;background:var(--gold);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.ttl{flex:1;min-width:0}
+.ttl b{display:block;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-size:12px;color:var(--sub);white-space:nowrap}
+.mats{display:flex;gap:5px;flex:none}
+.mt{display:flex;flex-direction:column;align-items:center;min-width:30px}
+.mt .v{display:flex;align-items:center;gap:2px;font-weight:900;font-size:15px}
+.mt i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px;font-style:normal;font-size:10px;line-height:10px;text-align:center}
+.mt small{font-size:10px;color:var(--sub)}
+.mt.bump .v{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.35)}}
+.i-w{background:#bf7d46}.i-b{background:#c85a3c}.i-t{background:#d2734a}.i-g{background:#96d7eb}.i-s{background:#fac828}
+/* 島 */
+.sea{position:relative;overflow:hidden;margin:6px -12px 0}
+.isl{position:relative;width:116%;margin-left:-8%;aspect-ratio:1;background:url(img/island.webp) center/cover}
+.h{position:absolute;pointer-events:auto}
+.h img{display:block;width:100%}
+.h.bp img{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.6) brightness(1.15);opacity:.55}
+.h.night img{filter:brightness(.6) saturate(1.35) drop-shadow(0 0 5px #ffd45a)}
+.h.pop img{animation:pop .7s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.lb{position:absolute;transform:translate(-50%,-60%);background:var(--gold);border:2px solid var(--ink);border-radius:10px;box-shadow:2px 2px 0 var(--ink);font-size:11px;font-weight:700;padding:1px 6px;white-space:nowrap;pointer-events:none}
+.lb.bp{background:var(--blue)}
+.lb .pg{display:block;height:6px;background:#eee;border:1.5px solid var(--ink);border-radius:4px;margin:2px 0 1px;overflow:hidden}
+.lb .pg u{display:block;height:100%;background:var(--go)}
+/* 委託 */
+.req{display:flex;gap:10px;align-items:center;padding:8px 10px;margin-top:-4px;position:relative}
+.por{width:78px;height:78px;flex:none;border-radius:50%;border:3px solid var(--ink);background:#ffd696 no-repeat center 4%/92% auto;box-shadow:3px 3px 0 var(--ink)}
+.req .tx{flex:1;min-width:0}
+.req .tx b{color:#b4501e;font-size:16px}
+.req .tx p{margin:3px 0 6px;font-size:14px;line-height:1.5}
+.req .bt{font-size:14px;padding:6px 14px;border-radius:14px;float:right}
+.req .pr{font-size:13px;color:var(--sub)}
+.big{display:block;width:100%;margin-top:14px;font-size:26px;padding:14px;border-radius:24px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.row3 .bt{font-size:16px}
+.test{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.test button{border:2px dashed #fff;background:#fff3;color:#fff;border-radius:12px;padding:5px 10px;font-size:13px}
+.done{margin-top:12px;padding:10px 12px;font-size:15px;line-height:1.6;text-align:center}
+/* 彈出面板 */
+.veil{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.veil.on{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:520px;border:3px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;padding:16px 14px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h2{margin:0 0 8px;text-align:center;font-size:20px}
+.sheet .sub{text-align:center;color:var(--sub);font-size:14px;margin:-4px 0 10px}
+.r2{display:flex;gap:10px;margin-top:14px}.r2 .bt{flex:1}
+.ls{display:grid;gap:8px}
+.ls .bt{text-align:left;font-size:16px;padding:9px 12px;display:flex;align-items:center;gap:8px}
+.ls .bt small{margin-left:auto;font-size:12px;color:var(--sub);font-weight:400}
+/* 答題 */
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--sub)}
+.qx{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:4px 10px;font-size:13px}
+.dots{display:flex;justify-content:center;gap:5px;margin-bottom:10px}
+.dots span{width:11px;height:11px;border-radius:50%;background:#e6dccb;border:2px solid var(--ink)}
+.dots span.ok{background:var(--go)}.dots span.no{background:var(--red)}.dots span.cur{background:var(--gold)}
+.q{font-size:19px;line-height:1.6;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.q small{display:inline-block;background:#ffe9b0;border-radius:8px;padding:0 6px;font-size:12px;margin-right:6px;vertical-align:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;border:3px solid var(--ink);background:#fff;border-radius:14px;padding:11px 12px;font-size:18px;line-height:1.45;box-shadow:3px 3px 0 var(--ink)}
+.opt.ok{background:#c9f0c4}.opt.no{background:#f9c9c3}
+.ex{background:#fff1cf;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.65;margin-top:8px}
+.got{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:2px 8px;font-weight:700;margin:2px}
+.float{position:fixed;font-weight:900;font-size:22px;color:#fff;text-shadow:0 0 3px var(--ink),2px 2px 0 var(--ink);pointer-events:none;animation:flt 1s ease-out forwards;z-index:20}
+@keyframes flt{to{transform:translateY(-60px);opacity:0}}
+.res{text-align:center;font-size:17px;line-height:1.8}
+/* 蓋房子 */
+.hs{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px;margin-bottom:10px}
+.hs img{width:72px;flex:none}
+.hs.bp img{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.6);opacity:.6}
+.hs .tx{flex:1;min-width:0;font-size:13px;line-height:1.5}
+.hs .tx b{font-size:16px;display:block}
+.cost{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}
+.cost span{display:inline-flex;align-items:center;gap:3px;border-radius:8px;padding:0 5px;background:#f1ecdf;font-size:13px}
+.cost span.ok{background:#d4f1cf}
+.cost i{display:inline-block;width:11px;height:11px;border:2px solid var(--ink);border-radius:3px}
+.hs .bt{font-size:15px;padding:8px 12px;flex:none}
+.big-h{display:block;width:62%;margin:4px auto}
+/* 圖鑑 */
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.tabs .bt{font-size:15px;padding:7px}
+.tabs .bt.on{background:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cd{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:8px 4px 6px;text-align:center;font-size:12px;color:var(--sub);line-height:1.4}
+.cd .por{width:70px;height:70px;margin:0 auto 4px}
+.cd b{display:block;font-size:15px;color:var(--ink)}
+.cd .st{color:#e0a400;letter-spacing:1px}.cd .st i{color:#d5cfc2;font-style:normal}
+.cd.off{background:#ddd6c8;color:#8f867a}
+.cd.off .q2{font-size:40px;line-height:70px;height:74px;color:#b5ac9e}
+.cd.gold{background:linear-gradient(160deg,#fff4c2,#ffd86b)}
+.cd.sel{outline:3px solid var(--gold);outline-offset:2px}
+.cd img.hi{width:100%;aspect-ratio:1;object-fit:contain}
+.cd.off img.hi{filter:brightness(0);opacity:.18}
+.det{margin-top:12px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.6}
+.det b{color:#b4501e;font-size:17px}
+.zs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.zt{width:44px;height:50px;border:3px solid var(--ink);border-radius:10px;background:#e9e3d6;color:#a69c8c;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:900;line-height:1.05;box-shadow:2px 2px 0 var(--ink)}
+.zt small{font-size:10px;font-weight:400}
+.zt.on{background:var(--gold);color:var(--ink)}
+.zl{margin:10px 0 2px;font-weight:700;font-size:14px}
+.mini{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
+.spark{position:absolute;font-size:22px;pointer-events:none;animation:spark 1s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1.2)}}
+</style>
+</head>
+<body>
+<main>
+ <div class="pn top">
+  <div class="av" id="av">我</div>
+  <div class="ttl"><b id="who">我的小鎮</b><small id="isub">海邊島 · 7–12 課</small></div>
+  <div class="mats" id="mats"></div>
+ </div>
+ <div class="sea"><div class="isl" id="isl"></div></div>
+ <div class="pn req" id="req"></div>
+ <div id="fin"></div>
+ <button class="bt g big" id="go">答題蒐集材料</button>
+ <div class="row3"><button class="bt" id="bBuild">蓋房子</button><button class="bt" id="bBook">圖鑑</button><a class="bt" href="../" style="text-align:center;text-decoration:none">回村子</a></div>
+ <div class="test" id="test" style="display:none"><button id="t1">材料各 +10（試玩用）</button><button id="t2">換一個委託（試玩用）</button><button id="t3">生字全亮（試玩用）</button></div>
+</main>
+<div class="veil" id="veil"><div class="sheet" id="sheet"></div></div>
+<script>
+const BANK=[{"id": "chi4l7", "grade": 4, "subj": "chi", "name": "第七課 松鼠先生的麵包", "tag": "翰林 4上（課名依公開課程計畫）", "qs": [{"t": "mc", "q": "〈松鼠先生的麵包〉裡，松鼠先生最大的願望是什麼？", "o": ["做出好吃的麵包", "開一家水果店", "收集最多的松果", "學會游泳"], "a": 0, "ex": "松鼠先生一心想做出好吃的麵包，所以一次又一次地練習。", "k": "內容"}, {"t": "mc", "q": "松鼠先生剛開始做麵包時，最常發生什麼事？", "o": ["麵包烤焦了", "麵包被偷吃了", "烤箱壞掉了", "找不到麵粉"], "a": 0, "ex": "他試了又試，麵包卻一直烤焦，揉壞的麵團和焦掉的麵包堆得像大樹一樣高。", "k": "內容", "z": "焦"}, {"t": "mc", "q": "後來終於做出沒烤焦的麵包，朋友們吃了覺得怎麼樣？", "o": ["只吃得到甜味，沒什麼特別", "鹹得要命，一口都吃不下", "非常好吃，一下子就搶光", "又乾又硬，大家咬不動"], "a": 0, "ex": "沒烤焦的麵包只有甜味，朋友們覺得不特別。松鼠先生還要再想辦法。", "k": "內容"}, {"t": "mc", "q": "松鼠先生想通了：他吃第一口時覺得特別好吃，是因為什麼？", "o": ["麵包沾到他的眼淚，多了一點鹹味", "他在麵團裡偷偷加了很多糖", "他換了一個又大又新的烤箱", "朋友趁他不注意加了奶油"], "a": 0, "ex": "他吃第一口時沾到了自己的眼淚，所以嚐到一點鹹味。他照著這個鹹味調味，才做出大家稱讚的麵包。", "k": "內容", "z": "鹹"}, {"t": "mc", "q": "課文最後說「成功是美妙的滋味，失敗是必要的調味」，意思最接近哪一個？", "o": ["失敗是成功前的過程，能幫你找到方法", "失敗太多次，就應該早點放棄", "做麵包的時候，一定要放很多鹽", "成功的人，從來都不會失敗"], "a": 0, "ex": "失敗不是壞事，它像調味料一樣，讓人找到問題、慢慢做到成功。", "k": "內容"}, {"t": "mc", "q": "「麵包烤（　）了」，括號裡要填哪個字？", "o": ["焦", "蕉", "礁", "樵"], "a": 0, "ex": "「焦」的下面是四點火（火部），東西被火烤過頭就「焦」了。「蕉」是香蕉，「礁」是礁石，「樵」是砍柴。", "k": "字形", "z": "焦"}, {"t": "mc", "q": "「麵」這個字的部首是什麼？", "o": ["麥", "面", "夂", "木"], "a": 0, "ex": "「麵」的部首是「麥」，因為麵粉是用麥子磨成的。右邊的「面」是表示讀音。", "k": "部首", "z": "麵"}, {"t": "mc", "q": "「揉麵團」的「揉」，讀音是？", "o": ["ㄖㄡˊ", "ㄖㄡˋ", "ㄖㄨˊ", "ㄌㄡˊ"], "a": 0, "ex": "「揉」讀ㄖㄡˊ，是用手來回搓、壓。「肉」才讀ㄖㄡˋ。", "k": "讀音", "z": "揉"}, {"t": "mc", "q": "做麵包要注意「火候」。「火候」是什麼意思？", "o": ["燒煮時火的大小和時間長短", "房子發生火災的那個時候", "在火車站等候火車來", "天氣熱得像火在燒一樣"], "a": 0, "ex": "「火候」指煮東西、烤東西時火力的大小和時間的長短。火候沒控制好，麵包就容易烤焦。", "k": "詞義", "z": "烤"}, {"t": "mc", "q": "「烤」這個字的部首是什麼？", "o": ["火", "考", "土", "老"], "a": 0, "ex": "「烤」是用火把東西弄熟，所以部首是「火」。右邊的「考」表示讀音。", "k": "部首", "z": "烤"}, {"t": "mc", "q": "「失敗」的相反詞是哪一個？", "o": ["成功", "失望", "打敗", "失去"], "a": 0, "ex": "「失敗」是沒做成，相反就是「成功」。「失望」是希望落空的心情，不是相反詞。", "k": "詞義", "z": "敗"}, {"t": "mc", "q": "「眼淚的味道（　）（　）的」，括號裡要填哪個字？", "o": ["鹹", "咸", "喊", "感"], "a": 0, "ex": "表示味道像鹽的是「鹹」，部首是「鹵」（鹽滷的意思）。「咸」是「都、全部」的意思，例如「老少咸宜」。", "k": "字形", "z": "鹹"}, {"t": "mc", "q": "「敗」這個字的部首是什麼？", "o": ["攴", "貝", "目", "八"], "a": 0, "ex": "「敗」右邊的「攵」就是「攴」部（攴，讀ㄆㄨ）。和「收、放、教」同一個部首。", "k": "部首", "z": "敗"}]}, {"id": "chi4l8", "grade": 4, "subj": "chi", "name": "第八課 平凡的大俠", "tag": "翰林 4上（課名依公開課程計畫）", "qs": [{"t": "mc", "q": "〈平凡的大俠〉裡，放學時「我」遇到什麼麻煩？", "o": ["突然下大雨，卻沒有帶傘", "走錯了路，找不到家", "錢包在路上弄丟了", "被一隻小狗追著跑"], "a": 0, "ex": "放學時突然下起大雨，「我」沒有帶傘，只好在騎樓下等雨停。", "k": "內容"}, {"t": "mc", "q": "雨一直下，旁邊的人一個一個離開，「我」心裡覺得怎麼樣？", "o": ["著急，不知道該怎麼辦", "很開心，想去踩水坑", "很生氣，想大聲罵人", "很累，只想趕快睡覺"], "a": 0, "ex": "別人都走了，只剩「我」一個人，雨又停不下來，心裡又急又茫然。", "k": "內容", "z": "急"}, {"t": "mc", "q": "後來是誰幫了「我」？", "o": ["一位路過的大姊姊", "開車來接的媽媽", "剛下課的班導師", "巡邏的警察叔叔"], "a": 0, "ex": "一位路過的大姊姊發現「我」的困難，把雨傘給了「我」。她和「我」並不認識。", "k": "內容", "z": "傘"}, {"t": "mc", "q": "大姊姊說「江湖救急，義所當為」，意思最接近哪一個？", "o": ["別人有急難時幫忙，是講義氣該做的", "江水流得很急，走路要特別小心", "做事情動作要快，不可以拖拖拉拉", "下雨天最好待在家，不要出門"], "a": 0, "ex": "「救急」是幫助有急難的人，「義所當為」是按照道義本來就該做。大姊姊說得像武俠片裡的大俠。", "k": "詞義", "z": "義"}, {"t": "mc", "q": "回家吃晚飯時，媽媽問了「我」什麼事？", "o": ["家裡怎麼多了一把傘", "今天考試考了幾分", "晚餐想吃什麼東西", "明天要不要去公園"], "a": 0, "ex": "媽媽發現家裡多了一把傘，問起這件事，「我」才又想起那位大姊姊。", "k": "內容"}, {"t": "mc", "q": "課名為什麼叫「平凡的大俠」？", "o": ["大姊姊是普通人，卻像大俠一樣幫人", "大姊姊其實是武功很高的武林高手", "「我」長大以後的夢想是當大俠", "這個故事發生在很久以前的古代"], "a": 0, "ex": "大姊姊是平凡的路人，卻毫不猶豫地幫助不認識的人，就像電影裡的大俠。", "k": "內容", "z": "凡"}, {"t": "mc", "q": "這一課最想告訴我們什麼？", "o": ["平凡的人也能幫助別人，當生活中的英雄", "下雨天一定要待在家裡，哪裡都別去", "不可以向別人借東西，要自己準備", "真正的大俠都住在很遠的深山裡"], "a": 0, "ex": "幫助別人不一定要很厲害。像大姊姊這樣伸出手，就能讓人感到溫暖。", "k": "內容"}, {"t": "mc", "q": "「一把雨（　）」，括號裡要填哪個字？", "o": ["傘", "全", "金", "會"], "a": 0, "ex": "「傘」的上面像撐開的傘面，裡面有四個「人」。部首是「人」。", "k": "字形", "z": "傘"}, {"t": "mc", "q": "「傘」這個字的部首是什麼？", "o": ["人", "十", "木", "八"], "a": 0, "ex": "「傘」查字典要查「人」部。最上面的「人」就是部首。", "k": "部首", "z": "傘"}, {"t": "mc", "q": "「大俠」的「俠」，讀音是？", "o": ["ㄒㄧㄚˊ", "ㄐㄧㄚˊ", "ㄒㄧㄚˋ", "ㄐㄧㄚ"], "a": 0, "ex": "「俠」讀ㄒㄧㄚˊ，和「峽谷」的「峽」、「狹小」的「狹」同音。「夾」才讀ㄐㄧㄚˊ。", "k": "讀音", "z": "俠"}, {"t": "mc", "q": "「俠」這個字的部首是什麼？", "o": ["人", "夾", "大", "八"], "a": 0, "ex": "「俠」左邊是單人旁，部首是「人」。右邊的「夾」表示讀音。", "k": "部首", "z": "俠"}, {"t": "mc", "q": "「平凡」是什麼意思？", "o": ["普通、不特別", "地面平平的", "非常的厲害", "心裡很煩惱"], "a": 0, "ex": "「平凡」就是普普通通、和大家一樣。相反詞是「特別、不凡」。", "k": "詞義", "z": "凡"}, {"t": "mc", "q": "「義」這個字的部首是什麼？", "o": ["羊", "我", "戈", "王"], "a": 0, "ex": "「義」的部首是上面的「羊」，下面的「我」表示讀音。", "k": "部首", "z": "義"}, {"t": "mc", "q": "大姊姊幫助的是不認識的人，也就是「（　）生人」。括號裡要填哪個字？", "o": ["陌", "百", "拍", "柏"], "a": 0, "ex": "「陌生」就是不認識、不熟悉。「陌」的左邊是左耳旁，部首是「阜」。", "k": "字形", "z": "陌"}, {"t": "mc", "q": "下面哪個語詞和「著急」意思最接近？", "o": ["焦急", "安心", "輕鬆", "冷靜"], "a": 0, "ex": "「著急」和「焦急」都是心裡很急、很擔心。安心、輕鬆、冷靜都是相反的感覺。", "k": "詞義", "z": "急"}]}, {"id": "chi4l9", "grade": 4, "subj": "chi", "name": "第九課 王子折箭", "tag": "翰林 4上（課名依公開課程計畫）", "qs": [{"t": "mc", "q": "〈王子折箭〉是用什麼形式寫的？", "o": ["劇本", "新詩", "書信", "日記"], "a": 0, "ex": "這一課是劇本，分成好幾「幕」，有角色說的話，也有說明動作、場景的文字。", "k": "內容", "z": "劇"}, {"t": "mc", "q": "故事一開始，國王遇到什麼難題？", "o": ["生了重病，王子們又為了王位吵架", "國家和鄰國打仗，結果打輸了", "王子們都不想當國王，一直逃走", "城堡裡的弓箭全部用完了"], "a": 0, "ex": "國王生了重病，幾位王子卻為了誰來當國王爭吵不休。", "k": "內容"}, {"t": "mc", "q": "王子們為什麼爭吵？", "o": ["每個人都覺得自己最適合當國王", "為了搶國王最喜歡的那一把弓", "為了決定誰可以先出去打獵", "為了點心分得不一樣多"], "a": 0, "ex": "每位王子都覺得自己最適合接王位，所以吵個不停。", "k": "內容", "z": "爭"}, {"t": "mc", "q": "國王用什麼方法讓王子們明白道理？", "o": ["請王子們折箭", "請王子們比賽跑步", "請王子們寫一封信", "請王子們去打仗"], "a": 0, "ex": "國王請王子們折箭，用箭來說明道理，所以課名叫「王子折箭」。", "k": "內容", "z": "折"}, {"t": "mc", "q": "國王想說明的是哪一句話？", "o": ["一枝箭容易折斷，一把箭就折不斷", "一枝箭折不斷，一把箭很容易斷", "箭不管幾枝都很容易斷", "箭不管幾枝都折不斷"], "a": 0, "ex": "一枝箭很容易折斷，很多枝綁在一起就折不斷，就像兄弟同心，力量就大。", "k": "內容", "z": "斷"}, {"t": "mc", "q": "王子們最後明白了什麼？", "o": ["只有團結一心，才能守護國家", "力氣最大的人才能當國王", "箭要做得越長越好", "兄弟之間不必互相幫忙"], "a": 0, "ex": "王子們懂了：大家團結，國家才會強大，不再為了王位吵架。", "k": "內容", "z": "團"}, {"t": "mc", "q": "劇本裡寫在括號裡的文字，通常是用來做什麼？", "o": ["說明角色的動作、表情和場景", "角色要大聲說出來的台詞", "寫這個劇本的作者名字", "觀眾要回答的問題"], "a": 0, "ex": "劇本中括號裡的字是給演員看的說明，例如表情、動作、地點，不用唸出來。", "k": "內容", "z": "劇"}, {"t": "mc", "q": "「射（　）」，括號裡要填哪個字？", "o": ["箭", "前", "剪", "煎"], "a": 0, "ex": "弓箭的「箭」用竹子做，所以上面是竹字頭。「剪」是剪刀，「煎」是煎蛋。", "k": "字形", "z": "箭"}, {"t": "mc", "q": "「箭」這個字的部首是什麼？", "o": ["竹", "前", "刀", "月"], "a": 0, "ex": "古時候的箭桿是竹子做的，所以「箭」是竹部。", "k": "部首", "z": "箭"}, {"t": "mc", "q": "「折箭」的「折」，讀音是？", "o": ["ㄓㄜˊ", "ㄓㄜˋ", "ㄕㄜˊ", "ㄓㄜ"], "a": 0, "ex": "把東西弄斷的「折」讀ㄓㄜˊ。它也有別的讀音，例如「折本」（虧錢）讀ㄕㄜˊ。", "k": "讀音", "z": "折"}, {"t": "mc", "q": "「斷」這個字的部首是什麼？", "o": ["斤", "米", "幺", "糸"], "a": 0, "ex": "「斷」的部首是右邊的「斤」（斤是古時候的斧頭，可以砍斷東西）。", "k": "部首", "z": "斷"}, {"t": "mc", "q": "下面哪個語詞和「爭吵」意思最接近？", "o": ["吵架", "討論", "安靜", "和好"], "a": 0, "ex": "「爭吵」就是吵架。「討論」是好好說話交換意見，不一定在吵。", "k": "詞義", "z": "爭"}, {"t": "mc", "q": "「團結」是什麼意思？", "o": ["大家同心合力", "圍成一個圓圈", "把繩子打個結", "一個人做事"], "a": 0, "ex": "「團結」是很多人的心聚在一起、一起努力。", "k": "詞義", "z": "團"}, {"t": "mc", "q": "「（　）本」，括號裡要填哪個字？", "o": ["劇", "據", "巨", "句"], "a": 0, "ex": "演戲用的是「劇本」。「劇」的部首是右邊的「刀」（立刀旁）。", "k": "字形", "z": "劇"}]}, {"id": "chi4l10", "grade": 4, "subj": "chi", "name": "第十課 海中的熱帶雨林", "tag": "翰林 4上（課名依公開課程計畫）", "qs": [{"t": "mc", "q": "為什麼珊瑚礁被稱為「海洋熱帶雨林」？", "o": ["和熱帶雨林一樣，生物種類非常多", "珊瑚礁上面長滿了高高的大樹", "珊瑚礁那裡每天都在下大雨", "那裡的海水和雨林一樣冰冷"], "a": 0, "ex": "熱帶雨林的生物種類非常多，珊瑚礁也一樣，和一百萬種以上的動植物關係密切，所以這樣稱呼它。", "k": "內容"}, {"t": "mc", "q": "珊瑚是動物還是植物？", "o": ["動物", "植物", "石頭", "海藻"], "a": 0, "ex": "有些珊瑚長得像樹枝，常被當成植物，其實珊瑚是動物。", "k": "內容", "z": "瑚"}, {"t": "mc", "q": "一株珊瑚是由什麼組成的？", "o": ["成千上萬隻珊瑚蟲", "一棵長在海底的樹", "很多顆小小的石頭", "很多黏在一起的貝殼"], "a": 0, "ex": "我們看到的一株珊瑚，是由成千上萬隻小小的珊瑚蟲聚在一起組成的。", "k": "內容", "z": "珊"}, {"t": "mc", "q": "健康的珊瑚有漂亮的顏色，顏色是從哪裡來的？", "o": ["住在珊瑚蟲身體裡的海藻", "珊瑚自己用顏料塗上去的", "陽光照在海水裡照出來的", "旁邊的魚吐出來的顏色"], "a": 0, "ex": "珊瑚蟲身體裡住著海藻，珊瑚的顏色就是海藻帶來的。", "k": "內容", "z": "藻"}, {"t": "mc", "q": "「珊瑚白化」主要是什麼原因造成的？", "o": ["海水太熱，珊瑚蟲失去身體裡的海藻", "海水太冷，珊瑚被冰凍住了", "海浪太大，把珊瑚洗得太乾淨", "海裡的魚太多，把珊瑚吃掉了"], "a": 0, "ex": "全球暖化讓海水變熱，珊瑚蟲失去海藻就變白，叫做「白化」，久了珊瑚會死掉。", "k": "內容", "z": "暖"}, {"t": "mc", "q": "珊瑚礁對海洋生物有什麼好處？", "o": ["有縫隙可以躲，也有食物，適合養小孩", "可以爬到珊瑚礁上面曬太陽", "是海龜上岸下蛋的那片沙灘", "珊瑚礁會發光，晚上很明亮"], "a": 0, "ex": "珊瑚礁的縫隙能讓生物躲起來，食物也多，魚、海星、海龜都在這裡養育下一代。海龜下蛋是在沙灘上。", "k": "內容", "z": "礁"}, {"t": "mc", "q": "下面哪一件事會傷害珊瑚礁？", "o": ["在海邊亂丟垃圾、汙染海水", "使用對海洋友善的防曬用品", "看珊瑚時只用眼睛看", "不買珊瑚做的紀念品"], "a": 0, "ex": "人類的汙染、過度捕撈和全球暖化都會傷害珊瑚礁。其他三個做法都是在保護珊瑚礁。", "k": "內容", "z": "汙"}, {"t": "mc", "q": "「（　）瑚」，括號裡要填哪個字？", "o": ["珊", "刪", "柵", "姍"], "a": 0, "ex": "「珊瑚」兩個字都是王字旁（玉部），因為珊瑚以前被當成像玉一樣的寶物。「刪」是刪掉，「柵」是柵欄。", "k": "字形", "z": "珊"}, {"t": "mc", "q": "「瑚」這個字的部首是什麼？", "o": ["玉", "胡", "月", "古"], "a": 0, "ex": "「瑚」左邊看起來像「王」，其實是「玉」部，和「珠、玩、球」一樣。", "k": "部首", "z": "瑚"}, {"t": "mc", "q": "「珊瑚礁」的「礁」，讀音是？", "o": ["ㄐㄧㄠ", "ㄐㄧㄠˋ", "ㄑㄧㄠˊ", "ㄐㄧㄡ"], "a": 0, "ex": "「礁」讀ㄐㄧㄠ，一聲，和「焦、蕉」同音。部首是「石」。", "k": "讀音", "z": "礁"}, {"t": "mc", "q": "「海藻」的「藻」，部首是什麼？", "o": ["艸", "水", "木", "口"], "a": 0, "ex": "「藻」上面是草字頭（艸部），因為海藻是長在水裡的植物。", "k": "部首", "z": "藻"}, {"t": "mc", "q": "「全球（　）化」，括號裡要填哪個字？", "o": ["暖", "緩", "援", "媛"], "a": 0, "ex": "「暖」是溫暖，和太陽有關，所以部首是「日」。「緩」是慢慢的，「援」是幫助。", "k": "字形", "z": "暖"}, {"t": "mc", "q": "「汙染」的「汙」，讀音是？", "o": ["ㄨ", "ㄩ", "ㄨˋ", "ㄏㄨ"], "a": 0, "ex": "「汙」讀ㄨ，一聲，意思是髒。部首是「水」。", "k": "讀音", "z": "汙"}, {"t": "mc", "q": "「海底世界色彩繽紛」，「繽紛」是什麼意思？", "o": ["顏色很多、很熱鬧好看", "從頭到尾只有一種顏色", "黑漆漆的什麼都看不到", "安安靜靜沒有一點聲音"], "a": 0, "ex": "「繽紛」形容顏色多而雜、很熱鬧，例如「五彩繽紛」。", "k": "詞義"}]}, {"id": "chi4l11", "grade": 4, "subj": "chi", "name": "第十一課 美食島", "tag": "翰林 4上（課名依公開課程計畫）", "qs": [{"t": "mc", "q": "〈美食島〉裡，海鳥和小鯊魚第一次看到這座島，覺得奇怪的是什麼？", "o": ["島上沒有樹，也沒有山", "島上住了很多很多人", "這座島會唱歌跳舞", "這座島會在天上飛"], "a": 0, "ex": "這座島突然出現在大海上，上面沒有樹、也沒有山，大家都很驚奇。", "k": "內容"}, {"t": "mc", "q": "「美食島」其實是一座什麼樣的島？", "o": ["由人類丟的垃圾聚成的島", "長滿各種美味海鮮的島", "海底火山噴發形成的島", "一大片很大的珊瑚礁"], "a": 0, "ex": "島上看起來像美食的東西，其實都是寶特瓶、塑膠罐、鞋子這些人類丟的垃圾。", "k": "內容", "z": "圾"}, {"t": "mc", "q": "海豚鑽進一大片「奇怪的海藻」裡玩，結果怎麼了？", "o": ["被纏住，動不了", "找到了一箱寶藏", "交到了新的朋友", "舒服地睡著了"], "a": 0, "ex": "那片「海藻」其實是人類丟的繩子或漁網，海豚、海龜和海鳥都被纏住了。", "k": "內容", "z": "纏"}, {"t": "mc", "q": "垃圾為什麼會跑到大海裡，聚成一座島？", "o": ["被風吹、被河水沖進大海", "從海底的火山冒出來", "海豚一個一個搬過來", "天上下雨時掉下來的"], "a": 0, "ex": "人類丟的垃圾會被風吹走、被河水沖走，最後流進大海，越聚越多。", "k": "內容", "z": "豚"}, {"t": "mc", "q": "作者把垃圾島取名叫「美食島」，是想做什麼？", "o": ["用反話提醒大家不亂丟垃圾、少用塑膠", "介紹海邊有哪些好吃的海鮮餐廳", "告訴大家島上真的有很多好吃的食物", "教大家怎麼在島的旁邊釣魚"], "a": 0, "ex": "明明是垃圾，卻叫「美食島」，這是說反話。作者用這個方法讓我們想到動物有多危險，提醒大家保護海洋。", "k": "內容", "z": "鯊"}, {"t": "mc", "q": "「（　）膠袋」，括號裡要填哪個字？", "o": ["塑", "素", "朔", "溯"], "a": 0, "ex": "「塑膠」的「塑」下面是「土」，部首是土部。塑是用土捏出形狀的意思。", "k": "字形", "z": "塑"}, {"t": "mc", "q": "「膠」這個字的部首是什麼？", "o": ["肉", "羽", "彡", "人"], "a": 0, "ex": "「膠」左邊的「月」其實是「肉」部（肉字旁），和「肚、腳、胖」一樣。", "k": "部首", "z": "膠"}, {"t": "mc", "q": "「被纏住」的「纏」，讀音是？", "o": ["ㄔㄢˊ", "ㄔㄢ", "ㄓㄢˋ", "ㄔㄢˇ"], "a": 0, "ex": "「纏」讀ㄔㄢˊ，二聲，是繞來繞去綁住。部首是「糸」，和繩子、線有關。", "k": "讀音", "z": "纏"}, {"t": "mc", "q": "「鯊魚」的「鯊」，部首是什麼？", "o": ["魚", "水", "少", "沙"], "a": 0, "ex": "「鯊」是一種魚，所以部首是下面的「魚」。上面的「沙」表示讀音。", "k": "部首", "z": "鯊"}, {"t": "mc", "q": "「垃（　）」，括號裡要填哪個字？", "o": ["圾", "及", "吸", "極"], "a": 0, "ex": "「垃圾」兩個字都是土字旁（土部）。", "k": "字形", "z": "圾"}, {"t": "mc", "q": "「海（　）」是一種聰明的海洋動物，括號裡要填哪個字？", "o": ["豚", "逐", "家", "啄"], "a": 0, "ex": "「海豚」的「豚」部首是「豕」（豬）。「豚」本來是小豬的意思。", "k": "字形", "z": "豚"}]}, {"id": "chi4l12", "grade": 4, "subj": "chi", "name": "第十二課 寧靜的音樂會", "tag": "翰林 4上（課名依公開課程計畫）", "qs": [{"t": "mc", "q": "〈寧靜的音樂會〉是用什麼形式寫的？", "o": ["新詩", "劇本", "書信", "新聞報導"], "a": 0, "ex": "這一課是林煥彰寫的詩，分成幾段，句子短短的，讀起來有節奏。", "k": "內容"}, {"t": "mc", "q": "這場音樂會在哪裡舉行？", "o": ["寧靜的深海", "熱鬧的城市", "學校的禮堂", "高高的山上"], "a": 0, "ex": "音樂會在安安靜靜的深海裡舉行，所以叫「寧靜的音樂會」。", "k": "內容", "z": "靜"}, {"t": "mc", "q": "誰在音樂會上唱歌、跳舞？", "o": ["魚兒", "鳥兒", "小朋友", "青蛙"], "a": 0, "ex": "詩裡的魚兒一起唱歌、跳舞，表演給大家看。", "k": "內容", "z": "舞"}, {"t": "mc", "q": "詩裡說魚的歌聲「不需要翻譯」，是什麼意思？", "o": ["歌聲裡的快樂和友愛，大家都感受得到", "魚其實會說人類的話，大家都聽得懂", "作者學會了魚的話，可以自己翻譯", "歌聲太小了，翻譯了也聽不到"], "a": 0, "ex": "魚不會說人話，但從牠們的微笑和優美的動作，就能感受到快樂和友愛，所以不用翻譯。", "k": "內容", "z": "譯"}, {"t": "mc", "q": "詩裡提到，魚兒甜美的歌聲感動了誰？", "o": ["海底的珊瑚", "森林裡的老虎", "天上的小鳥", "船上的漁夫"], "a": 0, "ex": "音樂會在深海舉行，魚兒的歌聲感動了海底的珊瑚。", "k": "內容"}, {"t": "mc", "q": "「魚兒會微笑、唱歌、跳舞」，這是哪一種寫法？", "o": ["把動物寫得像人一樣（擬人）", "故意說得非常誇張（誇飾）", "自己問、自己回答（設問）", "把兩樣東西拿來比一比（對比）"], "a": 0, "ex": "魚本來不會微笑、唱歌，作者把魚寫得像人一樣，這種寫法叫「擬人」。", "k": "內容"}, {"t": "mc", "q": "「（　）靜的深海」，括號裡要填哪個字？", "o": ["寧", "檸", "濘", "擰"], "a": 0, "ex": "「寧靜」就是安靜。「檸」是檸檬，「濘」是泥濘，「擰」是用手扭。", "k": "字形", "z": "寧"}, {"t": "mc", "q": "「寧靜」的「寧」，讀音是？", "o": ["ㄋㄧㄥˊ", "ㄋㄧㄥˋ", "ㄌㄧㄥˊ", "ㄋㄧㄣˊ"], "a": 0, "ex": "「寧靜」的「寧」讀ㄋㄧㄥˊ，二聲。「寧可」的「寧」才讀ㄋㄧㄥˋ，四聲。", "k": "讀音", "z": "寧"}, {"t": "mc", "q": "「靜」這個字的部首是什麼？", "o": ["青", "爭", "月", "手"], "a": 0, "ex": "「靜」的部首是左邊的「青」，右邊的「爭」表示讀音。", "k": "部首", "z": "靜"}, {"t": "mc", "q": "「翻譯」的「譯」，部首是什麼？", "o": ["言", "四", "幸", "十"], "a": 0, "ex": "翻譯是把一種話說成另一種話，和說話有關，所以是「言」部。", "k": "部首", "z": "譯"}, {"t": "mc", "q": "「甜美的歌聲」是什麼意思？", "o": ["好聽又讓人覺得舒服的歌聲", "聞起來有糖果味道的歌聲", "非常大聲、很吵的歌聲", "聽了讓人很難過的歌聲"], "a": 0, "ex": "這裡的「甜美」不是嚐起來甜，而是形容聲音很好聽、讓人很舒服。", "k": "詞義", "z": "甜"}, {"t": "mc", "q": "「八隻腳的（　）魚」，括號裡要填哪個字？", "o": ["章", "張", "彰", "障"], "a": 0, "ex": "「章魚」有八隻腳。「章」的部首是「立」。", "k": "字形", "z": "章"}, {"t": "mc", "q": "「跳舞」的「舞」，部首是什麼？", "o": ["舛", "夕", "人", "一"], "a": 0, "ex": "「舞」的部首是最下面右邊的「舛」（讀ㄔㄨㄢˇ），像兩隻腳，跳舞要動腳。", "k": "部首", "z": "舞"}]}];
+// ===== 材料 =====
+const MATS=[['w','木頭'],['b','磚塊'],['t','屋瓦'],['g','玻璃'],['s','金星']];
+const MN=Object.fromEntries(MATS);
+const ico=m=>'<i class="i-'+m+'">'+(m==='s'?'★':'')+'</i>';
+// ===== 海邊島：第 7–12 課，每課一棟房子和一位居民（房子和居民不照課文，題目照課文）=====
+// pos：房子在島圖上的位置（%），cost：要多少材料（先擬一版，家長可以調）
+const HOUSES=[
+ {l:'chi4l7',n:'七',id:'bakery',house:'麵包店',res:'松鼠先生',pos:{l:55.18,t:20.64,w:16.96},cost:{w:6,b:4,t:3,g:1,s:0},
+  ask:'麵包店想加一座烤爐！',give:'b'},
+ {l:'chi4l8',n:'八',id:'fire',house:'消防局',res:'柴犬隊長',pos:{l:17.7,t:31.98,w:17.39},cost:{w:5,b:6,t:3,g:2,s:0},
+  ask:'消防局要做新的水管架！',give:'w'},
+ {l:'chi4l9',n:'九',id:'castle',house:'城堡',res:'獅子國王',pos:{l:28.73,t:20.1,w:16.56},cost:{w:4,b:9,t:3,g:2,s:1},
+  ask:'城牆有一個洞要補！',give:'b'},
+ {l:'chi4l10',n:'十',id:'aquarium',house:'水族館',res:'海龜館長',pos:{l:56.52,t:51.15,w:17.39},cost:{w:3,b:4,t:2,g:8,s:1},
+  ask:'水族館要換新的玻璃！',give:'g'},
+ {l:'chi4l11',n:'十一',id:'stall',house:'小吃攤',res:'小熊老闆',pos:{l:27.48,t:54.55,w:16.47},cost:{w:8,b:3,t:4,g:1,s:1},
+  ask:'小吃攤要加一片遮雨的屋頂！',give:'t'},
+ {l:'chi4l12',n:'十二',id:'music',house:'音樂廳',res:'蟋蟀指揮家',pos:{l:66.25,t:38.22,w:16.56},cost:{w:6,b:6,t:4,g:4,s:2},
+  ask:'音樂廳要多擺幾排座位！',give:'w'},
+];
+const ROUND=10,REQ_N=5,REQ_AMT=3,LIT=2,PREVIEW=location.pathname.includes('/preview/');
+const UNIT=id=>BANK.find(u=>u.id===id);
+const HZ=h=>[...new Set(UNIT(h.l).qs.map(q=>q.z).filter(Boolean))];
+// ===== 存檔：每位玩家一份，試玩版和正式版分開 =====
+let PID=new URLSearchParams(location.search).get('p')||'',PNAME='';
+try{const db=JSON.parse(localStorage.getItem('mathfarm_profiles_v2'))||{};if(!PID)PID=db.cur||'';const me=(db.list||[]).find(x=>x.id===PID);if(me)PNAME=me.name;else PID=''}catch(e){PID=''}
+const KEY=(PREVIEW?'zc_town_v1_':'zc_town_live_')+(PID||'guest');
+let S={m:{w:0,b:0,t:0,g:0,s:0},built:{},zc:{},qr:{},gold:{},req:null,right:0,total:0};
+try{const t=JSON.parse(localStorage.getItem(KEY));if(t)S=Object.assign(S,t)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const por=(h,cls)=>'<div class="por'+(cls?' '+cls:'')+'" style="background-image:url(img/r-'+h.id+'.webp)"></div>';
+const lit=z=>(S.zc[z]||0)>=LIT;
+const isGold=h=>HZ(h).every(lit);
+const canBuild=h=>Object.keys(h.cost).every(m=>S.m[m]>=h.cost[m]);
+function prog(h){let n=0,d=0;for(const m in h.cost){d+=h.cost[m];n+=Math.min(S.m[m],h.cost[m])}return d?n/d:1}
+// ===== 主畫面 =====
+function render(popId){
+ $('mats').innerHTML=MATS.map(([m,nm])=>'<div class="mt" id="mt-'+m+'"><span class="v">'+ico(m)+S.m[m]+'</span><small>'+nm+'</small></div>').join('');
+ $('isl').innerHTML=HOUSES.slice().sort((a,b)=>a.pos.t-b.pos.t).map(h=>{const b=S.built[h.l],p=h.pos;
+  return '<div class="h'+(b?(isGold(h)?' night':''):' bp')+(popId===h.id?' pop':'')+'" data-h="'+h.id+'" style="left:'+p.l+'%;top:'+p.t+'%;width:'+p.w+'%"><img src="img/h-'+h.id+'.webp" alt="'+h.house+'"></div>'}).join('')+
+  HOUSES.map(h=>{const b=S.built[h.l],p=h.pos;
+  return '<div class="lb'+(b?'':' bp')+'" style="left:'+(p.l+p.w/2)+'%;top:'+(p.t+(h.id==='castle'?4:2))+'%">'+h.n+'課 '+h.house+(b?(isGold(h)?' ✨':''):'<span class="pg"><u style="width:'+Math.round(prog(h)*100)+'%"></u></span>')+'</div>'}).join('');
+ const nb=HOUSES.filter(h=>S.built[h.l]).length;
+ $('bBook').textContent='圖鑑 '+nb+'/'+HOUSES.length;
+ $('fin').innerHTML=nb===HOUSES.length?'<div class="pn done">🎉 六棟房子都蓋好了！<br>🌉 通往下一座島的橋正在修，第 1–6 課的島準備中。</div>':'';
+ renderReq();
+}
+$('isl').onclick=e=>{const d=e.target.closest('[data-h]');if(!d)return;const h=HOUSES.find(x=>x.id===d.dataset.h);
+ if(S.built[h.l])showBook('r',h.id);else showBuild()};
+// ===== 每日委託 =====
+function reqToday(){
+ if(S.req&&S.req.day===today())return S.req;
+ const last=S.req&&S.req.l,cnt=h=>UNIT(h.l).qs.filter(q=>S.qr[q.q]===1).length;
+ const pool=HOUSES.filter(h=>h.l!==last).sort((a,b)=>cnt(a)-cnt(b)),low=pool.filter(h=>cnt(h)===cnt(pool[0]));
+ const h=low[Math.random()*low.length|0];
+ S.req={day:today(),l:h.l,got:0,on:false,claimed:false};save();return S.req}
+const HOF=l=>HOUSES.find(h=>h.l===l);
+function renderReq(){const r=reqToday(),h=HOF(r.l),here=S.built[h.l];
+ let btn='',body;
+ if(r.claimed)body='謝謝你！明天會有新的委託喔。';
+ else{body='「'+h.ask+'幫我答對第'+h.n+'課 '+REQ_N+' 題，送你 '+REQ_AMT+' 個'+MN[h.give]+'。」';
+  btn=!r.on?'<button class="bt y" data-r="on">接委託</button>':r.got>=REQ_N?'<button class="bt y" data-r="claim">領獎勵 '+MN[h.give]+' +'+REQ_AMT+'</button>':'<button class="bt" data-r="go">去答第'+h.n+'課</button>'}
+ $('req').innerHTML=por(h)+'<div class="tx"><b>'+h.res+'的委託</b>'+(here?'':'<span class="pr">（房子蓋好就搬來）</span>')+'<p>'+body+'</p>'+
+  (r.on&&!r.claimed?'<span class="pr">進度 '+Math.min(r.got,REQ_N)+' / '+REQ_N+'</span>':'')+btn+'</div>'}
+$('req').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=S.req,h=HOF(r.l),a=b.dataset.r;
+ if(a==='on'){r.on=true;save();startQuiz(r.l)}
+ else if(a==='go')startQuiz(r.l);
+ else if(a==='claim'&&!r.claimed&&r.got>=REQ_N){r.claimed=true;S.m[h.give]+=REQ_AMT;save();render();bump(h.give);
+  sheet('<div style="display:flex;justify-content:center">'+por(h)+'</div><h2>'+h.res+'：謝謝你！</h2><div class="res">得到 <span class="got">'+ico(h.give)+MN[h.give]+' +'+REQ_AMT+'</span></div><div class="r2"><button class="bt y" data-a="close">好</button></div>')}};
+// ===== 答題 =====
+let Q=null;
+// 出題：先拿上次答錯的（最多 2 題），再拿沒做過的，最後才是答對過的
+function pickRound(pool,n){const qr=S.qr,f=r=>shuffle(pool.filter(q=>qr[q.q]===r));
+ const wrong=f(0),fresh=shuffle(pool.filter(q=>!(q.q in qr))),right=f(1);
+ return shuffle([...wrong.slice(0,2),...fresh,...wrong.slice(2),...right].slice(0,n))}
+function pickLesson(){
+ sheet('<h2>要答哪一課？</h2><div class="sub">一輪 '+ROUND+' 題，答對一題拿 1 個材料，全對再送 1 顆金星</div><div class="ls">'+
+  HOUSES.map(h=>{const u=UNIT(h.l),ok=u.qs.filter(q=>S.qr[q.q]===1).length;return '<button class="bt" data-a="quiz" data-l="'+h.l+'">'+u.name+'<small>答對過 '+ok+'/'+u.qs.length+'</small></button>'}).join('')+
+  '<button class="bt y" data-a="quiz" data-l="mix">第 7–12 課混合</button></div><div class="r2"><button class="bt" data-a="close">先不要</button></div>')}
+function startQuiz(l){const pool=l==='mix'?BANK.flatMap(u=>u.qs.map(q=>Object.assign({u:u.id},q))):UNIT(l).qs.map(q=>Object.assign({u:l},q));
+ Q={l,list:pickRound(pool,ROUND),i:0,res:[],gain:{w:0,b:0,t:0,g:0,s:0},lit:[]};showQ()}
+const lname=l=>l==='mix'?'第 7–12 課混合':UNIT(l).name;
+function dots(){return '<div class="dots">'+Q.list.map((_,i)=>'<span class="'+(Q.res[i]===true?'ok':Q.res[i]===false?'no':i===Q.i?'cur':'')+'"></span>').join('')+'</div>'}
+function showQ(){const q=Q.list[Q.i];Q.order=shuffle(q.o.map((_,i)=>i));
+ sheet('<div class="qtop"><span>'+lname(Q.l)+'</span><button class="qx" data-a="quit">✕ 先離開</button></div>'+dots()+
+  '<div class="q"><small>'+q.k+'</small>'+q.q+'</div>'+Q.order.map(k=>'<button class="opt" data-a="pick" data-i="'+k+'">'+q.o[k]+'</button>').join('')+'<div id="exw"></div>')}
+// 答對掉哪一種材料：還沒蓋的房子最缺什麼，就比較容易掉什麼
+function drop(){const need={w:1,b:1,t:1,g:1};
+ HOUSES.filter(h=>!S.built[h.l]).forEach(h=>{for(const m in need)need[m]+=Math.max(0,h.cost[m]-S.m[m])});
+ let r=Math.random()*Object.values(need).reduce((a,b)=>a+b,0);for(const m in need){r-=need[m];if(r<0)return m}return 'w'}
+function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);S.total++;S.qr[q.q]=ok?1:0;
+ document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('ok');else if(i===k)b.classList.add('no');b.disabled=true});
+ let extra='',m=null;
+ if(ok){S.right++;m=drop();S.m[m]++;Q.gain[m]++;floatAt(btn,'+1 '+MN[m]);
+  if(q.z){const was=lit(q.z);S.zc[q.z]=(S.zc[q.z]||0)+1;if(!was&&lit(q.z)){Q.lit.push(q.z);extra='<br>✨ 生字「'+q.z+'」亮起來了！'}}
+  const r=S.req;if(r&&r.on&&!r.claimed&&r.l===q.u)r.got++}
+ save();render();if(m)bump(m);
+ $('exw').innerHTML='<div class="ex"><b>'+(ok?'答對了！':'正確答案是：'+q.o[q.a])+'</b><br>'+q.ex+extra+'</div><div class="r2"><button class="bt y" data-a="next">'+(Q.i+1<Q.list.length?'下一題 →':'看結果')+'</button></div>';
+ document.querySelector('.dots').outerHTML=dots();
+ setTimeout(()=>{const x=$('exw');if(x)x.scrollIntoView({behavior:'smooth',block:'end'})},50)}
+function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
+ const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.m.s++;Q.gain.s++}
+ // 生字全亮的課：卡片變金卡，房子蓋好的話變夜景版
+ const newGold=HOUSES.filter(h=>!S.gold[h.l]&&isGold(h));newGold.forEach(h=>S.gold[h.l]=1);save();render();
+ const g=MATS.filter(([m])=>Q.gain[m]).map(([m,nm])=>'<span class="got">'+ico(m)+nm+' +'+Q.gain[m]+'</span>').join(' ')||'這次沒有拿到材料，看看解釋再試一次！';
+ sheet('<h2>'+(all?'全對！太厲害了 🎉':'這一輪完成了！')+'</h2>'+dots()+'<div class="res">答對 '+n+' / '+Q.list.length+' 題'+(all?'，多送 1 顆金星':'')+'<br>'+g+
+  (Q.lit.length?'<br>✨ 新亮起的生字：'+Q.lit.join('、'):'')+
+  newGold.map(h=>'<br>🌟 第'+h.n+'課的生字全亮了！'+h.res+'的卡變成金卡'+(S.built[h.l]?'，'+h.house+'變成夜景版':'')).join('')+
+  '</div><div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt y" data-a="build">去蓋房子</button></div><div class="r2"><button class="bt g" data-a="quiz" data-l="'+Q.l+'">再答一輪</button></div>');
+ Q=null}
+function floatAt(el,t){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='float';f.textContent=t;f.style.left=(r.right-110)+'px';f.style.top=r.top+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+function bump(m){const e=$('mt-'+m);if(!e)return;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+// ===== 蓋房子 =====
+function costHTML(h){return '<div class="cost">'+MATS.filter(([m])=>h.cost[m]).map(([m,nm])=>'<span class="'+(S.m[m]>=h.cost[m]?'ok':'')+'"><i class="i-'+m+'"></i>'+nm+' '+Math.min(S.m[m],h.cost[m])+'/'+h.cost[m]+'</span>').join('')+'</div>'}
+function showBuild(){
+ sheet('<h2>蓋房子</h2><div class="sub">材料夠了就能蓋，蓋好居民就會搬進來</div>'+HOUSES.map(h=>{const b=S.built[h.l];
+  return '<div class="hs'+(b?'':' bp')+'"><img src="img/h-'+h.id+'.webp" alt=""><div class="tx"><b>第'+h.n+'課・'+h.house+'</b>'+
+   (b?'✓ 蓋好了，'+h.res+'住在這裡'+(isGold(h)?'（夜景版 ✨）':''):costHTML(h))+'</div>'+
+   (b?'':'<button class="bt '+(canBuild(h)?'y':'')+'" data-a="mk" data-h="'+h.id+'"'+(canBuild(h)?'':' disabled')+'>蓋！</button>')+'</div>'}).join('')+
+  '<div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt g" data-a="pick">去答題</button></div>')}
+function build(h){if(S.built[h.l]||!canBuild(h))return;for(const m in h.cost)S.m[m]-=h.cost[m];S.built[h.l]=today();save();close();render(h.id);
+ setTimeout(()=>{sheet('<h2>'+h.house+'蓋好了！</h2><div style="position:relative" id="sp"><img class="big-h" src="img/h-'+h.id+'.webp" alt=""></div>'+
+  '<div style="display:flex;gap:10px;align-items:center;justify-content:center">'+por(h)+'<div style="font-size:17px;line-height:1.6"><b>'+h.res+'</b>搬進來了！<br><span style="font-size:14px;color:var(--sub)">已經收進圖鑑</span></div></div>'+
+  '<div class="mini">第'+h.n+'課的生字每個答對 '+LIT+' 次就會亮，全部亮起來，'+h.house+'會變成夜景版</div><div class="r2"><button class="bt" data-a="close">回小鎮</button><button class="bt y" data-a="book" data-h="'+h.id+'">看圖鑑</button></div>');
+  sparkleIn($('sp'))},700)}
+function sparkleIn(el){if(!el)return;for(let i=0;i<6;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✨','⭐','✨','🎉','✨','⭐'][i];
+ s.style.left=(15+Math.random()*70)+'%';s.style.top=(Math.random()*70)+'%';s.style.animationDelay=(i*.1)+'s';el.appendChild(s);setTimeout(()=>s.remove(),1500)}}
+// ===== 圖鑑：建築／居民／生字卡 =====
+let BT='r',BSEL=null;
+function stars(h){const z=HZ(h),n=z.filter(lit).length;return '<span class="st">'+'★'.repeat(n)+'<i>'+'★'.repeat(z.length-n)+'</i></span>'}
+function ztiles(h){return '<div class="zs">'+HZ(h).map(z=>{const c=Math.min(S.zc[z]||0,LIT);return '<div class="zt'+(c>=LIT?' on':'')+'">'+z+'<small>'+c+'/'+LIT+'</small></div>'}).join('')+'</div>'}
+function showBook(tab,sel){if(tab)BT=tab;BSEL=sel||BSEL;const nb=HOUSES.filter(h=>S.built[h.l]).length;
+ let body='';
+ if(BT==='r'){body='<div class="cards">'+HOUSES.map(h=>{const b=S.built[h.l];
+   return b?'<div class="cd'+(isGold(h)?' gold':'')+(BSEL===h.id?' sel':'')+'" data-a="sel" data-h="'+h.id+'">'+por(h)+'<b>'+h.res+'</b>'+h.n+'課・'+h.house+'<br>'+stars(h)+'</div>'
+    :'<div class="cd off"><div class="q2">?</div>'+h.n+'課・'+h.house+'<br>房子蓋好就搬來</div>'}).join('')+'</div>';
+  const h=HOUSES.find(x=>x.id===BSEL&&S.built[x.l])||HOUSES.find(x=>S.built[x.l]);
+  body+=h?'<div class="det"><b>'+h.res+'</b> '+stars(h)+'<br>第'+h.n+'課的生字，每個答對 '+LIT+' 次就亮一個：'+ztiles(h)+'全亮 → 金卡，'+h.house+'變成夜景版'+(isGold(h)?' ✨ 已達成！':'')+'</div>'
+   :'<div class="det">還沒有居民。答題拿材料，蓋好第一棟房子，居民就會搬進來！</div>'}
+ else if(BT==='h'){body='<div class="cards">'+HOUSES.map(h=>{const b=S.built[h.l];
+   return '<div class="cd'+(b?(isGold(h)?' gold':''):' off')+'"><img class="hi" src="img/h-'+h.id+'.webp" alt=""><b>'+(b?h.house:'？？？')+'</b>第'+h.n+'課'+(b&&isGold(h)?'・夜景版':'')+'</div>'}).join('')+'</div>'}
+ else{body=HOUSES.map(h=>'<div class="zl">'+UNIT(h.l).name+'</div>'+ztiles(h)).join('')+'<div class="mini">每個字答對 '+LIT+' 次就會亮。現在的字是從課文語詞挑的，之後會換成課本的生字表。</div>'}
+ sheet('<h2>小鎮圖鑑</h2><div class="sub">已收集 '+nb+' / '+HOUSES.length+'</div><div class="tabs">'+[['h','建築'],['r','居民'],['z','生字卡']].map(([k,t])=>'<button class="bt'+(BT===k?' on':'')+'" data-a="tab" data-t="'+k+'">'+t+'</button>').join('')+'</div>'+body+
+  '<div class="r2"><button class="bt y" data-a="close">回小鎮</button></div>')}
+// ===== 面板 =====
+function sheet(h){$('sheet').innerHTML=h;$('veil').classList.add('on');$('sheet').scrollTop=0}
+function close(){$('veil').classList.remove('on')}
+$('veil').onclick=e=>{if(e.target.id==='veil'&&!Q){close();return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='close'){Q=null;close()}
+ else if(a==='quit'){Q=null;close();render()}
+ else if(a==='quiz')startQuiz(b.dataset.l);
+ else if(a==='pick'&&b.dataset.i!=null)answer(+b.dataset.i,b);
+ else if(a==='pick')pickLesson();
+ else if(a==='next')nextQ();
+ else if(a==='build')showBuild();
+ else if(a==='mk')build(HOUSES.find(h=>h.id===b.dataset.h));
+ else if(a==='book')showBook('r',b.dataset.h);
+ else if(a==='tab')showBook(b.dataset.t);
+ else if(a==='sel')showBook('r',b.dataset.h)};
+$('go').onclick=pickLesson;$('bBuild').onclick=showBuild;$('bBook').onclick=()=>showBook();
+if(PREVIEW){$('test').style.display='flex';
+ $('t1').onclick=()=>{MATS.forEach(([m])=>S.m[m]+=10);save();render()};
+ $('t2').onclick=()=>{S.req.day='';reqToday();render()};
+ $('t3').onclick=()=>{HOUSES.forEach(h=>HZ(h).forEach(z=>S.zc[z]=Math.max(S.zc[z]||0,LIT)));HOUSES.forEach(h=>S.gold[h.l]=1);save();render()}}
+if(PNAME){$('who').textContent=PNAME+'的小鎮';$('av').textContent=PNAME[0]}
+render();
+</script>
+</body>
+</html>

@@ -121,7 +121,7 @@ UI=rep(UI,"+'\" width=\"160\" height=\"72\"></canvas>'","+'\" width=\"160\" heig
 UI=rep(UI,"+(l[4]?'<b class=\"bd\">！</b>':'')+","+(l[4]?'<b class=\"bd\">！</b>':'')+(l[0]===\"dressup\"&&dsNew()?'<b class=\"dsnew\">新！</b>':'')+")
 # ---- 國語・小鎮（弟弟，獨立頁 town/，村子首頁的國語卡片是入口）----
 # TOWN_LIVE=False：只有試玩版（網址含 /preview/）會出現入口；家長說可以上正式版時改成 True，並把 preview/town 複製到根目錄 town/
-TOWN_LIVE=False
+TOWN_LIVE=True
 TW='''const TOWN_LIVE=__LIVE__;
 function twOn(){return TOWN_LIVE||location.pathname.indexOf("/preview/")>=0}
 function twOpen(){return twOn()&&grade()===4}

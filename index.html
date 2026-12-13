@@ -1423,6 +1423,16 @@ function dsData(){try{return JSON.parse(localStorage.getItem((location.pathname.
 function dsNew(){const d=dsData();return !d||!d.total}
 function dsAccTxt(){const d=dsData();return d&&d.total?"已練 "+d.total+" 題・正確率 "+Math.round(d.right/d.total*100)+"%":"還沒開始練習"}
 function dsGo(){location.href="dressup/?p="+encodeURIComponent(DB.cur||"")}
+const TOWN_LIVE=true;
+function twOn(){return TOWN_LIVE||location.pathname.indexOf("/preview/")>=0}
+function twOpen(){return twOn()&&grade()===4}
+function twData(){try{return JSON.parse(localStorage.getItem((location.pathname.indexOf("/preview/")>=0?"zc_town_v1_":"zc_town_live_")+DB.cur))||null}catch(e){return null}}
+function twNew(){const d=twData();return !d||!d.total}
+function twAccTxt(){const d=twData();return d&&d.total?"已練 "+d.total+" 題・正確率 "+Math.round(d.right/d.total*100)+"%":"還沒開始練習"}
+function twGo(){location.href="town/?p="+encodeURIComponent(DB.cur||"")}
+function chiCard(){if(dsOpen())return["dressup","國文 · 衣櫥","換裝收集：答對拿布料、做新衣服",dsAccTxt(),false,true];
+ if(twOpen())return["town","國語 · 小鎮","蓋房子收集：答對拿材料、蓋房子、收集居民",twAccTxt(),false,true];
+ return["chinese","國文 · 書院","修復解謎：修書、找錯字、補成語",dsOn()?"國一先開放，國小的題目準備中":"即將開放",false,false]}
 function zones(){
  const H=360,IS=[[44,52],[116,118],[44,184],[116,250],[44,316]];
  const L=[["農場 · 數學","farm",!!weakest()],["小鎮 · 英文","shop",enWeak()],["洞穴 · 自然","cvmap",false],["書院 · 國文 🔒",null,false],[fsOpen()?"港口 · 社會":"港口 · 社會 🔒",fsOpen()?"fsmap":null,false]];
@@ -1435,8 +1445,8 @@ const mathAcc=()=>{let a=0,c=0;for(const k in S.stats){a+=S.stats[k].a;c+=S.stat
 function cards(){
  const ma=mathAcc(),ea=enAcc(),pr=x=>x.a?"已練 "+x.a+" 題・正確率 "+Math.round(x.c/x.a*100)+"%":"還沒開始練習";
  const L=[["farm","數學 · 農場","養成：答對澆水、作物長大",pr(ma),!!weakest(),true],["shop","英文 · 小店","經營：答對上菜、客人坐滿店",pr(ea),enWeak(),true],
-  ["cvmap","自然 · 洞穴","探險打怪：答對攻擊、答錯被反擊",cvAccTxt(),false,true],[dsOpen()?"dressup":"chinese",dsOpen()?"國文 · 衣櫥":"國文 · 書院",dsOpen()?"換裝收集：答對拿布料、做新衣服":"修復解謎：修書、找錯字、補成語",dsOpen()?dsAccTxt():dsOn()?"國一先開放，國小的題目準備中":"即將開放",false,dsOpen()],[fsOpen()?"fsmap":"social","社會 · 港口","釣魚收集：答對釣到魚、答錯釣到垃圾",fsAccTxt(),false,fsOpen()]];
- return L.map(l=>'<button class="card'+(l[5]?"":" lock")+'" '+(l[5]?'onclick="'+(l[0]==="dressup"?'dsGo()':'go(\''+l[0]+'\')')+'"':'disabled')+'>'+(l[0]==="dressup"?'<img class="dsimg" src="dressup/img/card.webp" alt="">':'<canvas class="thumb" data-g="'+(l[0]==="cvmap"?"nature":l[0]==="fsmap"?"social":l[0])+'" width="160" height="72"></canvas>')+(l[4]?'<b class="bd">！</b>':'')+(l[0]==="dressup"&&dsNew()?'<b class="dsnew">新！</b>':'')+'<div class="cap"><b>'+(l[5]?"":"🔒 ")+l[1]+'</b><span>'+l[2]+'</span><span>'+l[3]+'</span></div></button>').join("");
+  ["cvmap","自然 · 洞穴","探險打怪：答對攻擊、答錯被反擊",cvAccTxt(),false,true],chiCard(),[fsOpen()?"fsmap":"social","社會 · 港口","釣魚收集：答對釣到魚、答錯釣到垃圾",fsAccTxt(),false,fsOpen()]];
+ return L.map(l=>'<button class="card'+(l[5]?"":" lock")+'" '+(l[5]?'onclick="'+(l[0]==="dressup"?'dsGo()':l[0]==="town"?'twGo()':'go(\''+l[0]+'\')')+'"':'disabled')+'>'+(l[0]==="dressup"?'<img class="dsimg" src="dressup/img/card.webp" alt="">':l[0]==="town"?'<img class="dsimg" src="town/img/card.webp" alt="">':'<canvas class="thumb" data-g="'+(l[0]==="cvmap"?"nature":l[0]==="fsmap"?"social":l[0])+'" width="160" height="72"></canvas>')+(l[4]?'<b class="bd">！</b>':'')+((l[0]==="dressup"&&dsNew())||(l[0]==="town"&&twNew())?'<b class="dsnew">新！</b>':'')+'<div class="cap"><b>'+(l[5]?"":"🔒 ")+l[1]+'</b><span>'+l[2]+'</span><span>'+l[3]+'</span></div></button>').join("");
 }
 const V={
  code(){const o=XP.mode==="out";return '<h1>'+(o?"備份進度":"匯入進度")+'</h1><div class="panel"><div class="sub">'+(o?"把下面整段代碼複製起來，到另一台裝置按「用進度代碼匯入」貼上，進度就會過去。":"貼上另一台裝置複製的進度代碼。同名同年級的玩家會被覆蓋。")+'</div><textarea id="codeta" class="inp" rows="6" style="font-size:13px" '+(o?'readonly':'oninput="XP.text=this.value"')+'>'+esc(XP.text)+'</textarea>'+(XP.err?'<div style="margin-top:6px;font-weight:700">'+XP.err+'</div>':'')+'</div>'+(o?'<button class="main" onclick="cpCode()">複製代碼</button>':'<button class="main" onclick="impGo()">匯入</button>')+'<div style="text-align:center;margin-top:10px"><button class="link" onclick="go(\'profile\')">返回</button></div>'},

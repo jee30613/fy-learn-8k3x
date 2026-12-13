@@ -85,3 +85,9 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 出題：每輪 5 題，先出上次答錯的（最多 2 題），再出沒做過的，最後才是答對過的；每題對錯存在存檔的 qr。
 - 規則：答對 1 塊布料，一輪 5 題全對加 2 塊；起始 3 塊。衣服 制服3／宋6／唐8，髮型 馬尾2／丸子3／長捲4。
 - 2026-12-12 試玩版加入：弟弟 南一 4上 第一～三單元（soc4.json：soc4a1-3 交通與訊息 50 題、soc4b1-2 地圖上的家鄉 35 題、soc4c1-2 認識家鄉景觀 55 題），依南一「四上社會重點歸納（學用版）」；姊姊 翰林 7上 地理、歷史、公民第 1～4 章 143 題（src/banks/soc7-14.json，檔名排序在 soc7.json 前面，選單依章節順序），依翰林課程計畫的章節重點。兩者都只在試玩版；之後跑 deploy.py 會一起上正式版。
+
+## 國語小鎮（弟弟，翰林四上國語）
+- 頁面：src/town/tpl.html + bank_src.py（產生 src/banks/chi4.json）+ build.py → preview/town/；家長說好才跑 src/town/release.py → town/。
+- 村子入口：src/build.py 的 TOWN_LIVE（2026-12-13 上線，True）。小四玩家的國語卡進小鎮。存檔：試玩 zc_town_v1_<id>，正式 zc_town_live_<id>。
+- 海邊島 = 第 7–12 課，80 題。課文內容題只留至少兩個公開來源對得上的；生字卡的字是暫定（從課文語詞挑），拿到課本生字表再換。
+- 所有島、房子、居民都用媽媽的 Gemini 圖，不要用程式畫。試玩用按鈕只在 /preview/ 出現。
