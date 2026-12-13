@@ -215,6 +215,17 @@ function tierOf(n){for(const t of TIER)if(n>=t[0])return t;return null}
 function nextTier(n){const t=[1,3,6,10].find(x=>x>n);return t?"再釣 "+(t-n)+" 次換"+["銅框","銀框","金框","彩虹框"][[1,3,6,10].indexOf(t)]:"已經是最高級的彩虹框"}
 function f2Loading(g){g.fillStyle="#1d5f8f";g.fillRect(0,0,CW2,CH2);outText(g,"港口準備中…",CW2/2,CH2/2,40,"#ffffff")}
 
+// 遊戲選單的港口小圖（新畫面）：目前港口、姊弟拋竿、魚跳出水面
+let THC=null;
+if(typeof Scene!=="undefined"){const oTS=Scene.th_social;Scene.th_social=function(T){
+ if(fs2On()){f2Load();if(f2Ready()){const c=ctx.canvas,w=480,h=216;if(c.width!==w){c.width=w;c.height=h;c.style.imageRendering="auto"}
+  if(!THC){THC=document.createElement("canvas");THC.width=CW2;THC.height=CH2}const o=THC.getContext("2d"),lv=FS().lv,L=LAY2[lv-1];
+  harbor2(o,T*1000,lv,{});
+  const jp=(T%3.2)/1.3;if(jp<1){const ids=FISH.filter(x=>x.lv<=lv&&x.s>=1&&x.s<4),fi=ids[Math.floor(T/3.2)%ids.length],im=FI2["f-"+fi.id];
+   if(im&&im.width){const fw=110,fh=fw*im.height/im.width,x=L.bx+90+jp*150,y=L.wl-Math.sin(jp*Math.PI)*120;o.save();o.translate(x,y);o.rotate(-0.9+jp*1.8);o.drawImage(im,-fw/2,-fh/2,fw,fh);o.restore();if(jp<.15||jp>.85)ring(o,jp<.5?L.bx+90:L.bx+240,L.wl+4,(jp<.5?jp:jp-.85)/.15)}}
+  const g=c.getContext("2d");g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;const cw=720,ch=cw*h/w,cx=Math.max(0,Math.min(CW2-cw,L.fx-160)),cy=Math.max(0,Math.min(CH2-ch,L.fy-KIDH-28));
+  g.drawImage(THC,cx,cy,cw,ch,0,0,w,h);return}}
+ return oTS.apply(this,arguments)}}
 window.fsThumb=function(g,T){if(fs2On()){f2Load();const im=FI2["bg"+(FS().lv-1)];if(f2Ready()&&im&&im.width){g.save();g.imageSmoothingEnabled=true;g.drawImage(im,0,im.height*.12,im.width,im.width*72/160,0,0,160,72);g.restore()}else{g.fillStyle="#1d5f8f";g.fillRect(0,0,160,72)}return}const old=g.getTransform?g.getTransform():null;g.save();g.translate(0,-28);harbor(g,T*1000,FS().lv,{idle:true});g.restore()};
 // ---------- 一輪釣魚 ----------
 let F=null,LOOP=0,cvEl=null;

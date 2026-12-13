@@ -112,3 +112,10 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 程式 src/shop2.js，位置 src/shop2-layout.json（背景原圖 1200×900 座標：每級的門口、等候點、店員、桌子、裝飾）。圖在 <頁面>/shop/img/：bg1–4（碼頭小餐車、地中海咖啡館、旅人餐廳、豪華郵輪）、t1–4 各級桌椅、c0–9 十國客人、girl（姊姊端盤）、boy（弟弟招手）、9 件裝飾。
 - 玩法、題目、價錢、座位數都沒改：接手 Scene.customer/serve/resetCrowd/drawShop/th_shop，答對客人入座、姊姊端菜過去；答錯客人掉眼淚慢慢走；貴賓有皇冠和金光；等候客人頭上泡泡顯示想吃的菜。
 - 開關：build.py 的 SH2_LIVE=False（只在試玩版）。上正式版：改 True，把 preview/shop 複製到根目錄 shop/，跑 deploy.py。
+
+## 新港口釣魚 fs2（2026-12-13 上正式版，FS2_LIVE=True，圖在 harbor/img/ 和 preview/harbor/img/）
+- 家長選「熱血釣魚漫畫」，用 Gemini 畫 10 張（原圖 /mnt/project-files/zhishi-cun/fish/raw/，切圖 fish/tools/cutfish.py，切好在 fish/cut/）。
+- 程式在 src/fish.js 的 FS2 區塊：800×600 畫布，LAY2 每級腳底／海平面／浮標，GRIP 手握點，RODP 釣竿尾／尖。四個港口：小漁村碼頭／南方澳／成功／東港。
+- 姊姊紅帽紅背心、弟弟綠帽橘衣，各 3 個表情（等待／開心／垃圾抓頭）。拋竿、咬鉤、拉魚、漫畫特寫（稀有紫、魚王金）、答錯拉垃圾。
+- 新魚 6 種（午仔魚、白鯧魚、紅甘、鰹魚、黃鰭鮪、龍膽石斑，n2）。魚卡收藏冊：釣到 1／3／6／10 次換銅／銀／金／彩虹框。海龜：S.fish.jk 每 10 件垃圾送 1 魚餌（滿了送 5 金幣）。
+- 遊戲選單封面 Scene.th_social：目前港口、姊弟拋竿、魚跳出水面。舊存檔（dex、釣竿、魚餌、港口等級）照用。

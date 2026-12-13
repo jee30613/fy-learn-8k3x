@@ -79,7 +79,7 @@ SOC={4:[],7:[]}
 for f in sorted(glob.glob(H+'/banks/soc*.json')):
     for u in json.load(open(f,encoding='utf8')):SOC[u['grade']].append(u)
 # FS2_LIVE=False：新的漫畫風港口只在試玩版出現；家長說可以上正式版時改成 True，並把 preview/harbor 複製到根目錄 harbor/
-FS2_LIVE=False
+FS2_LIVE=True  # 2026-12-13 家長說釣魚新畫風上正式版
 FISH=open(H+'/fish.js',encoding='utf8').read().replace('__SOCDATA__',json.dumps(SOC,ensure_ascii=False)).replace('__FS2LIVE__','true' if FS2_LIVE else 'false')
 EN=[]
 for f in sorted(glob.glob(H+'/banks/en*.json')):EN+=json.load(open(f,encoding='utf8'))
