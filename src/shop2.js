@@ -8,8 +8,8 @@ const on=()=>SH2_LIVE||location.pathname.indexOf("/preview/")>=0;
 window.sh2On=on;
 const IM={},NC=10;let ready=false,loading=false;
 function load(){if(loading)return;loading=true;
- const L=["bg1","bg2","bg3","bg4","t1","t2","t3","t4","girl","boy","sign","vase","plant","lamp","paint","bunting","cat","phono","tank"];
- for(let i=0;i<NC;i++)L.push("c"+i,"s"+i);
+ const L=["bg1","bg2","bg3","bg4","T1","T2","T3","T4","H1","H2","H3","H4","girl","boy","sign","vase","plant","lamp","paint","bunting","cat","phono","tank"];
+ for(let i=0;i<NC;i++)L.push("c"+i,"p"+i);
  let left=L.length;L.forEach(n=>{const i=new Image();i.onload=i.onerror=()=>{if(--left===0)ready=true};i.src=B+n+".webp";IM[n]=i})}
 const WIN=LAY.win,CW=960,CH=Math.round(960*WIN[3]/WIN[2]);
 const lv=()=>String(Math.min(4,Math.max(1,(S.shop&&S.shop.lv)||1)));
@@ -17,15 +17,18 @@ const persp=y=>{const p=LAY.py,t=Math.max(0,Math.min(1,(y-p[0])/(p[1]-p[0])));re
 const rnd=(a,b)=>a+Math.random()*(b-a);
 // ---- 位置 ----
 function tbl(L,i){const t=LAY.lv[L].tables;return t[i]||t[0]}
-// 桌椅圖上的座位、盤子位置用桌椅圖本身的像素（shop2-layout.json 的 tt），換算到背景座標
-function tGeo(L,i){const t=tbl(L,i),im=IM["t"+L],p=persp(t[1]),iw=im&&im.width||300,ih=im&&im.height||250,s=LAY.tt[L].w*p/iw;return{x0:t[0]-iw*s/2,y0:t[1]-ih*s,s,p,t}}
-function seatPos(L,s){const g=tGeo(L,s>>1),f=LAY.tt[L].seats[s&1];return[g.x0+f[0]*g.s,g.y0+f[1]*g.s,g.p,!!f[2]]}
-function dishPos(L,s){const g=tGeo(L,s>>1),f=LAY.tt[L].dish[s&1];return[g.x0+f[0]*g.s,g.y0+f[1]*g.s,g.p]}
-// 坐姿圖 s0–s9：身體朝右；臀部（hf）對準椅面座位點，座位在桌子右半邊就左右翻成朝左
-function seatFlip(L,s){const im=IM["t"+L],iw=im&&im.width||300;return LAY.tt[L].seats[s&1][0]>iw/2}
-function sitter(g,o,T){const k=o.k||0,im=IM["s"+k];if(!im||!im.width)return;const H=LAY.chH*LAY.sitH*o.p,w=im.width*H/im.height,hf=LAY.hf[k]||.65,by=Math.sin(T*2.4+(o.w||0))*1.5;
- g.save();g.translate(o.X,o.Y+by);if(seatFlip(lv(),o.seat||0))g.scale(-1,1);g.drawImage(im,-w/2,-H*hf,w,H);g.restore()}
-function servePos(L,s){const t=tbl(L,s>>1),p=persp(t[1]),w=LAY.tt[L].w*p;return[t[0]+(s&1?.42:-.42)*w,t[1]+18]}
+// 桌子、椅子、坐著的客人分開畫（shop2-layout.json 的 fur）。桌子在中間，左右各一張椅子，右邊的椅子和客人左右翻轉
+const F=LAY.fur;
+function tGeo(L,i){const t=tbl(L,i),p=persp(t[1]),k=F.k*p,kf=k*F.kf,kt=kf*F.kt,T=IM["T"+L],C=IM["H"+L],
+ tw=(T&&T.width||250)*kt,th=(T&&T.height||250)*kt,cw=(C&&C.width||160)*kf,ch=(C&&C.height||260)*kf;
+ return{t,p,k,kf,kt,tw,th,cw,ch,x0:t[0]-tw/2,y0:t[1]-th,gap:tw*.5+cw*F.gx}}
+function chairPos(L,s){const g=tGeo(L,s>>1),r=s&1;return{x0:g.t[0]+(r?g.gap:-g.gap)-g.cw/2,y0:g.t[1]-g.ch+4*g.p,g,r}}
+function seatPos(L,s){const c=chairPos(L,s),f=F.seat[L];return[c.x0+c.g.cw*(c.r?1-f[0]:f[0]),c.y0+c.g.ch*f[1],c.g.p,false]}
+function dishPos(L,s){const g=tGeo(L,s>>1),f=F.dish[L][s&1];return[g.x0+g.tw*f[0],g.y0+g.th*f[1],g.p]}
+function chair(g,L,s){const c=chairPos(L,s),im=IM["H"+L];if(!im||!im.width)return;g.save();g.translate(c.x0+(c.r?c.g.cw:0),c.y0);if(c.r)g.scale(-1,1);g.drawImage(im,0,0,c.g.cw,c.g.ch);g.restore()}
+function sitter(g,o,T){const k=o.k||0,im=IM["p"+k];if(!im||!im.width)return;const sc=F.k*o.p,w=im.width*sc,h=im.height*sc,hp=F.hip[k]||[.32,.65],r=(o.seat||0)&1,by=Math.sin(T*2.4+(o.w||0))*1.2;
+ g.save();g.translate(o.X,o.Y+by);if(r)g.scale(-1,1);g.drawImage(im,-w*hp[0],-h*hp[1],w,h);g.restore()}
+function servePos(L,s){const g=tGeo(L,s>>1);return[g.t[0]+(s&1?.22:-.22)*g.tw,g.t[1]+16*g.p]}
 // ---- 店員 ----
 const girl={x:0,y:0,st:"idle",dir:1,L:"",job:null,t:0},boy={wave:0};
 let jobs=[],parts=[],lastT=0,lastK=-1,lastWait=null;
@@ -93,7 +96,7 @@ function person(g,o,T,L,full){
 function curItem(){try{return typeof Q!=="undefined"&&Q&&Q.subj==="en"?Q.item:null}catch(e){return null}}
 function curVip(){const it=curItem();return!!(it&&it.vip)}
 function scene(g,L,T,full){
- const V=LAY.lv[L],t=S.tech||{},items=[],tt=LAY.tt[L],n=SEATN[S.shop.lv-1]>>1,fake=[];
+ const V=LAY.lv[L],t=S.tech||{},items=[],n=SEATN[S.shop.lv-1]>>1,fake=[];
  if(!full)for(let s=0;s<Math.min(n*2,4);s++){const p=seatPos(L,s);fake.push({X:p[0],Y:p[1],p:p[2],k:(s*3+1)%NC,st:"sit",seat:s,w:s,dir:s&1?-1:1,served:true,dish:{e:["🍔","🍰","🍜","🍕"][s]}})}
  g.drawImage(IM["bg"+L],0,0,1200,900);
  const deco=(k,n2,ok)=>{const d=V[k];if(d&&ok)items.push([d[1],()=>spr(g,n2||k,d[0],d[1],d[2])])};
@@ -109,14 +112,14 @@ function scene(g,L,T,full){
   [0,1,2].forEach(k=>{const p=((T*.6+k/3)%1);g.globalAlpha=1-p;emoji(g,k%2?"♪":"♫",d[0]-w*.2+Math.sin(T*2+k)*12-p*20,d[1]-h*.9-p*90,30);g.globalAlpha=1})}])}
  if(t.tank&&V.tank){const d=V.tank;items.push([d[1],()=>{spr(g,"tank",d[0],d[1],d[2]);const im=IM.tank;if(!im||!im.width)return;const h=im.height*d[2],w=im.width*d[2];
   g.fillStyle="rgba(255,255,255,.75)";for(let i=0;i<4;i++){const p=((T*.5+i/4)%1);g.beginPath();g.arc(d[0]-w*.25+i*w*.15,d[1]-h*.2-p*h*.55,3+i%2,0,7);g.fill()}}])}
- // 桌子＋盤子（坐著的客人在桌子後面，先畫）
+ // 桌子 → 左右椅子 → 坐著的客人 → 盤子（照試畫合成圖的順序）
  for(let i=0;i<n;i++){const tp=tbl(L,i),p=persp(tp[1]);items.push([tp[1],()=>{
-  const sit=full?Scene.crowd.filter(o=>o.st==="sit"&&(o.seat>>1)===i):fake.filter(o=>(o.seat>>1)===i),bk=o=>!!tt.seats[o.seat&1][2];
-  sit.filter(bk).forEach(o=>sitter(g,o,T));
-  const im=IM["t"+L];if(im&&im.width)spr(g,"t"+L,tp[0],tp[1],tt.w*p/im.width);
-  if(t.tables){const d=dishPos(L,i*2),d2=dishPos(L,i*2+1);spr(g,"vase",(d[0]+d2[0])/2,(d[1]+d2[1])/2-6*p,.3*p)}
-  sit.forEach(o=>{if(o.served){const d=dishPos(L,o.seat);g.fillStyle="rgba(255,255,255,.9)";g.beginPath();g.ellipse(d[0],d[1]+14*p,34*p,11*p,0,0,7);g.fill();emoji(g,o.dish.e,d[0],d[1],50*p)}});
-  sit.filter(o=>!bk(o)).forEach(o=>sitter(g,o,T))}])}
+  const sit=full?Scene.crowd.filter(o=>o.st==="sit"&&(o.seat>>1)===i):fake.filter(o=>(o.seat>>1)===i),G=tGeo(L,i);
+  const im=IM["T"+L];if(im&&im.width)g.drawImage(im,G.x0,G.y0,G.tw,G.th);
+  if(t.tables){const d=dishPos(L,i*2),d2=dishPos(L,i*2+1);spr(g,"vase",(d[0]+d2[0])/2,(d[1]+d2[1])/2-4*p,.24*p)}
+  chair(g,L,i*2);chair(g,L,i*2+1);
+  sit.forEach(o=>sitter(g,o,T));
+  sit.forEach(o=>{if(o.served){const d=dishPos(L,o.seat);g.fillStyle="rgba(255,255,255,.95)";g.beginPath();g.ellipse(d[0],d[1]+3*p,26*p,7*p,0,0,7);g.fill();emoji(g,o.dish.e,d[0],d[1]-11*p,34*p)}})}])}
  if(full){
   Scene.crowd.forEach(o=>{if(o.st!=="sit")items.push([o.Y,()=>person(g,o,T,L,true)])});
   if(Scene.cust&&Scene.cust.X!=null){const c=Scene.cust;items.push([c.Y,()=>person(g,c,T,L,true)])}
