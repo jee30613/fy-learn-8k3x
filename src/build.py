@@ -97,7 +97,10 @@ FARM2=open(H+'/farm2.js',encoding='utf8').read().replace('__F2LIVE__','true' if 
 # ---- 新英文餐廳畫面（shop2.js，家長 Gemini 圖；SH2_LIVE=False 只在試玩版出現，圖在 preview/shop/img/）----
 SH2_LIVE=True
 SHOP2=open(H+'/shop2.js',encoding='utf8').read().replace('__SH2LIVE__','true' if SH2_LIVE else 'false').replace('__SH2LAY__',open(H+'/shop2-layout.json',encoding='utf8').read())
-UI=UI[:k]+CAVE+"\n"+FISH+"\n"+FARM2+"\n"+SHOP2+"\n"+UI[k:]
+# ---- 數學農場：手指草稿紙＋分步驟計算（mathpad.js）；MP_LIVE=False 只在試玩版出現 ----
+MP_LIVE=False
+MPAD=open(H+'/mathpad.js',encoding='utf8').read().replace('__MPLIVE__','true' if MP_LIVE else 'false')
+UI=UI[:k]+CAVE+"\n"+FISH+"\n"+FARM2+"\n"+SHOP2+"\n"+MPAD+"\n"+UI[k:]
 UI=rep(UI,'{const H=112;if(cv&&cv.height!==H){','{const H=112;if(cv&&cv.height!==H&&!$("#stage").classList.contains("f2")&&!$("#stage").classList.contains("s2")){')
 UI=rep(UI,'function hud(){','function hud(){\n if(screen==="cvfight"){$("#hud").innerHTML="";return}')
 UI=rep(UI,'const showStage=screen!=="tech"','const showStage=screen.slice(0,2)!=="cv"&&screen!=="tech"')
@@ -111,6 +114,7 @@ UI=rep(UI,'const enAcc=()=>{let a=0,c=0;for(const k in S.ustat){a+=','const enAc
 UI=rep(UI,'if(screen==="cvfight"){$("#hud").innerHTML="";return}','if(screen==="cvfight"||screen==="fsfish"){$("#hud").innerHTML="";return}')
 UI=rep(UI,'const showStage=screen.slice(0,2)!=="cv"&&screen!=="tech"','const showStage=screen.slice(0,2)!=="cv"&&screen.slice(0,2)!=="fs"&&screen!=="tech"')
 UI=rep(UI,'if(typeof cvAfter==="function")cvAfter();','if(typeof cvAfter==="function")cvAfter();if(typeof fsAfter==="function")fsAfter();')
+UI=rep(UI,'if(typeof fsAfter==="function")fsAfter();','if(typeof fsAfter==="function")fsAfter();if(typeof mpAfter==="function")mpAfter();')
 UI=rep(UI,'["港口 · 社會 🔒",null,false]','[fsOpen()?"港口 · 社會":"港口 · 社會 🔒",fsOpen()?"fsmap":null,false]')
 UI=rep(UI,'["social","社會 · 港口","旅行收集：航海、集地圖碎片","即將開放",false,false]','[fsOpen()?"fsmap":"social","社會 · 港口","釣魚收集：答對釣到魚、答錯釣到垃圾",fsAccTxt(),false,fsOpen()]')
 UI=rep(UI,'data-g="\'+(l[0]==="cvmap"?"nature":l[0])+\'"','data-g="\'+(l[0]==="cvmap"?"nature":l[0]==="fsmap"?"social":l[0])+\'"')
@@ -170,6 +174,7 @@ t=rep(t,'__CT__',uri(H+'/tiles/city/Tilemap/tilemap_packed.png'))
 t=t.replace("用資源研發，讓村莊成長。農場和小店共用資源。","用金幣買東西，讓村莊更好。農場和小店共用金幣。")
 for x,y in [("科技樹","商城"),("已研發","已購買"),("研發","購買"),("資源","金幣"),("\"科技\"","\"商城\""),("🔧 科技","🛒 商城")]:
     t=t.replace(x,y)
+t=rep(t,'</style>','#mpad{display:none;position:absolute;inset:0;z-index:4;background-color:rgba(255,253,244,.96);background-image:linear-gradient(#e9dfc8 1px,transparent 1px),linear-gradient(90deg,#e9dfc8 1px,transparent 1px);background-size:26px 26px}#mpcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}#mpad .mphint{position:absolute;left:0;right:0;top:42%;text-align:center;color:#a8987a;font-weight:700;font-size:16px;pointer-events:none}#mpad.used .mphint{display:none}.mptool{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:6px;justify-content:flex-end;pointer-events:none}.mptool button{pointer-events:auto;min-height:38px;font-size:14px;padding:0 10px}#mpopen{display:none;position:absolute;left:8px;bottom:8px;z-index:4;min-height:38px;font-size:14px;padding:0 12px}#mpad .mpdrop{left:50%;top:38%;z-index:6}.mpsteps{margin:0 0 6px;display:grid;gap:6px}.mpok{background:#e6f4dc;border:3px solid var(--edge);border-radius:8px;padding:4px 10px;font-size:16px;font-weight:700}.mpcur{background:var(--panel);border:3px solid var(--edge);border-radius:8px;padding:6px 10px;text-align:center}.mpcur .sub{display:block;font-size:13px}.mpcur b{display:block;font-size:26px;font-weight:900}.mpwrong{margin-bottom:6px;font-weight:700}</style>')
 t=rep(t,'</style>','#stage.f2{aspect-ratio:1449/1230}#stage.f2 #cv{image-rendering:auto}#stage.s2 #cv{image-rendering:auto}</style>')
 open(H+'/../build/island.html','w',encoding='utf8').write(t)
 print(len(t))
