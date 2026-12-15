@@ -138,7 +138,7 @@ BANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+"-"+i));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function genEn(){
  if(Q.i===1){Q.used=[];Scene.resetCrowd();Q.newDishes=[]}
- const u=S.shop.unit,units=BANK.filter(b=>b.grade===grade()),sel=units.filter(b=>u==="all"||b.id===u),use=sel.length?sel:units;
+ const u=S.shop.unit,units=BANK.filter(b=>b.grade===grade()),ids=msIds(u),sel=units.filter(b=>u==="all"||ids.indexOf(b.id)>=0),use=sel.length?sel:units;
  const pool=[].concat.apply([],use.map(b=>b.qs)).filter(q=>Q.used.indexOf(q.id)<0);
  const list=pool.length?pool:[].concat.apply([],use.map(b=>b.qs));
  const ws=list.map(q=>{const s=S.qstat[q.id];return 1+3*(s&&s.a?(s.a-s.c)/s.a:0)});
@@ -173,7 +173,7 @@ const stars=d=>{const c=S.shop.dc[d.id]||0;return c>=6?3:c>=3?2:c>=1?1:0};
 const dishPrice=(d,vip)=>(d.base+Math.max(0,stars(d)-1))*(vip?2:1)+(S.tech.sign?1:0)+(S.tech.tables?1:0);
 const enAcc=()=>{let a=0,c=0;for(const k in S.ustat){a+=S.ustat[k].a;c+=S.ustat[k].c}return{a,c}};
 function upShop(){const nl=S.shop.lv+1;if(nl<=4&&S.coins>=LVC[nl-1]){S.coins-=LVC[nl-1];S.shop.lv=nl;AU.sfx("level");save();render()}}
-function setUnit(u){S.shop.unit=u;save();render()}
+function setUnit(u){S.shop.unit=msNext(S.shop.unit,u,BANK.filter(b=>b.grade===grade()).map(b=>b.id));save();render()}
 function ansEn(val){
  if(Q.done)return;const it=Q.item,qo=it.qo;
  const ok=qo.t==="mc"?val===qo.o[qo.a]:val===qo.w.join(" ");
@@ -548,7 +548,7 @@ const UNITS7=[
  {id:"u23",n:"2-3 分數的四則運算",t:["fr","cmp"]},{id:"u24",n:"2-4 指數律",t:["pl","pcmp"]},
  {id:"u31",n:"3-1 代數式的化簡",t:["alg","exp"]},{id:"u32",n:"3-2 一元一次方程式",t:["eq","jdg","axm","mk"]},{id:"u33",n:"3-3 應用問題",t:["eqa","dis"]}];
 const GROUPS7=[{id:"x1",n:"第一次段考範圍",d:"1-1～1-4",u:["u11","u12","u13","u14"]},{id:"x2",n:"第二次段考範圍",d:"2-1～2-4",u:["u21","u22","u23","u24"]},{id:"x3",n:"第三次段考範圍",d:"3-1～3-3",u:["u31","u32","u33"]}];
-const unitTypes=id=>{if(id==="all")return TYPES.map(t=>t.id);const g=GROUPS7.find(x=>x.id===id);if(g)return[].concat.apply([],g.u.map(u=>UNITS7.find(y=>y.id===u).t));const u=UNITS7.find(x=>x.id===id);return u?u.t:TYPES.map(t=>t.id)};
+const unitTypes=id=>{if(id&&id.indexOf(",")>=0){const o=[];id.split(",").forEach(x=>unitTypes(x).forEach(t=>{if(o.indexOf(t)<0)o.push(t)}));return o}if(id==="all")return TYPES.map(t=>t.id);const g=GROUPS7.find(x=>x.id===id);if(g)return[].concat.apply([],g.u.map(u=>UNITS7.find(y=>y.id===u).t));const u=UNITS7.find(x=>x.id===id);return u?u.t:TYPES.map(t=>t.id)};
 const mAcc=ids=>{let a=0,c=0;ids.forEach(i=>{const s=S.stats[i];if(s){a+=s.a;c+=s.c}});return{a,c}};
 function pickType(){
  const ids=grade()===7?unitTypes(S.munit||"all"):(S.munit||"all")[0]==="g"?unitTypes4(S.munit):TYPES.map(t=>t.id),list=TYPES.filter(t=>ids.indexOf(t.id)>=0),pl=list.length?list:TYPES;
@@ -557,7 +557,7 @@ function pickType(){
  for(let i=0;i<ws.length;i++){x-=ws[i];if(x<=0)return pl[i].id}
  return pl[0].id;
 }
-function setMU(id){S.munit=id;save();render()}
+function setMU(id){S.munit=grade()===7?msNext(S.munit,id,UNITS7.map(u=>u.id),GROUPS7):msNext(S.munit,id,UNITS4.map(u=>u.id));save();render()}
 const UNITS4=[
  {id:"g0",n:"基礎計算（加減乘除）",t:["add4","sub4","app4"]},
  {id:"g1",n:"第一單元 一億以內的數",t:["bnv4","bnr4","bnc4","bnh4","bna4"]},
@@ -570,15 +570,44 @@ const UNITS4=[
  {id:"g8",n:"第八單元 整數四則計算",t:["mix4","mixr4","mixf4","mixp4"]},
  {id:"g9",n:"第九單元 分數",t:["frk4","frc4","fra4","frb4"]},
  {id:"g10",n:"第十單元 統計圖",t:["sbr4","sln4"]}];
-const unitTypes4=id=>{const u=UNITS4.find(x=>x.id===id);return u?u.t:TYPES.map(t=>t.id)};
+const unitTypes4=id=>{if(id&&id.indexOf(",")>=0){const o=[];id.split(",").forEach(x=>unitTypes4(x).forEach(t=>{if(o.indexOf(t)<0)o.push(t)}));return o}const u=UNITS4.find(x=>x.id===id);return u?u.t:TYPES.map(t=>t.id)};
+// ===== 練習範圍複選（2026-12-15 姊姊要求）=====
+// 存成字串：「all」全部混合、「weak」只練弱項、單一單元 id、段考 id（數學 x1～x3），或多個單元用逗號連起來「a,b,c」。
+// 舊版程式看到不認得的字串會自動變成全部混合，所以存檔相容。
+const msIds=(cur,groups)=>{cur=cur||"all";if(cur==="all"||cur==="weak")return[];const out=[];String(cur).split(",").forEach(x=>{const g=(groups||[]).find(y=>y.id===x);(g?g.u:[x]).forEach(i=>{if(i&&out.indexOf(i)<0)out.push(i)})});return out};
+function msNext(cur,v,order,groups){
+ if(String(v).slice(0,4)!=="tog:")return v;
+ const id=v.slice(4),g=(groups||[]).find(y=>y.id===id);let ids=msIds(cur,groups);
+ if(g){const on=g.u.every(i=>ids.indexOf(i)>=0);ids=on?ids.filter(i=>g.u.indexOf(i)<0):ids.concat(g.u.filter(i=>ids.indexOf(i)<0))}
+ else ids=ids.indexOf(id)>=0?ids.filter(i=>i!==id):ids.concat([id]);
+ ids=order.filter(i=>ids.indexOf(i)>=0);
+ if(!ids.length)return"all";
+ if(ids.length===1)return ids[0];
+ const gg=(groups||[]).find(y=>y.u.length===ids.length&&y.u.every(i=>ids.indexOf(i)>=0));
+ return gg?gg.id:ids.join(",");
+}
+function msCSS(){if(document.getElementById("mscss"))return;const s=document.createElement("style");s.id="mscss";
+ s.textContent='.msh{font-weight:900;font-size:16px;margin:14px 0 6px}.msg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}'+
+ '.msg button.msc{display:flex;align-items:center;gap:8px;text-align:left;padding:6px 10px;min-height:54px;max-width:none;font-size:15px;line-height:1.25}'+
+ '.msc>i{flex:none;width:26px;height:26px;border:3px solid var(--edge,#3B2A2D);border-radius:7px;background:var(--card,#fff);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:17px;color:var(--ink)}'+
+ '.msc.on{background:var(--go)}.msc>span{display:block;min-width:0}.msc b{display:block}.msc .sub{display:block;font-size:12px;margin:2px 0 0}';
+ document.head.appendChild(s)}
+// o:{cur, fn:設定函式名稱, modes:[{id,n,sub}], groups:[{id,n,sub,u:[單元id]}], units:[{id,n,sub}]}
+function msPick(o){msCSS();const cur=o.cur||"all",ids=msIds(cur,o.groups);
+ const mode=b=>'<button class="'+(cur===b.id?"sel":"")+'" onclick="'+o.fn+'(\''+b.id+'\')"><b>'+esc(b.n)+'</b><span class="sub">'+(b.sub||"")+'</span></button>';
+ const chip=(id,n,sub,on)=>'<button class="msc'+(on?" on":"")+'" aria-pressed="'+on+'" onclick="'+o.fn+'(\'tog:'+id+'\')"><i>'+(on?"✓":"")+'</i><span><b>'+esc(n)+'</b>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</span></button>';
+ let h='<h2>今天練哪個範圍？</h2><div class="units">'+o.modes.map(mode).join("")+'</div>';
+ if(o.groups&&o.groups.length)h+='<div class="msh">段考範圍（可以複選）</div><div class="msg">'+o.groups.map(g=>chip(g.id,g.n,g.sub,g.u.every(i=>ids.indexOf(i)>=0))).join("")+'</div>';
+ h+='<div class="msh">或勾選要練的單元（可以複選）</div><div class="msg">'+o.units.map(u=>chip(u.id,u.n,u.sub,ids.indexOf(u.id)>=0)).join("")+'</div>';
+ h+='<div class="sub" style="margin:8px 0 12px">'+(ids.length?"已勾選 "+ids.length+" 個單元，題目只從勾選的單元出。再點一次可以取消。":cur==="weak"?"現在只練弱項。":"現在是全部混合。勾選單元就只練那些單元。")+'</div>';
+ return h}
+const accTxt=s=>s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%（"+s.a+" 題）":"還沒練習";
 function unitPick4(){
- const row=(id,n)=>{const ids=unitTypes4(id),s=mAcc(ids);return '<button class="'+((S.munit||"all")===id?"sel":"")+'" onclick="setMU(\''+id+'\')"><b>'+n+'</b><span class="sub">'+(s.a?"正確率 "+Math.round(s.c/s.a*100)+"%（"+s.a+" 題）":"還沒練習")+'</span></button>'};
- return '<h2>今天練哪個單元？</h2><div class="units">'+row("all","全部混合")+'</div><details style="margin-top:10px"'+((S.munit||"")[0]==="g"?" open":"")+'><summary style="font-weight:900;font-size:17px;padding:8px 0">或只練一個單元 ▾</summary><div class="units u2">'+UNITS4.map(u=>row(u.id,u.n)).join("")+'</div></details><div class="sub" style="margin:8px 0 12px">題目是程式依康軒四年級上冊的單元出的，答案由程式計算。不是課本原題。</div>';
+ return msPick({cur:S.munit,fn:"setMU",modes:[{id:"all",n:"全部混合",sub:accTxt(mAcc(TYPES.map(t=>t.id)))}],units:UNITS4.map(u=>({id:u.id,n:u.n,sub:accTxt(mAcc(unitTypes4(u.id)))}))})+'<div class="sub" style="margin:0 0 12px">題目是程式依康軒四年級上冊的單元出的，答案由程式計算。不是課本原題。</div>';
 }
 const FR=s=>String(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
 function unitPick(){
- const row=(id,n,sub)=>{const ids=unitTypes(id),s=mAcc(ids);return '<button class="'+((S.munit||"all")===id?"sel":"")+'" onclick="setMU(\''+id+'\')"><b>'+n+'</b><span class="sub">'+(sub?sub+" ・ ":"")+(s.a?"正確率 "+Math.round(s.c/s.a*100)+"%（"+s.a+" 題）":"還沒練習")+'</span></button>'};
- return '<h2>今天練哪個範圍？</h2><div class="units">'+row("all","全部混合","")+GROUPS7.map(g=>row(g.id,g.n,g.d)).join("")+'</div><details style="margin-top:10px"'+((S.munit||"")[0]==="u"?" open":"")+'><summary style="font-weight:900;font-size:17px;padding:8px 0">或只練一個單元 ▾</summary><div class="units u2">'+UNITS7.map(u=>row(u.id,u.n,"")).join("")+'</div></details><div class="sub" style="margin:8px 0 12px">題目是程式依康軒第一冊章節出的，答案由程式計算。不是課本原題。</div>';
+ return msPick({cur:S.munit,fn:"setMU",modes:[{id:"all",n:"全部混合",sub:accTxt(mAcc(unitTypes("all")))}],groups:GROUPS7.map(g=>({id:g.id,n:g.n,sub:g.d,u:g.u})),units:UNITS7.map(u=>({id:u.id,n:u.n,sub:accTxt(mAcc(u.t))}))})+'<div class="sub" style="margin:0 0 12px">題目是程式依康軒第一冊章節出的，答案由程式計算。不是課本原題。</div>';
 }
 function gen(t,lv){return grade()===4?gen4(t,lv):NEWT.indexOf(t)>=0?genN(t,lv):gen7(t,lv)}
 function gen4(t,lv){
@@ -853,7 +882,7 @@ const V={
   ensureShop();refundOld();const lv=S.shop.lv,un=unlocked(),ids=un.map(d=>d.id),nxt=LVC[lv];
   let h=(S.refund2?'<div class="panel" style="margin-bottom:10px">🎁 小店換新裝潢了！以前買的擺飾已經退還 <b>'+S.refund2+'</b> 金幣，可以到餐廳商店買新店的擺飾。</div>':'')+'<div class="panel"><div class="row"><b>店面：'+LVN[lv-1]+'（座位 '+SEATN[lv-1]+'）</b>'+(lv<4?'<button '+(S.coins<nxt?"disabled":"")+' onclick="upShop()" style="min-height:40px">升級 <i class="coin"></i>'+nxt+'</button>':'<span class="chip">已滿級</span>')+'</div><div class="sub" style="margin-top:4px">'+(lv<4?"升級後可以賣更貴的菜，也有更多座位。":"貴賓客人會付雙倍。")+'</div></div>';
   h+='<h2>菜單牆</h2><div class="menu">'+DISHES.map(d=>ids.indexOf(d.id)>=0?dishCard(d):'<div class="dish lock"><b>🔒</b>'+(d.tier>LVT[lv-1]?"店面升級後":"答對更多題")+'</div>').join("")+'</div><p class="sub">客人付的錢和菜單上的價格有關，同一道菜賣越多次，星星越多、賣得越貴。</p>';
-  h+='<h2>今天練哪個範圍？</h2><div class="units">'+[{id:"all",name:"全部混合",tag:"全部範圍一起練"}].concat(BANK.filter(b=>b.grade===grade())).map(u=>{const s=u.id==="all"?enAcc():(S.ustat[u.id]||{a:0,c:0});return '<button class="'+(S.shop.unit===u.id?"sel":"")+'" onclick="setUnit(\''+u.id+'\')"><b>'+u.name+'</b><span class="sub">'+u.tag+(s.a?" ・ 正確率 "+Math.round(s.c/s.a*100)+"%":"")+'</span></button>'}).join("")+'</div>';
+  h+=msPick({cur:S.shop.unit,fn:"setUnit",modes:[{id:"all",n:"全部混合",sub:"全部範圍一起練"+(enAcc().a?" ・ 正確率 "+Math.round(enAcc().c/enAcc().a*100)+"%":"")}],units:BANK.filter(b=>b.grade===grade()).map(u=>{const s=S.ustat[u.id];return{id:u.id,n:u.name,sub:s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%":"還沒練習"}})});
   h+='<div class="sub" style="margin:6px 0 12px">'+(grade()===4?'目前是暫用的食物單字題，等拿到課本資料再換成真正對應的內容。':'範圍名稱是學校段考範圍，目前題目是暫用的一般國一題，等拿到課本內容再換成真正的題目。')+'</div>';
   return h+'<button class="main" onclick="start(\'en\')">開店（10 位客人）</button>'+nav();
  },

@@ -734,7 +734,7 @@ BANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+"-"+i));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function genEn(){
  if(Q.i===1){Q.used=[];Scene.resetCrowd();Q.newDishes=[]}
- const u=S.shop.unit,units=BANK.filter(b=>b.grade===grade()),sel=units.filter(b=>u==="all"||b.id===u),use=sel.length?sel:units;
+ const u=S.shop.unit,units=BANK.filter(b=>b.grade===grade()),ids=msIds(u),sel=units.filter(b=>u==="all"||ids.indexOf(b.id)>=0),use=sel.length?sel:units;
  const pool=[].concat.apply([],use.map(b=>b.qs)).filter(q=>Q.used.indexOf(q.id)<0);
  const list=pool.length?pool:[].concat.apply([],use.map(b=>b.qs));
  const ws=list.map(q=>{const s=S.qstat[q.id];return 1+3*(s&&s.a?(s.a-s.c)/s.a:0)});
@@ -769,7 +769,7 @@ const stars=d=>{const c=S.shop.dc[d.id]||0;return c>=6?3:c>=3?2:c>=1?1:0};
 const dishPrice=(d,vip)=>(d.base+Math.max(0,stars(d)-1))*(vip?2:1)+(S.tech.sign?1:0)+(S.tech.tables?1:0);
 const enAcc=()=>{let a=0,c=0;const ids={};BANK.forEach(b=>ids[b.id]=1);for(const k in S.ustat){if(!ids[k])continue;a+=S.ustat[k].a;c+=S.ustat[k].c}return{a,c}};
 function upShop(){const nl=S.shop.lv+1;if(nl<=4&&S.coins>=LVC[nl-1]){S.coins-=LVC[nl-1];S.shop.lv=nl;AU.sfx("level");save();render()}}
-function setUnit(u){S.shop.unit=u;save();render()}
+function setUnit(u){S.shop.unit=msNext(S.shop.unit,u,BANK.filter(b=>b.grade===grade()).map(b=>b.id));save();render()}
 function ansEn(val){
  if(Q.done)return;const it=Q.item,qo=it.qo;
  const ok=qo.t==="mc"?val===qo.o[qo.a]:val===qo.w.join(" ");
@@ -1144,7 +1144,7 @@ const UNITS7=[
  {id:"u23",n:"2-3 分數的四則運算",t:["fr","cmp"]},{id:"u24",n:"2-4 指數律",t:["pl","pcmp"]},
  {id:"u31",n:"3-1 代數式的化簡",t:["alg","exp"]},{id:"u32",n:"3-2 一元一次方程式",t:["eq","jdg","axm","mk"]},{id:"u33",n:"3-3 應用問題",t:["eqa","dis"]}];
 const GROUPS7=[{id:"x1",n:"第一次段考範圍",d:"1-1～1-4",u:["u11","u12","u13","u14"]},{id:"x2",n:"第二次段考範圍",d:"2-1～2-4",u:["u21","u22","u23","u24"]},{id:"x3",n:"第三次段考範圍",d:"3-1～3-3",u:["u31","u32","u33"]}];
-const unitTypes=id=>{if(id==="all")return TYPES.map(t=>t.id);const g=GROUPS7.find(x=>x.id===id);if(g)return[].concat.apply([],g.u.map(u=>UNITS7.find(y=>y.id===u).t));const u=UNITS7.find(x=>x.id===id);return u?u.t:TYPES.map(t=>t.id)};
+const unitTypes=id=>{if(id&&id.indexOf(",")>=0){const o=[];id.split(",").forEach(x=>unitTypes(x).forEach(t=>{if(o.indexOf(t)<0)o.push(t)}));return o}if(id==="all")return TYPES.map(t=>t.id);const g=GROUPS7.find(x=>x.id===id);if(g)return[].concat.apply([],g.u.map(u=>UNITS7.find(y=>y.id===u).t));const u=UNITS7.find(x=>x.id===id);return u?u.t:TYPES.map(t=>t.id)};
 const mAcc=ids=>{let a=0,c=0;ids.forEach(i=>{const s=S.stats[i];if(s){a+=s.a;c+=s.c}});return{a,c}};
 function pickType(){
  const ids=grade()===7?unitTypes(S.munit||"all"):(S.munit||"all")[0]==="g"?unitTypes4(S.munit):TYPES.map(t=>t.id),list=TYPES.filter(t=>ids.indexOf(t.id)>=0),pl=list.length?list:TYPES;
@@ -1153,7 +1153,7 @@ function pickType(){
  for(let i=0;i<ws.length;i++){x-=ws[i];if(x<=0)return pl[i].id}
  return pl[0].id;
 }
-function setMU(id){S.munit=id;save();render()}
+function setMU(id){S.munit=grade()===7?msNext(S.munit,id,UNITS7.map(u=>u.id),GROUPS7):msNext(S.munit,id,UNITS4.map(u=>u.id));save();render()}
 const UNITS4=[
  {id:"g0",n:"基礎計算（加減乘除）",t:["add4","sub4","app4"]},
  {id:"g1",n:"第一單元 一億以內的數",t:["bnv4","bnr4","bnc4","bnh4","bna4"]},
@@ -1166,15 +1166,44 @@ const UNITS4=[
  {id:"g8",n:"第八單元 整數四則計算",t:["mix4","mixr4","mixf4","mixp4"]},
  {id:"g9",n:"第九單元 分數",t:["frk4","frc4","fra4","frb4"]},
  {id:"g10",n:"第十單元 統計圖",t:["sbr4","sln4"]}];
-const unitTypes4=id=>{const u=UNITS4.find(x=>x.id===id);return u?u.t:TYPES.map(t=>t.id)};
+const unitTypes4=id=>{if(id&&id.indexOf(",")>=0){const o=[];id.split(",").forEach(x=>unitTypes4(x).forEach(t=>{if(o.indexOf(t)<0)o.push(t)}));return o}const u=UNITS4.find(x=>x.id===id);return u?u.t:TYPES.map(t=>t.id)};
+// ===== 練習範圍複選（2026-12-15 姊姊要求）=====
+// 存成字串：「all」全部混合、「weak」只練弱項、單一單元 id、段考 id（數學 x1～x3），或多個單元用逗號連起來「a,b,c」。
+// 舊版程式看到不認得的字串會自動變成全部混合，所以存檔相容。
+const msIds=(cur,groups)=>{cur=cur||"all";if(cur==="all"||cur==="weak")return[];const out=[];String(cur).split(",").forEach(x=>{const g=(groups||[]).find(y=>y.id===x);(g?g.u:[x]).forEach(i=>{if(i&&out.indexOf(i)<0)out.push(i)})});return out};
+function msNext(cur,v,order,groups){
+ if(String(v).slice(0,4)!=="tog:")return v;
+ const id=v.slice(4),g=(groups||[]).find(y=>y.id===id);let ids=msIds(cur,groups);
+ if(g){const on=g.u.every(i=>ids.indexOf(i)>=0);ids=on?ids.filter(i=>g.u.indexOf(i)<0):ids.concat(g.u.filter(i=>ids.indexOf(i)<0))}
+ else ids=ids.indexOf(id)>=0?ids.filter(i=>i!==id):ids.concat([id]);
+ ids=order.filter(i=>ids.indexOf(i)>=0);
+ if(!ids.length)return"all";
+ if(ids.length===1)return ids[0];
+ const gg=(groups||[]).find(y=>y.u.length===ids.length&&y.u.every(i=>ids.indexOf(i)>=0));
+ return gg?gg.id:ids.join(",");
+}
+function msCSS(){if(document.getElementById("mscss"))return;const s=document.createElement("style");s.id="mscss";
+ s.textContent='.msh{font-weight:900;font-size:16px;margin:14px 0 6px}.msg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}'+
+ '.msg button.msc{display:flex;align-items:center;gap:8px;text-align:left;padding:6px 10px;min-height:54px;max-width:none;font-size:15px;line-height:1.25}'+
+ '.msc>i{flex:none;width:26px;height:26px;border:3px solid var(--edge,#3B2A2D);border-radius:7px;background:var(--card,#fff);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:17px;color:var(--ink)}'+
+ '.msc.on{background:var(--go)}.msc>span{display:block;min-width:0}.msc b{display:block}.msc .sub{display:block;font-size:12px;margin:2px 0 0}';
+ document.head.appendChild(s)}
+// o:{cur, fn:設定函式名稱, modes:[{id,n,sub}], groups:[{id,n,sub,u:[單元id]}], units:[{id,n,sub}]}
+function msPick(o){msCSS();const cur=o.cur||"all",ids=msIds(cur,o.groups);
+ const mode=b=>'<button class="'+(cur===b.id?"sel":"")+'" onclick="'+o.fn+'(\''+b.id+'\')"><b>'+esc(b.n)+'</b><span class="sub">'+(b.sub||"")+'</span></button>';
+ const chip=(id,n,sub,on)=>'<button class="msc'+(on?" on":"")+'" aria-pressed="'+on+'" onclick="'+o.fn+'(\'tog:'+id+'\')"><i>'+(on?"✓":"")+'</i><span><b>'+esc(n)+'</b>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</span></button>';
+ let h='<h2>今天練哪個範圍？</h2><div class="units">'+o.modes.map(mode).join("")+'</div>';
+ if(o.groups&&o.groups.length)h+='<div class="msh">段考範圍（可以複選）</div><div class="msg">'+o.groups.map(g=>chip(g.id,g.n,g.sub,g.u.every(i=>ids.indexOf(i)>=0))).join("")+'</div>';
+ h+='<div class="msh">或勾選要練的單元（可以複選）</div><div class="msg">'+o.units.map(u=>chip(u.id,u.n,u.sub,ids.indexOf(u.id)>=0)).join("")+'</div>';
+ h+='<div class="sub" style="margin:8px 0 12px">'+(ids.length?"已勾選 "+ids.length+" 個單元，題目只從勾選的單元出。再點一次可以取消。":cur==="weak"?"現在只練弱項。":"現在是全部混合。勾選單元就只練那些單元。")+'</div>';
+ return h}
+const accTxt=s=>s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%（"+s.a+" 題）":"還沒練習";
 function unitPick4(){
- const row=(id,n)=>{const ids=unitTypes4(id),s=mAcc(ids);return '<button class="'+((S.munit||"all")===id?"sel":"")+'" onclick="setMU(\''+id+'\')"><b>'+n+'</b><span class="sub">'+(s.a?"正確率 "+Math.round(s.c/s.a*100)+"%（"+s.a+" 題）":"還沒練習")+'</span></button>'};
- return '<h2>今天練哪個單元？</h2><div class="units">'+row("all","全部混合")+'</div><details style="margin-top:10px"'+((S.munit||"")[0]==="g"?" open":"")+'><summary style="font-weight:900;font-size:17px;padding:8px 0">或只練一個單元 ▾</summary><div class="units u2">'+UNITS4.map(u=>row(u.id,u.n)).join("")+'</div></details><div class="sub" style="margin:8px 0 12px">題目是程式依康軒四年級上冊的單元出的，答案由程式計算。不是課本原題。</div>';
+ return msPick({cur:S.munit,fn:"setMU",modes:[{id:"all",n:"全部混合",sub:accTxt(mAcc(TYPES.map(t=>t.id)))}],units:UNITS4.map(u=>({id:u.id,n:u.n,sub:accTxt(mAcc(unitTypes4(u.id)))}))})+'<div class="sub" style="margin:0 0 12px">題目是程式依康軒四年級上冊的單元出的，答案由程式計算。不是課本原題。</div>';
 }
 const FR=s=>String(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
 function unitPick(){
- const row=(id,n,sub)=>{const ids=unitTypes(id),s=mAcc(ids);return '<button class="'+((S.munit||"all")===id?"sel":"")+'" onclick="setMU(\''+id+'\')"><b>'+n+'</b><span class="sub">'+(sub?sub+" ・ ":"")+(s.a?"正確率 "+Math.round(s.c/s.a*100)+"%（"+s.a+" 題）":"還沒練習")+'</span></button>'};
- return '<h2>今天練哪個範圍？</h2><div class="units">'+row("all","全部混合","")+GROUPS7.map(g=>row(g.id,g.n,g.d)).join("")+'</div><details style="margin-top:10px"'+((S.munit||"")[0]==="u"?" open":"")+'><summary style="font-weight:900;font-size:17px;padding:8px 0">或只練一個單元 ▾</summary><div class="units u2">'+UNITS7.map(u=>row(u.id,u.n,"")).join("")+'</div></details><div class="sub" style="margin:8px 0 12px">題目是程式依康軒第一冊章節出的，答案由程式計算。不是課本原題。</div>';
+ return msPick({cur:S.munit,fn:"setMU",modes:[{id:"all",n:"全部混合",sub:accTxt(mAcc(unitTypes("all")))}],groups:GROUPS7.map(g=>({id:g.id,n:g.n,sub:g.d,u:g.u})),units:UNITS7.map(u=>({id:u.id,n:u.n,sub:accTxt(mAcc(u.t))}))})+'<div class="sub" style="margin:0 0 12px">題目是程式依康軒第一冊章節出的，答案由程式計算。不是課本原題。</div>';
 }
 function gen(t,lv){return grade()===4?gen4(t,lv):NEWT.indexOf(t)>=0?genN(t,lv):gen7(t,lv)}
 function gen4(t,lv){
@@ -1468,7 +1497,7 @@ const V={
   ensureShop();refundOld();const lv=S.shop.lv,un=unlocked(),ids=un.map(d=>d.id),nxt=LVC[lv];
   let h=(S.refund2?'<div class="panel" style="margin-bottom:10px">🎁 小店換新裝潢了！以前買的擺飾已經退還 <b>'+S.refund2+'</b> 金幣，可以到餐廳商店買新店的擺飾。</div>':'')+'<div class="panel"><div class="row"><b>店面：'+LVN[lv-1]+'（座位 '+SEATN[lv-1]+'）</b>'+(lv<4?'<button '+(S.coins<nxt?"disabled":"")+' onclick="upShop()" style="min-height:40px">升級 <i class="coin"></i>'+nxt+'</button>':'<span class="chip">已滿級</span>')+'</div><div class="sub" style="margin-top:4px">'+(lv<4?"升級後可以賣更貴的菜，也有更多座位。":"貴賓客人會付雙倍。")+'</div></div>';
   h+='<h2>菜單牆</h2><div class="menu">'+DISHES.map(d=>ids.indexOf(d.id)>=0?dishCard(d):'<div class="dish lock"><b>🔒</b>'+(d.tier>LVT[lv-1]?"店面升級後":"答對更多題")+'</div>').join("")+'</div><p class="sub">客人付的錢和菜單上的價格有關，同一道菜賣越多次，星星越多、賣得越貴。</p>';
-  h+='<h2>今天練哪個範圍？</h2><div class="units">'+[{id:"all",name:"全部混合",tag:"全部範圍一起練"}].concat(BANK.filter(b=>b.grade===grade())).map(u=>{const s=u.id==="all"?enAcc():(S.ustat[u.id]||{a:0,c:0});return '<button class="'+(S.shop.unit===u.id?"sel":"")+'" onclick="setUnit(\''+u.id+'\')"><b>'+u.name+'</b><span class="sub">'+u.tag+(s.a?" ・ 正確率 "+Math.round(s.c/s.a*100)+"%":"")+'</span></button>'}).join("")+'</div>';
+  h+=msPick({cur:S.shop.unit,fn:"setUnit",modes:[{id:"all",n:"全部混合",sub:"全部範圍一起練"+(enAcc().a?" ・ 正確率 "+Math.round(enAcc().c/enAcc().a*100)+"%":"")}],units:BANK.filter(b=>b.grade===grade()).map(u=>{const s=S.ustat[u.id];return{id:u.id,n:u.name,sub:s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%":"還沒練習"}})});
   h+='<div class="sub" style="margin:6px 0 12px">'+(grade()===4?'目前是暫用的食物單字題，等拿到課本資料再換成真正對應的內容。':'範圍名稱是學校段考範圍，目前題目是暫用的一般國一題，等拿到課本內容再換成真正的題目。')+'</div>';
   return h+'<button class="main" onclick="start(\'en\')">開店（10 位客人）</button>'+nav();
  },
@@ -1654,7 +1683,7 @@ const units=()=>SCID[grade()]||SCID[7]||[];
 const poolAll=()=>{const out=[];units().forEach(u=>u.qs.forEach((q,i)=>out.push(Object.assign({},q,{id:u.id+"-"+i,uid:u.id,uname:u.name}))));return out};
 const isWeak=q=>{const s=S.qstat[q.id];return !!(s&&s.c<s.a)};
 const weakCount=()=>poolAll().filter(isWeak).length;
-function pickQs(n){let all=poolAll();const u=CV().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:all.filter(q=>q.uid===u);if(!pl.length)pl=all;
+function pickQs(n){let all=poolAll();const u=CV().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:(ids=>all.filter(q=>ids.indexOf(q.uid)>=0))(msIds(u));if(!pl.length)pl=all;
  const out=[];let bag=[];while(out.length<n){if(!bag.length){bag=pl.map(q=>q);bag.sort(()=>Math.random()-.5);const w=bag.map(q=>{const s=S.qstat[q.id];return 1+2*(s&&s.a?(s.a-s.c)/s.a:0)+Math.random()*1.2});bag=bag.map((q,i)=>[q,w[i]]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}out.push(bag.shift())}
  return out}
 let C=null;
@@ -1698,7 +1727,7 @@ window.cvBossNow=()=>!!(C&&C.I&&C.I.boss);
 window.cvDbg=()=>({q:C&&curQ(),phase:C&&C.phase,C});
 window.cvSnd=function(){AU.unlock();AU.st.m=(AU.st.m+1)%3;AU.save();AU.btn();AU.sync();if(AU.st.m>=1)AU.sfx("tap");document.querySelectorAll(".cvsnd").forEach(b=>b.textContent=AU.icon())};
 window.cvQuit=function(){C=null;go("cvmap")};
-window.cvUnit=function(id){CV().unit=id;save();render()};
+window.cvUnit=function(id){CV().unit=msNext(CV().unit,id,units().map(u=>u.id));save();render()};
 window.cvBuy=function(kind,i){const c=CV();let it,own,cost;
  if(kind==="w"){it=WPN[i];if(c.wpn+1!==i)return}else if(kind==="s"){it=SHD[i];if(c.shd+1!==i)return}else if(kind==="e"){it=HEL[i];if(c.hel+1!==i)return}else{it=POT[i];if((c.pot[it.id]||0)>=5)return}
  if(it.req&&reached()<it.req)return;if(S.coins<it.cost)return;S.coins-=it.cost;
@@ -1917,10 +1946,10 @@ window.cvAfter=function(){if(screen!=="cvfight"){LOOP&&cancelAnimationFrame(LOOP
 // ---------- 畫面 HTML ----------
 const imgIc=(idx,t,sz)=>cv2On()&&ICM[idx]?'<img src="'+CB+ICM[idx]+'.webp" style="width:'+sz+'px;height:'+sz+'px;object-fit:contain">':'<img src="'+iconURL(idx,t)+'" style="width:'+sz+'px;height:'+sz+'px;image-rendering:pixelated">';
 function equipLine(){const c=CV();return'<div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">'+imgIc(WPN[c.wpn].ic,WPN[c.wpn].t,32)+"<span>"+WPN[c.wpn].n+"</span>"+(c.shd>=0?imgIc(SHD[c.shd].ic,SHD[c.shd].t,28)+"<span>"+SHD[c.shd].n+"</span>":"")+(c.hel>=0?imgIc(HEL[c.hel].ic,HEL[c.hel].t,28)+"<span>"+HEL[c.hel].n+"</span>":"")+"<span>❤️ "+maxHearts()+"</span><span>🧪 ×"+c.pot.h+"　🎯 ×"+c.pot.f+"</span></div>"}
-const unitName=()=>{const u=CV().unit;return u==="all"?"全部混合":u==="weak"?"只打弱項":(units().find(x=>x.id===u)||{name:"全部"}).name};
+const unitName=()=>{const u=CV().unit;if(u==="all"||u==="weak")return u==="all"?"全部混合":"只打弱項";const ns=msIds(u).map(i=>(units().find(x=>x.id===i)||{}).name).filter(Boolean);return ns.length?ns.join("、"):"全部混合"};
 V.cvmap=function(){cv2Load();const c=CV(),us=units();let h='<h1>🕳️ 自然洞穴</h1><p class="sub">答對攻擊怪物，答錯會被反擊。打贏就能往下一層！</p>';
  h+='<div class="panel">'+equipLine()+'<div class="row" style="margin-top:10px;gap:10px"><span class=\"chip\">🏅 獎章 '+c.medals+" / 5</span><span class=\"sub\">裝備請到下方「商城」購買</span></div></div>";
- h+='<h2>今天練哪個範圍？</h2><div class="panel"><select class="inp" onchange="cvUnit(this.value)" style="width:100%;font-size:16px">'+[{id:"all",name:"全部混合"},{id:"weak",name:"只打弱項（目前有 "+weakCount()+" 題）"}].concat(us.map(u=>{const s=S.ustat[u.id];return{id:u.id,name:u.name+(s&&s.a?"（正確率 "+Math.round(s.c/s.a*100)+"%）":"")}})).map(u=>'<option value="'+u.id+'"'+(c.unit===u.id?" selected":"")+">"+esc(u.name)+"</option>").join("")+"</select></div>";
+ h+=msPick({cur:c.unit,fn:"cvUnit",modes:[{id:"all",n:"全部混合",sub:"全部範圍一起練"},{id:"weak",n:"只打弱項",sub:"目前有 "+weakCount()+" 題"}],units:us.map(u=>{const s=S.ustat[u.id];return{id:u.id,n:u.name,sub:s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%":"還沒練習"}})});
  h+="<h2>選一層挑戰</h2>";
  TH.forEach((t,ti)=>{const first=ti*6+1,unlocked=c.best+1>=first,done=c.best>=first+5;
   h+='<div class="panel" style="border-color:'+(unlocked?t.c:"var(--edge)")+';'+(unlocked?"":"opacity:.55")+'"><div class="row"><b>第 '+(ti+1)+" 關　"+t.n+"</b><span>"+(done?"🏅":unlocked?"":"🔒")+'</span></div><div class="sub" style="margin:2px 0 8px">'+t.d+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">';
@@ -2019,7 +2048,7 @@ window.fsAccTxt=function(){try{if(!fsOpen())return"社會題庫準備中";const 
 const poolAll=()=>{const out=[];units().forEach(u=>u.qs.forEach((q,i)=>out.push(Object.assign({},q,{id:u.id+"-"+i,uid:u.id,uname:u.name}))));return out};
 const isWeak=q=>{const s=S.qstat[q.id];return !!(s&&s.c<s.a)};
 const weakCount=()=>poolAll().filter(isWeak).length;
-function pickQs(n){const all=poolAll(),u=FS().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:all.filter(q=>q.uid===u);if(!pl.length)pl=all;
+function pickQs(n){const all=poolAll(),u=FS().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:(ids=>all.filter(q=>ids.indexOf(q.uid)>=0))(msIds(u));if(!pl.length)pl=all;
  const w=pl.map(q=>{const s=S.qstat[q.id];return[q,1+2*(s&&s.a?(s.a-s.c)/s.a:0)+(s&&s.a?0:.6)+Math.random()*1.2]}).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
  const out=[];let i=0;while(out.length<n){out.push(w[i%w.length]);i++}return out}
 function shuffleQ(q){const o=q.o.map((t,i)=>({t,ok:i===q.a}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return Object.assign({},q,{opts:o})}
@@ -2234,7 +2263,7 @@ window.fsFlag=function(){if(!F)return;const q=curQ();S.flags.push({q:q.q,type:"s
 window.fsNext=function(){if(!F||F.phase!=="fb")return;if(F.qi>=9){fsFinish();return}F.qi++;F.phase="ask";F.fb=null;F.anim={t:"cast",t0:performance.now()};AU.sfx("fscast");fsPaint()};
 function fsFinish(){const f=FS();if(F.caught.length>f.best)f.best=F.caught.length;F.phase="done";AU.sfx(F.caught.length>=7?"level":"bell");save();go("fsres")}
 window.fsQuit=function(){F=null;go("fsmap")};
-window.fsUnit=function(id){FS().unit=id;save();render()};
+window.fsUnit=function(id){FS().unit=msNext(FS().unit,id,units().map(u=>u.id));save();render()};
 window.fsBaitToggle=function(){const f=FS();f.useBait=!f.useBait;save();render()};
 window.fsBuy=function(kind,i){const f=FS();
  if(kind==="r"){if(f.rod+1!==i||S.coins<ROD[i].cost)return;S.coins-=ROD[i].cost;f.rod=i}
@@ -2260,7 +2289,7 @@ function qPanel(){if(!F)return"";const q=curQ(),fb=F.fb,long=q.opts.some(o=>o.t.
  h+='<button class="main" style="margin-top:10px" onclick="fsNext()">'+(F.qi>=9?"看結果":"下一竿 ▶")+'</button><div style="text-align:center;margin-top:8px">'+(F.flagged[F.qi]?'<span class="sub">已標記，請家長檢查這題</span>':'<button class="link" onclick="fsFlag()">這題怪怪的</button>')+"</div>";return h}
 function fsPaint(){const a=document.getElementById("fsqw");if(a)a.innerHTML=qPanel();const b=document.getElementById("fshud");if(b)b.innerHTML=hudHTML();if(F&&F.fb)setTimeout(()=>{},0)}
 const stage=(extra)=>fs2On()?'<div id="fsw" class="fswrap fs2"><canvas id="fsc" width="800" height="600"></canvas>'+(extra||"")+'</div>':'<div id="fsw" class="fswrap"><canvas id="fsc" width="160" height="112"></canvas>'+(extra||"")+'</div>';
-const unitSel=()=>{const f=FS(),us=units();return'<select class="inp" onchange="fsUnit(this.value)" style="width:100%;font-size:16px">'+[{id:"all",name:"全部混合"},{id:"weak",name:"只練弱項（目前有 "+weakCount()+" 題）"}].concat(us.map(u=>{const s=S.ustat[u.id];return{id:u.id,name:u.name+(s&&s.a?"（正確率 "+Math.round(s.c/s.a*100)+"%）":"")}})).map(u=>'<option value="'+u.id+'"'+(f.unit===u.id?" selected":"")+">"+esc(u.name)+"</option>").join("")+"</select>"};
+const unitSel=()=>{const f=FS(),us=units();return msPick({cur:f.unit,fn:"fsUnit",modes:[{id:"all",n:"全部混合",sub:"全部範圍一起練"},{id:"weak",n:"只練弱項",sub:"目前有 "+weakCount()+" 題"}],units:us.map(u=>{const s=S.ustat[u.id];return{id:u.id,n:u.name,sub:s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%":"還沒練習"}})})};
 V.fsmap=function(){const f=FS();let h='<h1>⚓ 社會港口</h1><p class="sub" style="margin-bottom:10px">答對釣到魚，答錯會釣到垃圾。每輪 10 竿，不計時。</p>';
  if(!fsOpen())return h+'<div class="panel">這個年級的社會題庫還在準備中。</div>'+nav();
  h+=stage(chip("港口 Lv"+f.lv+" "+HL[f.lv-1].n));
@@ -2269,7 +2298,7 @@ V.fsmap=function(){const f=FS();let h='<h1>⚓ 社會港口</h1><p class="sub" s
  h+='<div class="sub" style="margin-top:6px">釣竿和魚餌到下方「商城」的港口商店買。</div></div>';
  if(fs2On()){const jk=f.jk||0;h+='<div class="panel item"><img src="'+FB+'turtle.webp" style="width:52px;flex:none"><div class="t"><b>海龜的朋友</b><div class="sub">撈起垃圾 '+jk+' 件。再撈 '+(10-jk%10)+' 件，海龜會來送禮物。</div></div></div>'}
  const n=f.lv;h+='<div class="panel"><div class="row"><b>港口：Lv'+n+" "+HL[n-1].n+"</b>"+(n<HL.length?'<button '+(S.coins<HL[n].cost?"disabled":"")+' onclick="fsBuy(\'h\')" style="min-height:40px">升級 <i class="coin"></i>'+HL[n].cost+"</button>":'<span class="chip">已滿級</span>')+'</div><div class="sub" style="margin-top:4px">'+(n<HL.length?"升到 Lv"+(n+1)+" "+HL[n].n+"："+HL[n].st:"港口已經是最熱鬧的漁港了！")+"</div></div>";
- h+='<h2>今天練哪個範圍？</h2><div class="panel">'+unitSel()+"</div>";
+ h+=unitSel();
  return h+'<button class="main" onclick="fsStart()">出發釣魚（10 竿）</button>'+nav()};
 V.fsfish=function(){if(!F)return"";return'<div class="row" style="margin-bottom:8px;gap:8px"><span class="chip" style="white-space:nowrap">⚓ 港口釣魚</span><span style="flex:1"></span><button class="link" onclick="ask(\'要離開這一輪嗎？已經釣到的魚和金幣會留著。\',fsQuit)">離開</button></div>'+stage('<div id="fshud" class="fshud">'+hudHTML()+"</div>")+'<div id="fsqw" style="margin-top:12px">'+qPanel()+"</div>"};
 V.fsres=function(){if(!F)return"";const n=F.caught.length;let h="<h1>"+(n>=8?"🎉 大豐收！":n>=5?"🎣 收穫不錯！":"🌊 再接再厲！")+"</h1>";

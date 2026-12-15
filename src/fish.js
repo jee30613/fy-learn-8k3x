@@ -40,7 +40,7 @@ window.fsAccTxt=function(){try{if(!fsOpen())return"社會題庫準備中";const 
 const poolAll=()=>{const out=[];units().forEach(u=>u.qs.forEach((q,i)=>out.push(Object.assign({},q,{id:u.id+"-"+i,uid:u.id,uname:u.name}))));return out};
 const isWeak=q=>{const s=S.qstat[q.id];return !!(s&&s.c<s.a)};
 const weakCount=()=>poolAll().filter(isWeak).length;
-function pickQs(n){const all=poolAll(),u=FS().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:all.filter(q=>q.uid===u);if(!pl.length)pl=all;
+function pickQs(n){const all=poolAll(),u=FS().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:(ids=>all.filter(q=>ids.indexOf(q.uid)>=0))(msIds(u));if(!pl.length)pl=all;
  const w=pl.map(q=>{const s=S.qstat[q.id];return[q,1+2*(s&&s.a?(s.a-s.c)/s.a:0)+(s&&s.a?0:.6)+Math.random()*1.2]}).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
  const out=[];let i=0;while(out.length<n){out.push(w[i%w.length]);i++}return out}
 function shuffleQ(q){const o=q.o.map((t,i)=>({t,ok:i===q.a}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return Object.assign({},q,{opts:o})}
@@ -255,7 +255,7 @@ window.fsFlag=function(){if(!F)return;const q=curQ();S.flags.push({q:q.q,type:"s
 window.fsNext=function(){if(!F||F.phase!=="fb")return;if(F.qi>=9){fsFinish();return}F.qi++;F.phase="ask";F.fb=null;F.anim={t:"cast",t0:performance.now()};AU.sfx("fscast");fsPaint()};
 function fsFinish(){const f=FS();if(F.caught.length>f.best)f.best=F.caught.length;F.phase="done";AU.sfx(F.caught.length>=7?"level":"bell");save();go("fsres")}
 window.fsQuit=function(){F=null;go("fsmap")};
-window.fsUnit=function(id){FS().unit=id;save();render()};
+window.fsUnit=function(id){FS().unit=msNext(FS().unit,id,units().map(u=>u.id));save();render()};
 window.fsBaitToggle=function(){const f=FS();f.useBait=!f.useBait;save();render()};
 window.fsBuy=function(kind,i){const f=FS();
  if(kind==="r"){if(f.rod+1!==i||S.coins<ROD[i].cost)return;S.coins-=ROD[i].cost;f.rod=i}
@@ -281,7 +281,7 @@ function qPanel(){if(!F)return"";const q=curQ(),fb=F.fb,long=q.opts.some(o=>o.t.
  h+='<button class="main" style="margin-top:10px" onclick="fsNext()">'+(F.qi>=9?"看結果":"下一竿 ▶")+'</button><div style="text-align:center;margin-top:8px">'+(F.flagged[F.qi]?'<span class="sub">已標記，請家長檢查這題</span>':'<button class="link" onclick="fsFlag()">這題怪怪的</button>')+"</div>";return h}
 function fsPaint(){const a=document.getElementById("fsqw");if(a)a.innerHTML=qPanel();const b=document.getElementById("fshud");if(b)b.innerHTML=hudHTML();if(F&&F.fb)setTimeout(()=>{},0)}
 const stage=(extra)=>fs2On()?'<div id="fsw" class="fswrap fs2"><canvas id="fsc" width="800" height="600"></canvas>'+(extra||"")+'</div>':'<div id="fsw" class="fswrap"><canvas id="fsc" width="160" height="112"></canvas>'+(extra||"")+'</div>';
-const unitSel=()=>{const f=FS(),us=units();return'<select class="inp" onchange="fsUnit(this.value)" style="width:100%;font-size:16px">'+[{id:"all",name:"全部混合"},{id:"weak",name:"只練弱項（目前有 "+weakCount()+" 題）"}].concat(us.map(u=>{const s=S.ustat[u.id];return{id:u.id,name:u.name+(s&&s.a?"（正確率 "+Math.round(s.c/s.a*100)+"%）":"")}})).map(u=>'<option value="'+u.id+'"'+(f.unit===u.id?" selected":"")+">"+esc(u.name)+"</option>").join("")+"</select>"};
+const unitSel=()=>{const f=FS(),us=units();return msPick({cur:f.unit,fn:"fsUnit",modes:[{id:"all",n:"全部混合",sub:"全部範圍一起練"},{id:"weak",n:"只練弱項",sub:"目前有 "+weakCount()+" 題"}],units:us.map(u=>{const s=S.ustat[u.id];return{id:u.id,n:u.name,sub:s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%":"還沒練習"}})})};
 V.fsmap=function(){const f=FS();let h='<h1>⚓ 社會港口</h1><p class="sub" style="margin-bottom:10px">答對釣到魚，答錯會釣到垃圾。每輪 10 竿，不計時。</p>';
  if(!fsOpen())return h+'<div class="panel">這個年級的社會題庫還在準備中。</div>'+nav();
  h+=stage(chip("港口 Lv"+f.lv+" "+HL[f.lv-1].n));
@@ -290,7 +290,7 @@ V.fsmap=function(){const f=FS();let h='<h1>⚓ 社會港口</h1><p class="sub" s
  h+='<div class="sub" style="margin-top:6px">釣竿和魚餌到下方「商城」的港口商店買。</div></div>';
  if(fs2On()){const jk=f.jk||0;h+='<div class="panel item"><img src="'+FB+'turtle.webp" style="width:52px;flex:none"><div class="t"><b>海龜的朋友</b><div class="sub">撈起垃圾 '+jk+' 件。再撈 '+(10-jk%10)+' 件，海龜會來送禮物。</div></div></div>'}
  const n=f.lv;h+='<div class="panel"><div class="row"><b>港口：Lv'+n+" "+HL[n-1].n+"</b>"+(n<HL.length?'<button '+(S.coins<HL[n].cost?"disabled":"")+' onclick="fsBuy(\'h\')" style="min-height:40px">升級 <i class="coin"></i>'+HL[n].cost+"</button>":'<span class="chip">已滿級</span>')+'</div><div class="sub" style="margin-top:4px">'+(n<HL.length?"升到 Lv"+(n+1)+" "+HL[n].n+"："+HL[n].st:"港口已經是最熱鬧的漁港了！")+"</div></div>";
- h+='<h2>今天練哪個範圍？</h2><div class="panel">'+unitSel()+"</div>";
+ h+=unitSel();
  return h+'<button class="main" onclick="fsStart()">出發釣魚（10 竿）</button>'+nav()};
 V.fsfish=function(){if(!F)return"";return'<div class="row" style="margin-bottom:8px;gap:8px"><span class="chip" style="white-space:nowrap">⚓ 港口釣魚</span><span style="flex:1"></span><button class="link" onclick="ask(\'要離開這一輪嗎？已經釣到的魚和金幣會留著。\',fsQuit)">離開</button></div>'+stage('<div id="fshud" class="fshud">'+hudHTML()+"</div>")+'<div id="fsqw" style="margin-top:12px">'+qPanel()+"</div>"};
 V.fsres=function(){if(!F)return"";const n=F.caught.length;let h="<h1>"+(n>=8?"🎉 大豐收！":n>=5?"🎣 收穫不錯！":"🌊 再接再厲！")+"</h1>";

@@ -70,7 +70,7 @@ const units=()=>SCID[grade()]||SCID[7]||[];
 const poolAll=()=>{const out=[];units().forEach(u=>u.qs.forEach((q,i)=>out.push(Object.assign({},q,{id:u.id+"-"+i,uid:u.id,uname:u.name}))));return out};
 const isWeak=q=>{const s=S.qstat[q.id];return !!(s&&s.c<s.a)};
 const weakCount=()=>poolAll().filter(isWeak).length;
-function pickQs(n){let all=poolAll();const u=CV().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:all.filter(q=>q.uid===u);if(!pl.length)pl=all;
+function pickQs(n){let all=poolAll();const u=CV().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:(ids=>all.filter(q=>ids.indexOf(q.uid)>=0))(msIds(u));if(!pl.length)pl=all;
  const out=[];let bag=[];while(out.length<n){if(!bag.length){bag=pl.map(q=>q);bag.sort(()=>Math.random()-.5);const w=bag.map(q=>{const s=S.qstat[q.id];return 1+2*(s&&s.a?(s.a-s.c)/s.a:0)+Math.random()*1.2});bag=bag.map((q,i)=>[q,w[i]]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}out.push(bag.shift())}
  return out}
 let C=null;
@@ -114,7 +114,7 @@ window.cvBossNow=()=>!!(C&&C.I&&C.I.boss);
 window.cvDbg=()=>({q:C&&curQ(),phase:C&&C.phase,C});
 window.cvSnd=function(){AU.unlock();AU.st.m=(AU.st.m+1)%3;AU.save();AU.btn();AU.sync();if(AU.st.m>=1)AU.sfx("tap");document.querySelectorAll(".cvsnd").forEach(b=>b.textContent=AU.icon())};
 window.cvQuit=function(){C=null;go("cvmap")};
-window.cvUnit=function(id){CV().unit=id;save();render()};
+window.cvUnit=function(id){CV().unit=msNext(CV().unit,id,units().map(u=>u.id));save();render()};
 window.cvBuy=function(kind,i){const c=CV();let it,own,cost;
  if(kind==="w"){it=WPN[i];if(c.wpn+1!==i)return}else if(kind==="s"){it=SHD[i];if(c.shd+1!==i)return}else if(kind==="e"){it=HEL[i];if(c.hel+1!==i)return}else{it=POT[i];if((c.pot[it.id]||0)>=5)return}
  if(it.req&&reached()<it.req)return;if(S.coins<it.cost)return;S.coins-=it.cost;
@@ -333,10 +333,10 @@ window.cvAfter=function(){if(screen!=="cvfight"){LOOP&&cancelAnimationFrame(LOOP
 // ---------- 畫面 HTML ----------
 const imgIc=(idx,t,sz)=>cv2On()&&ICM[idx]?'<img src="'+CB+ICM[idx]+'.webp" style="width:'+sz+'px;height:'+sz+'px;object-fit:contain">':'<img src="'+iconURL(idx,t)+'" style="width:'+sz+'px;height:'+sz+'px;image-rendering:pixelated">';
 function equipLine(){const c=CV();return'<div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">'+imgIc(WPN[c.wpn].ic,WPN[c.wpn].t,32)+"<span>"+WPN[c.wpn].n+"</span>"+(c.shd>=0?imgIc(SHD[c.shd].ic,SHD[c.shd].t,28)+"<span>"+SHD[c.shd].n+"</span>":"")+(c.hel>=0?imgIc(HEL[c.hel].ic,HEL[c.hel].t,28)+"<span>"+HEL[c.hel].n+"</span>":"")+"<span>❤️ "+maxHearts()+"</span><span>🧪 ×"+c.pot.h+"　🎯 ×"+c.pot.f+"</span></div>"}
-const unitName=()=>{const u=CV().unit;return u==="all"?"全部混合":u==="weak"?"只打弱項":(units().find(x=>x.id===u)||{name:"全部"}).name};
+const unitName=()=>{const u=CV().unit;if(u==="all"||u==="weak")return u==="all"?"全部混合":"只打弱項";const ns=msIds(u).map(i=>(units().find(x=>x.id===i)||{}).name).filter(Boolean);return ns.length?ns.join("、"):"全部混合"};
 V.cvmap=function(){cv2Load();const c=CV(),us=units();let h='<h1>🕳️ 自然洞穴</h1><p class="sub">答對攻擊怪物，答錯會被反擊。打贏就能往下一層！</p>';
  h+='<div class="panel">'+equipLine()+'<div class="row" style="margin-top:10px;gap:10px"><span class=\"chip\">🏅 獎章 '+c.medals+" / 5</span><span class=\"sub\">裝備請到下方「商城」購買</span></div></div>";
- h+='<h2>今天練哪個範圍？</h2><div class="panel"><select class="inp" onchange="cvUnit(this.value)" style="width:100%;font-size:16px">'+[{id:"all",name:"全部混合"},{id:"weak",name:"只打弱項（目前有 "+weakCount()+" 題）"}].concat(us.map(u=>{const s=S.ustat[u.id];return{id:u.id,name:u.name+(s&&s.a?"（正確率 "+Math.round(s.c/s.a*100)+"%）":"")}})).map(u=>'<option value="'+u.id+'"'+(c.unit===u.id?" selected":"")+">"+esc(u.name)+"</option>").join("")+"</select></div>";
+ h+=msPick({cur:c.unit,fn:"cvUnit",modes:[{id:"all",n:"全部混合",sub:"全部範圍一起練"},{id:"weak",n:"只打弱項",sub:"目前有 "+weakCount()+" 題"}],units:us.map(u=>{const s=S.ustat[u.id];return{id:u.id,n:u.name,sub:s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%":"還沒練習"}})});
  h+="<h2>選一層挑戰</h2>";
  TH.forEach((t,ti)=>{const first=ti*6+1,unlocked=c.best+1>=first,done=c.best>=first+5;
   h+='<div class="panel" style="border-color:'+(unlocked?t.c:"var(--edge)")+';'+(unlocked?"":"opacity:.55")+'"><div class="row"><b>第 '+(ti+1)+" 關　"+t.n+"</b><span>"+(done?"🏅":unlocked?"":"🔒")+'</span></div><div class="sub" style="margin:2px 0 8px">'+t.d+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">';
