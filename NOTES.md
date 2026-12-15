@@ -86,6 +86,8 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 規則：答對 1 塊布料，一輪 5 題全對加 2 塊；起始 3 塊。衣服 制服3／宋6／唐8，髮型 馬尾2／丸子3／長捲4。
 - 2026-12-12 試玩版加入：弟弟 南一 4上 第一～三單元（soc4.json：soc4a1-3 交通與訊息 50 題、soc4b1-2 地圖上的家鄉 35 題、soc4c1-2 認識家鄉景觀 55 題），依南一「四上社會重點歸納（學用版）」；姊姊 翰林 7上 地理、歷史、公民第 1～4 章 143 題（src/banks/soc7-14.json，檔名排序在 soc7.json 前面，選單依章節順序），依翰林課程計畫的章節重點。兩者都只在試玩版；之後跑 deploy.py 會一起上正式版。
 
+- 2026-12-15 新增 6 套現代服裝和 4 個髮型（家長選的，不要古裝；試玩版先上）：牛仔吊帶褲 overalls 3、帽T街頭風 hoodie 3、雨衣雨靴 raincoat 4、派對小洋裝 party 5、毛衣格紋裙 sweater 5、廚師服 chef 6；髮型 鮑伯短髮 bob 2、雙馬尾 twintails 3、側邊麻花辮 side-braid 3、半紮公主頭 half-up 4（滿好感度送禮會優先送還沒有的最貴髮型）。熟客多 8 個委託：螢火蟲 雨衣、社長 廚師服＋毛衣、朱熹 吊帶褲、李白 派對洋裝＋帽T。
+- 新圖是家長一次畫一整排（衣服 6 個光頭娃娃、髮型 4 個穿白背心的娃娃），用臉部模板比對（縮放＋位移）對齊到 base-bald，存成 v2/outfit-*.jpg、hair-*.jpg。髮型娃娃的臉和手不是 base，所以 v2 另外放 hair-*-mask.png（頭髮遮罩），extract.py 看到遮罩就用遮罩、不跟 base 做差；extract.py 現在裁切固定 (372,56,1379,2297)。extract 之後要再跑 tools/fixmag.py（去小塊洋紅）、tools/clothes_only.py（新衣服的 clo-* 用顏色去皮膚）、tools/thumbs.py（縮圖）。對齊／切圖程式在專案資料夾 zhishi-cun/dressup/tools/sheet_align.py。
 ## 國語小鎮（弟弟，翰林四上國語）
 - 頁面：src/town/tpl.html + bank_src.py（產生 src/banks/chi4.json）+ build.py → preview/town/；家長說好才跑 src/town/release.py → town/。
 - 村子入口：src/build.py 的 TOWN_LIVE（2026-12-13 上線，True）。小四玩家的國語卡進小鎮。存檔：試玩 zc_town_v1_<id>，正式 zc_town_live_<id>。
