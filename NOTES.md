@@ -139,8 +139,8 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 目前會拆的題型：國小 app4、mul4、mulb4、mulp4、angc4（周角）、dvr4（求被除數）、mix4、mixp4、frc4；國一 asm、mix、pow、pl（第 3 級）、alg、dis。
 - 2026-12-15 正式版：衣櫥加 chi7e「國文 7上 第三次段考（第7–10課）」52 題（生成器 /mnt/project-files/zhishi-cun/drafts/chi7-l7-10-third-exam.py）；弟弟社會 soc4d2 +12（元宵特色活動、矮靈祭、卑南年祭）、soc4d3 +10（法定節日日期，依 2025 紀念日及節日實施條例；不出放假與否的題）（生成器 drafts/soc4-d2d3-topup.py）。備份 段考補題上線前/上線.zip。
 
-## 練習範圍可以複選（2026-12-15，試玩版）
+## 練習範圍可以複選（2026-12-15，家長說上正式版，已上線）
 - 姊姊要求：範圍可以選 1+2、1+2+3。數學農場（國一、國小）、英文餐廳、自然洞穴、港口釣魚的「今天練哪個範圍？」都改成：全部混合／只練弱項（洞穴、港口才有）是單選按鈕，下面單元是可複選的勾選格（兩欄，每格有正確率）。數學國一另有「段考範圍（可以複選）」，勾段考範圍＝勾那幾個單元。
 - 共用程式在 newui.js：msIds、msNext、msPick、msCSS（樣式由 JS 插入 #mscss）。
 - 存檔還是字串（S.munit、S.shop.unit、S.cave.unit、S.fish.unit）：all、weak、單一 id、段考 id（x1～x3），或逗號連起來的多個 id。剛好等於一個段考範圍時存段考 id。舊版程式看到逗號字串會當成全部混合，所以和正式版共用存檔不會壞。
-- 這次只改了 src，正式版 index.html 沒動；家長說好再 python3 src/deploy.py。
+- 2026-12-15 家長說上正式版：已 deploy。備份 範圍複選上線前/上線.zip。
