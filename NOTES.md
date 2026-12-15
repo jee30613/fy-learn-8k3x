@@ -123,3 +123,8 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 ## 2026-12-15 自然洞穴範圍選單 undefined
 - 原因：src/banks/sci7b.json 的 s7a–s7e 沒有 name/tag，檔名排序在 sci7bio.json 前面，build.py 合併時以它為主，國一自然範圍選單變成 undefined。
 - 修法：build.py 合併時補上缺的 name/tag（題目順序不變，弱項與正確率存檔照用），並檢查每個自然單元都有名稱。社會、國小自然都正常。
+## 姊姊英文 L5、L6 句型文法閱讀題（2026-12-15，試玩版）
+- src/banks/en7g.json（由 src/tools/gen_en7g.py 產生）：k5g「L5 句型文法閱讀」46 題（現在進行式、動詞 ing 拼法、What time／What day、排句子、自編對話與短文）；k6g「L6 句型文法閱讀」32 題（There is／are 肯定否定問答、some／any、How many、排句子、自編短文）。依公開的康軒 115 學年七年級課程計畫文法重點自編，沒有抄課文。
+- 單元可加 "pv":1 → 只在網址含 /preview/ 時出現（別的單元上正式版時不會把它帶上去）；"after":"k56" → 在選單裡排在那個單元後面。build.py 的 ENDATA 合併處理這兩個欄位。
+- 上正式版：把 en7g.json 的 "pv":1 拿掉（改 gen_en7g.py 再重產），build.py && deploy.py && mkpreview.py。
+- L2、L3、L4 目前也只有單字片語（k12、k34），句型只有 e1–e3 暫用題，之後可以照同樣方式補。

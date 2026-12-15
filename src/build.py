@@ -89,7 +89,7 @@ FS2_LIVE=True  # 2026-12-13 家長說釣魚新畫風上正式版
 FISH=open(H+'/fish.js',encoding='utf8').read().replace('__SOCDATA__',json.dumps(SOC,ensure_ascii=False)).replace('__FS2LIVE__','true' if FS2_LIVE else 'false')
 EN=[]
 for f in sorted(glob.glob(H+'/banks/en*.json')):EN+=json.load(open(f,encoding='utf8'))
-UI=rep(UI,"BANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));","(__ENDATA__).forEach(u=>{const b=BANK.find(x=>x.id===u.id);if(b)b.qs.push(...u.qs);else BANK.push(u)});\nBANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));").replace("__ENDATA__",json.dumps(EN,ensure_ascii=False))
+UI=rep(UI,"BANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));","(__ENDATA__).forEach(u=>{if(u.pv&&location.pathname.indexOf(\"/preview/\")<0)return;const b=BANK.find(x=>x.id===u.id);if(b)b.qs.push(...u.qs);else{const j=u.after?BANK.findIndex(x=>x.id===u.after):-1;if(j>=0)BANK.splice(j+1,0,u);else BANK.push(u)}});\nBANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+\"-\"+i));").replace("__ENDATA__",json.dumps(EN,ensure_ascii=False))
 k=UI.rindex('render();')
 # ---- 新農場畫面（farm2.js，家長 Gemini 圖；F2_LIVE=False 只在試玩版出現，圖在 preview/farm/img/）----
 F2_LIVE=True  # 2026-12-13 家長說新農場上正式版

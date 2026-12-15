@@ -1,0 +1,1066 @@
+[
+{
+"id": "k5g",
+"grade": 7,
+"pv": 1,
+"after": "k56",
+"name": "L5 句型文法閱讀",
+"tag": "現在進行式・What time・What day・46 題",
+"qs": [
+{
+"t": "mc",
+"q": "Look! The boys ___ basketball now.",
+"o": [
+"are playing",
+"is playing",
+"playing",
+"are play"
+],
+"a": 0,
+"ex": "現在進行式＝be 動詞＋動詞 ing。the boys 是複數，用 are playing。is 配單數；少了 be 動詞或動詞沒加 ing 都不對。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "Listen! My sister ___ a song.",
+"o": [
+"is singing",
+"are singing",
+"singing",
+"is sing"
+],
+"a": 0,
+"ex": "Listen! 提醒「正在」發生。my sister 是單數，用 is singing；are 配複數；singing 前面一定要有 be 動詞。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "I ___ dinner in the kitchen now.",
+"o": [
+"am making",
+"is making",
+"am make",
+"making"
+],
+"a": 0,
+"ex": "主詞 I 配 am，再加動詞 ing：am making。make 結尾是不發音的 e，要去 e 加 ing。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "We ___ for the meeting now.",
+"o": [
+"are preparing",
+"is preparing",
+"are prepare",
+"preparing"
+],
+"a": 0,
+"ex": "We 是複數，用 are；prepare 去 e 加 ing → preparing。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "動詞 swim 的 ing 形式是？",
+"o": [
+"swimming",
+"swiming",
+"swimeing",
+"swimmming"
+],
+"a": 0,
+"ex": "swim 是「短母音＋一個子音」結尾，要重複字尾 m 再加 ing：swimming。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "動詞 run 的 ing 形式是？",
+"o": [
+"running",
+"runing",
+"runeing",
+"runnning"
+],
+"a": 0,
+"ex": "run 是「短母音＋一個子音」結尾，重複字尾 n 再加 ing：running。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "動詞 sit 的 ing 形式是？",
+"o": [
+"sitting",
+"siting",
+"sitteing",
+"sitiing"
+],
+"a": 0,
+"ex": "sit 是「短母音＋一個子音」結尾，重複字尾 t 再加 ing：sitting。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "動詞 dance 的 ing 形式是？",
+"o": [
+"dancing",
+"danceing",
+"dancking",
+"dancinng"
+],
+"a": 0,
+"ex": "dance 結尾是不發音的 e，去 e 再加 ing：dancing。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "動詞 write 的 ing 形式是？",
+"o": [
+"writing",
+"writeing",
+"writting",
+"wrting"
+],
+"a": 0,
+"ex": "write 結尾是不發音的 e，去 e 加 ing：writing。i 是長母音，t 不用重複。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "動詞 shine 的 ing 形式是？",
+"o": [
+"shining",
+"shineing",
+"shinning",
+"shinng"
+],
+"a": 0,
+"ex": "shine 結尾是不發音的 e，去 e 加 ing：shining。不要重複 n。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "動詞 chat 的 ing 形式是？",
+"o": [
+"chatting",
+"chating",
+"chateing",
+"chattting"
+],
+"a": 0,
+"ex": "chat 是「短母音＋一個子音」結尾，重複 t 再加 ing：chatting。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "動詞 play 的 ing 形式是？",
+"o": [
+"playing",
+"plaing",
+"plaiing",
+"playying"
+],
+"a": 0,
+"ex": "play 結尾是 y，前面是母音 a，直接加 ing：playing。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "The sun ___ now. It's a nice day.",
+"o": [
+"is shining",
+"are shining",
+"is shineing",
+"shining"
+],
+"a": 0,
+"ex": "the sun 是單數，用 is；shine 去 e 加 ing → shining。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "Tom ___ TV now. He is reading a book.",
+"o": [
+"isn't watching",
+"aren't watching",
+"isn't watch",
+"not watching"
+],
+"a": 0,
+"ex": "否定句：be 動詞後面加 not。Tom 是單數用 isn't watching。aren't 配複數；not 前面要有 be 動詞。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "They ___ basketball. They are swimming.",
+"o": [
+"aren't playing",
+"isn't playing",
+"don't playing",
+"aren't play"
+],
+"a": 0,
+"ex": "現在進行式的否定是 be 動詞＋not＋動詞 ing。They 用 aren't；don't 不能接 ing。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "___ your father cooking now? — Yes, he is.",
+"o": [
+"Is",
+"Are",
+"Does",
+"Do"
+],
+"a": 0,
+"ex": "現在進行式的問句把 be 動詞移到句首：Is your father cooking? your father 是單數用 Is；Does／Do 不能和動詞 ing 一起用。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "Are you chatting with Amy? — No, ___.",
+"o": [
+"I'm not",
+"I amn't",
+"you aren't",
+"I don't"
+],
+"a": 0,
+"ex": "問 you，回答用 I。否定簡答：No, I'm not.（am not 不能縮寫成 amn't）",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "Are the girls dancing? — Yes, ___.",
+"o": [
+"they are",
+"she is",
+"they do",
+"they're"
+],
+"a": 0,
+"ex": "the girls 換成 they；肯定簡答 Yes, they are.。簡答句尾不能用縮寫 they're。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "Is Ken sleeping? — No, ___. He is studying.",
+"o": [
+"he isn't",
+"he doesn't",
+"he aren't",
+"he not"
+],
+"a": 0,
+"ex": "Ken 換成 he；否定簡答 No, he isn't.",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "A: What ___ you doing?  B: I'm waiting for my brother.",
+"o": [
+"are",
+"is",
+"do",
+"am"
+],
+"a": 0,
+"ex": "問「正在做什麼」：What ＋ be 動詞 ＋ 主詞 ＋ doing？主詞是 you，用 are。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "A: What is your mother doing?  B: ___",
+"o": [
+"She's reading a book.",
+"She reads a book.",
+"She reading a book.",
+"Yes, she is."
+],
+"a": 0,
+"ex": "問「正在做什麼」要用現在進行式回答：She's reading...。What 問句不能用 Yes／No 回答；be 動詞 is 不能省略。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "A: Where are you going?  B: ___",
+"o": [
+"I'm going to the library.",
+"I go to the library.",
+"Yes, I am.",
+"I'm go to the library."
+],
+"a": 0,
+"ex": "Where 問地點，用現在進行式回答：I'm going to...。Where 問句不能用 Yes 回答；I'm 後面要接 going。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "A: Who is singing in the classroom?  B: ___",
+"o": [
+"Amy is.",
+"Amy does.",
+"Amy sings.",
+"Yes, Amy is."
+],
+"a": 0,
+"ex": "Who 問「誰正在……」，回答「人名＋is.」就好：Amy is.",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "Which sentence is correct?",
+"o": [
+"The children are running on the playground.",
+"The children is running on the playground.",
+"The children are runing on the playground.",
+"The children running on the playground."
+],
+"a": 0,
+"ex": "children 是複數用 are；run 要重複 n 寫成 running；be 動詞不能省略。",
+"src": "L5 現在進行式"
+},
+{
+"t": "mc",
+"q": "A: What time is it?  B: ___",
+"o": [
+"It's eight o'clock.",
+"It's Monday.",
+"It's eight o'clocks.",
+"Yes, it is."
+],
+"a": 0,
+"ex": "What time 問時間，回答 It's＋時間。o'clock 沒有複數；It's Monday 是回答星期幾。",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "A: ___ is it now?  B: It's ten thirty.",
+"o": [
+"What time",
+"What day",
+"How old",
+"Where"
+],
+"a": 0,
+"ex": "回答是時間（十點半），所以問 What time is it?",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "A: What day is it today?  B: ___",
+"o": [
+"It's Friday.",
+"It's five o'clock.",
+"It's Friday today is.",
+"Yes, it's Friday."
+],
+"a": 0,
+"ex": "What day 問星期幾，回答 It's＋星期。",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "A: ___ is it today?  B: It's Sunday.",
+"o": [
+"What day",
+"What time",
+"Who",
+"How"
+],
+"a": 0,
+"ex": "回答是星期日，所以問 What day is it today?",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "「七點十五分」的英文是？",
+"o": [
+"seven fifteen",
+"fifteen seven",
+"seven o'clock fifteen",
+"seventy-five"
+],
+"a": 0,
+"ex": "說時間：先說幾點，再說幾分。7:15 → seven fifteen。",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "It's 9:00. 怎麼說？",
+"o": [
+"It's nine o'clock.",
+"It's nine o'clocks.",
+"It's o'clock nine.",
+"It's nine clock."
+],
+"a": 0,
+"ex": "整點用「數字＋o'clock」：nine o'clock，o'clock 不加 s。",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "星期三的英文是？",
+"o": [
+"Wednesday",
+"Wenesday",
+"Wendsday",
+"Thursday"
+],
+"a": 0,
+"ex": "星期三 Wednesday，中間的 d 不發音但要拼；Thursday 是星期四。",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "Saturday 和 Sunday 合起來叫做？",
+"o": [
+"the weekend",
+"the week",
+"the birthday",
+"the noon"
+],
+"a": 0,
+"ex": "星期六和星期日是週末 weekend；week 是一整個星期。",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "Today is Tuesday. Tomorrow is ___.",
+"o": [
+"Wednesday",
+"Monday",
+"Thursday",
+"Sunday"
+],
+"a": 0,
+"ex": "星期二的下一天是星期三 Wednesday。",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "It's twelve o'clock. It's ___. Let's have lunch.",
+"o": [
+"noon",
+"night",
+"weekend",
+"dinner"
+],
+"a": 0,
+"ex": "十二點是中午 noon，中午吃午餐 lunch。",
+"src": "L5 What time／What day"
+},
+{
+"t": "order",
+"zh": "我的弟弟現在正在畫一隻猴子。",
+"w": [
+"My",
+"brother",
+"is",
+"drawing",
+"a",
+"monkey",
+"now"
+],
+"ex": "現在進行式：主詞＋is＋動詞 ing，now 放句尾。",
+"src": "L5 現在進行式"
+},
+{
+"t": "order",
+"zh": "他們正在等公車嗎？",
+"w": [
+"Are",
+"they",
+"waiting",
+"for",
+"the",
+"bus"
+],
+"ex": "現在進行式問句：Are＋they＋waiting for…？",
+"src": "L5 現在進行式"
+},
+{
+"t": "order",
+"zh": "你正在做什麼？",
+"w": [
+"What",
+"are",
+"you",
+"doing"
+],
+"ex": "What＋are＋you＋doing？問對方正在做什麼。",
+"src": "L5 現在進行式"
+},
+{
+"t": "order",
+"zh": "我現在沒有在聽音樂。",
+"w": [
+"I",
+"am",
+"not",
+"listening",
+"to",
+"music",
+"now"
+],
+"ex": "否定句：am 後面加 not，再接 listening to。",
+"src": "L5 現在進行式"
+},
+{
+"t": "order",
+"zh": "現在幾點？",
+"w": [
+"What",
+"time",
+"is",
+"it"
+],
+"ex": "問時間：What time is it？",
+"src": "L5 What time／What day"
+},
+{
+"t": "order",
+"zh": "今天星期幾？",
+"w": [
+"What",
+"day",
+"is",
+"it",
+"today"
+],
+"ex": "問星期幾：What day is it today？",
+"src": "L5 What time／What day"
+},
+{
+"t": "mc",
+"q": "A: Hi, Lily. What are you doing?<br>B: I'm making a birthday card for Dad.<br>A: Cool! When is his birthday party?<br>B: It's this Saturday.<br><br>What is Lily doing?",
+"o": [
+"She is making a card.",
+"She is having a party.",
+"She is buying a cake.",
+"She is playing with Dad."
+],
+"a": 0,
+"ex": "Lily 說 I'm making a birthday card for Dad.，所以她正在做卡片。派對是星期六才辦。",
+"src": "L5 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "A: Hi, Lily. What are you doing?<br>B: I'm making a birthday card for Dad.<br>A: Cool! When is his birthday party?<br>B: It's this Saturday.<br><br>What day is the party?",
+"o": [
+"Saturday",
+"Sunday",
+"Friday",
+"Today"
+],
+"a": 0,
+"ex": "對話最後說 It's this Saturday.，派對在星期六。",
+"src": "L5 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "It's Sunday morning. It's eight o'clock. Mr. Wang is cooking in the kitchen. Mrs. Wang is watering the garden. Their son Leo is still sleeping in his bedroom.<br><br>What time is it?",
+"o": [
+"It's eight o'clock.",
+"It's Sunday.",
+"It's noon.",
+"It's nine o'clock."
+],
+"a": 0,
+"ex": "文章第二句 It's eight o'clock.；It's Sunday 是星期幾，不是時間。",
+"src": "L5 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "It's Sunday morning. It's eight o'clock. Mr. Wang is cooking in the kitchen. Mrs. Wang is watering the garden. Their son Leo is still sleeping in his bedroom.<br><br>What is Leo doing?",
+"o": [
+"He is sleeping.",
+"He is cooking.",
+"He is watering the garden.",
+"He is waking up."
+],
+"a": 0,
+"ex": "文章說 Leo is still sleeping，他還在睡覺。煮飯的是王先生，澆花的是王太太。",
+"src": "L5 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "It's Sunday morning. It's eight o'clock. Mr. Wang is cooking in the kitchen. Mrs. Wang is watering the garden. Their son Leo is still sleeping in his bedroom.<br><br>Who is in the kitchen?",
+"o": [
+"Mr. Wang",
+"Mrs. Wang",
+"Leo",
+"Leo's friend"
+],
+"a": 0,
+"ex": "Mr. Wang is cooking in the kitchen.，在廚房的是王先生。",
+"src": "L5 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "A: Hurry up, Max! The movie is at two.<br>B: What time is it now?<br>A: It's one forty.<br><br>離電影開始還有幾分鐘？",
+"o": [
+"20 minutes",
+"40 minutes",
+"2 hours",
+"10 minutes"
+],
+"a": 0,
+"ex": "現在 1:40（one forty），電影 2:00 開始，還有 20 分鐘。",
+"src": "L5 對話與閱讀",
+"say": ""
+}
+]
+},
+{
+"id": "k6g",
+"grade": 7,
+"pv": 1,
+"after": "k5g",
+"name": "L6 句型文法閱讀",
+"tag": "There is／There are・32 題",
+"qs": [
+{
+"t": "mc",
+"q": "There ___ a library in our school.",
+"o": [
+"is",
+"are",
+"am",
+"be"
+],
+"a": 0,
+"ex": "There is＋單數名詞：a library 是單數，用 is。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "There ___ two gates in front of the park.",
+"o": [
+"are",
+"is",
+"am",
+"has"
+],
+"a": 0,
+"ex": "There are＋複數名詞：two gates 是複數，用 are。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "There ___ many students on the playground.",
+"o": [
+"are",
+"is",
+"be",
+"have"
+],
+"a": 0,
+"ex": "many students 是複數，用 There are。表示「某地有某物」用 there is／are，不用 have。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "There is ___ near the gym.",
+"o": [
+"a restroom",
+"restroom",
+"two restrooms",
+"an restroom"
+],
+"a": 0,
+"ex": "There is 後面接單數名詞，要加 a：a restroom。restroom 是子音開頭，不用 an。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "There are ___ in the garden.",
+"o": [
+"some flowers",
+"a flower",
+"flower",
+"any flower"
+],
+"a": 0,
+"ex": "There are 後面接複數名詞；肯定句用 some：some flowers。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "There ___ an elephant behind the tree.",
+"o": [
+"is",
+"are",
+"has",
+"am"
+],
+"a": 0,
+"ex": "an elephant 是單數，用 There is。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "There isn't ___ gym in our school.",
+"o": [
+"a",
+"an",
+"some",
+"two"
+],
+"a": 0,
+"ex": "There isn't＋a＋單數名詞。gym 是子音開頭用 a，不用 an；some、two 後面要接複數名詞。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "There aren't ___ students in the library now.",
+"o": [
+"any",
+"some",
+"a",
+"an"
+],
+"a": 0,
+"ex": "否定句、問句用 any，肯定句用 some：There aren't any students.",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "There ___ any shelves outside the room.",
+"o": [
+"aren't",
+"isn't",
+"don't",
+"not"
+],
+"a": 0,
+"ex": "shelves 是複數（shelf 的複數），否定用 There aren't any…。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "___ there a gym in your school? — Yes, there is.",
+"o": [
+"Is",
+"Are",
+"Does",
+"Do"
+],
+"a": 0,
+"ex": "問句把 is 移到句首：Is there a…？回答 Yes, there is. 也看得出用 Is。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "___ there any desks in the room? — No, there aren't.",
+"o": [
+"Are",
+"Is",
+"Do",
+"Have"
+],
+"a": 0,
+"ex": "any desks 是複數，問句用 Are there any…？",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "Is there a garden behind the building? — No, ___.",
+"o": [
+"there isn't",
+"there aren't",
+"it isn't",
+"there doesn't"
+],
+"a": 0,
+"ex": "Is there…？的否定簡答：No, there isn't.",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "Are there any sandwiches in the box? — Yes, ___.",
+"o": [
+"there are",
+"there is",
+"they're",
+"there're"
+],
+"a": 0,
+"ex": "Are there…？的肯定簡答：Yes, there are.；簡答句尾不用縮寫。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "A: How many classrooms are there on the second floor?  B: ___",
+"o": [
+"There are six.",
+"There is six.",
+"Yes, there are.",
+"They are six."
+],
+"a": 0,
+"ex": "How many 問數量，回答 There are＋數字。six 是複數用 are；How many 不能用 Yes 回答。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "A: Is there a playground near your house?  B: ___",
+"o": [
+"Yes, there is. It's next to the park.",
+"Yes, it is. There is next to the park.",
+"Yes, there are.",
+"No, there aren't."
+],
+"a": 0,
+"ex": "Is there…？回答 Yes, there is. 或 No, there isn't.；說位置時改用 It's＋地點。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "「學校前面有一個大門。」英文是？",
+"o": [
+"There is a gate in front of the school.",
+"There are a gate in front of the school.",
+"The school is a gate in front of.",
+"There is a gate in front the school."
+],
+"a": 0,
+"ex": "a gate 單數用 There is；「在……前面」是 in front of，of 不能少。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "Which sentence is correct?",
+"o": [
+"There are two buildings next to the garden.",
+"There is two buildings next to the garden.",
+"There are two building next to the garden.",
+"There are two buildings next the garden."
+],
+"a": 0,
+"ex": "two buildings 是複數用 are、名詞加 s；「在……旁邊」是 next to。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "Which sentence is correct?",
+"o": [
+"Is there a bathroom in your house?",
+"Are there a bathroom in your house?",
+"There a bathroom is in your house?",
+"Is there bathroom in your house?"
+],
+"a": 0,
+"ex": "a bathroom 單數，問句用 Is there a…？疑問句要把 is 移到 there 前面，順序是 Is＋there＋a＋名詞；單數名詞前的 a 不能少。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "書桌上有一台電腦，書桌下有兩隻貓。哪一句說得對？",
+"o": [
+"There are two cats under the desk.",
+"There is two cats under the desk.",
+"There are two cats on the desk.",
+"There are a computer on the desk."
+],
+"a": 0,
+"ex": "貓在書桌「下面」under，兩隻是複數用 are。電腦是單數要用 There is。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "A: Excuse me. Is there a restroom near here?<br>B: ___",
+"o": [
+"Yes, there is. It's next to the library.",
+"Yes, I am. It's next to the library.",
+"No, there aren't.",
+"Yes, it does."
+],
+"a": 0,
+"ex": "問 Is there…？用 there is／there isn't 回答，再說明位置。",
+"src": "L6 There is／There are"
+},
+{
+"t": "order",
+"zh": "圖書館裡有很多書。",
+"w": [
+"There",
+"are",
+"many",
+"books",
+"in",
+"the",
+"library"
+],
+"ex": "There are＋複數名詞＋地點。",
+"src": "L6 There is／There are"
+},
+{
+"t": "order",
+"zh": "門外有一張椅子。",
+"w": [
+"There",
+"is",
+"a",
+"chair",
+"outside",
+"the",
+"door"
+],
+"ex": "There is＋a＋單數名詞＋地點（outside the door 在門外）。",
+"src": "L6 There is／There are"
+},
+{
+"t": "order",
+"zh": "公園裡沒有任何動物。",
+"w": [
+"There",
+"aren't",
+"any",
+"animals",
+"in",
+"the",
+"park"
+],
+"ex": "否定：There aren't any＋複數名詞。",
+"src": "L6 There is／There are"
+},
+{
+"t": "order",
+"zh": "你的學校有體育館嗎？",
+"w": [
+"Is",
+"there",
+"a",
+"gym",
+"in",
+"your",
+"school"
+],
+"ex": "問句：Is there a＋單數名詞＋地點？",
+"src": "L6 There is／There are"
+},
+{
+"t": "order",
+"zh": "教室裡有幾個學生？",
+"w": [
+"How",
+"many",
+"students",
+"are",
+"there",
+"in",
+"the",
+"classroom"
+],
+"ex": "How many＋複數名詞＋are there＋地點？",
+"src": "L6 There is／There are"
+},
+{
+"t": "order",
+"zh": "放學後我帶你參觀學校。",
+"w": [
+"I",
+"can",
+"show",
+"you",
+"around",
+"the",
+"school",
+"after",
+"school"
+],
+"ex": "show＋人＋around＋地方＝帶某人參觀某地；after school 放學後。",
+"src": "L6 There is／There are"
+},
+{
+"t": "mc",
+"q": "Welcome to Hill Junior High! There is a big gate in front of our school. Behind the gate, there is a playground. There are two buildings next to the playground. The library is in Building A. There isn't a gym, but there is a large garden behind Building B.<br><br>Is there a gym in this school?",
+"o": [
+"No, there isn't.",
+"Yes, there is.",
+"No, there aren't.",
+"Yes, it is."
+],
+"a": 0,
+"ex": "文章說 There isn't a gym，所以回答 No, there isn't.",
+"src": "L6 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "Welcome to Hill Junior High! There is a big gate in front of our school. Behind the gate, there is a playground. There are two buildings next to the playground. The library is in Building A. There isn't a gym, but there is a large garden behind Building B.<br><br>How many buildings are there?",
+"o": [
+"Two.",
+"One.",
+"Three.",
+"Four."
+],
+"a": 0,
+"ex": "There are two buildings next to the playground.，有兩棟。",
+"src": "L6 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "Welcome to Hill Junior High! There is a big gate in front of our school. Behind the gate, there is a playground. There are two buildings next to the playground. The library is in Building A. There isn't a gym, but there is a large garden behind Building B.<br><br>What is behind Building B?",
+"o": [
+"A large garden.",
+"A playground.",
+"A big gate.",
+"The library."
+],
+"a": 0,
+"ex": "最後一句 there is a large garden behind Building B.",
+"src": "L6 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "Welcome to Hill Junior High! There is a big gate in front of our school. Behind the gate, there is a playground. There are two buildings next to the playground. The library is in Building A. There isn't a gym, but there is a large garden behind Building B.<br><br>Where is the library?",
+"o": [
+"In Building A.",
+"In Building B.",
+"Behind the gate.",
+"Next to the garden."
+],
+"a": 0,
+"ex": "The library is in Building A.，圖書館在 A 棟。",
+"src": "L6 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "Nina: Hi, I'm new here. Are there any restrooms on this floor?<br>Ben: No, there aren't. But there are two on the first floor, next to the stairs.<br>Nina: Thanks!<br><br>Where are the restrooms?",
+"o": [
+"On the first floor.",
+"On this floor.",
+"In the library.",
+"Outside the school."
+],
+"a": 0,
+"ex": "Ben 說這層沒有，但一樓樓梯旁邊有兩間：on the first floor。",
+"src": "L6 對話與閱讀",
+"say": ""
+},
+{
+"t": "mc",
+"q": "Nina: Hi, I'm new here. Are there any restrooms on this floor?<br>Ben: No, there aren't. But there are two on the first floor, next to the stairs.<br>Nina: Thanks!<br><br>Which is true?",
+"o": [
+"Nina is a new student.",
+"Ben is looking for the restrooms.",
+"There are restrooms on this floor.",
+"There is only one restroom."
+],
+"a": 0,
+"ex": "Nina 說 I'm new here.，她是新來的；在找廁所的是 Nina 不是 Ben。這層沒有廁所，一樓有兩間。",
+"src": "L6 對話與閱讀",
+"say": ""
+}
+]
+}
+]
