@@ -145,12 +145,22 @@ const OUTFITS=[
  {id:'minchu',name:'民初學生裝',era:'民國初年',cost:6,note:'淺色短上衣配黑色長裙，是民國初年女學生的打扮，叫做「文明新裝」。'},
  {id:'ming',name:'明朝馬面裙',era:'明',cost:9,note:'馬面裙前後各有一片平平的「裙門」，兩側打褶，明朝女子常穿。'},
  {id:'han',name:'漢朝曲裾',era:'漢',cost:10,note:'漢朝流行「曲裾深衣」：長長的衣襟繞著身體斜包一圈，再繫上腰帶。'},
+ {id:'overalls',name:'牛仔吊帶褲',era:'現代',cost:3,note:'條紋T恤配牛仔吊帶短褲和白球鞋，出去玩最方便。'},
+ {id:'hoodie',name:'帽T街頭風',era:'現代',cost:3,note:'灰色帽T配黑色縮口褲和紅球鞋，輕鬆又帥氣。'},
+ {id:'raincoat',name:'雨衣雨靴',era:'現代',cost:4,note:'黃色雨衣配黃色雨靴，下雨天踩水窪也不怕。'},
+ {id:'party',name:'派對小洋裝',era:'現代',cost:5,note:'粉紅色的荷葉邊紗裙，腰上綁大蝴蝶結，參加生日派對最可愛。'},
+ {id:'sweater',name:'毛衣格紋裙',era:'現代',cost:5,note:'麻花毛衣配格紋百褶裙和長襪，秋冬的學院風。'},
+ {id:'chef',name:'廚師服',era:'現代',cost:6,note:'雙排扣的白色廚師服繫紅領巾，配千鳥格長褲，準備做點心囉。'},
 ];
 const HAIRS=[
  {id:'straight',name:'及肩直髮',cost:0},
  {id:'ponytail',name:'高馬尾',cost:2},
  {id:'buns',name:'雙丸子頭',cost:3},
  {id:'long-curly',name:'長捲髮',cost:4},
+ {id:'bob',name:'鮑伯短髮',cost:2},
+ {id:'twintails',name:'雙馬尾',cost:3},
+ {id:'side-braid',name:'側邊麻花辮',cost:3},
+ {id:'half-up',name:'半紮公主頭',cost:4},
 ];
 const BANK=/*BANK*/[];
 // ===== 熟客：每天來一位，每次一個委託（看場合，不一定只有一套衣服可以穿）。
@@ -161,22 +171,28 @@ const GUESTS=[
   ok:'穿得真好看！出發前，先考妳幾題。',thanks:'謝謝妳陪我！',reqs:[
   {ask:'夏天的晚上，我要提著燈籠去散步。請穿涼快的夏天衣服陪我！',need:['summer']},
   {ask:'睡覺前，我幫妳照亮回房間的路。請先換上睡衣！',need:['pajama']},
-  {ask:'元宵節要去看花燈，請穿明朝的衣服一起去！',need:['ming']}]},
+  {ask:'元宵節要去看花燈，請穿明朝的衣服一起去！',need:['ming']},
+  {ask:'下過雨的晚上，草叢裡好多水窪。請穿雨衣雨靴，陪我去找青蛙！',need:['raincoat']}]},
  {id:'shezhang',name:'校刊社社長',from:'學校校刊社',topic:'標點符號・查字典',kw:/標點|頓號|刪節號|引號|分號|查字典|查什麼/,units:['chi7d'],
   ok:'就是這套！拍照前先考妳幾題。',thanks:'謝謝妳幫校刊的忙！',reqs:[
   {ask:'校刊要拍「國中生的一天」，請穿學生制服來當模特兒！',need:['uniform']},
   {ask:'校刊要報導運動會，請穿運動服來跑大隊接力！',need:['sport']},
-  {ask:'校刊做「一百年前的學生」專題，請穿民國初年的學生裝！',need:['minchu']}]},
+  {ask:'校刊做「一百年前的學生」專題，請穿民國初年的學生裝！',need:['minchu']},
+  {ask:'校刊要採訪烹飪社，請穿廚師服來示範做點心！',need:['chef']},
+  {ask:'校刊要拍「秋冬穿搭」專欄，請穿毛衣配格紋裙！',need:['sweater']}]},
  {id:'zhuxi',name:'朱熹',from:'宋朝',topic:'論語',kw:/論語|孔子|仲尼|四書|語錄|舉一反三|患得患失|循循善誘|教師節|知之/,units:['chi7c','chi7a'],
   ok:'穿得真端莊！先考妳幾題。',thanks:'學而時習之，妳學得真好！',reqs:[
   {ask:'我在書院講《論語》，請穿宋朝的衣服來聽課！',need:['song']},
   {ask:'今晚要一起讀書到很晚，穿舒服的睡衣來吧！',need:['pajama']},
-  {ask:'書院辦「漢朝人怎麼讀書」的展覽，請穿漢朝的衣服來當導覽員！',need:['han']}]},
+  {ask:'書院辦「漢朝人怎麼讀書」的展覽，請穿漢朝的衣服來當導覽員！',need:['han']},
+  {ask:'今天天氣好，書院的學生要去郊外踏青。請穿方便走路的吊帶褲！',need:['overalls']}]},
  {id:'libai',name:'李白',from:'唐朝',topic:'朋友相交・唐詩',kw:/朋友相交|益者三友|汪倫|黃鶴樓|君子之交/,units:['chi7c'],
   ok:'就是這件！先考妳幾題。',thanks:'謝謝妳，真是好朋友！',reqs:[
   {ask:'今天在黃鶴樓辦送別會，送好朋友孟浩然。請穿唐朝的衣服來！',need:['tang']},
   {ask:'中秋節要一起賞月吟詩，穿哪一套古代的衣服都可以喔！',need:ANCIENT,label:'古代的衣服（漢、唐、宋、明都可以）'},
-  {ask:'天氣變冷了，我們去山上看雪吧！請穿暖和的大衣。',need:['coat']}]},
+  {ask:'天氣變冷了，我們去山上看雪吧！請穿暖和的大衣。',need:['coat']},
+  {ask:'我要辦一場詩會派對，請穿漂亮的派對洋裝來！',need:['party']},
+  {ask:'我們穿越到現代逛夜市吧！穿輕鬆的帽T就好。',need:['hoodie']}]},
 ];
 const snd=n=>{if(window.AU)AU.sfx(n)};
 const G_N=3,G_THANKS=3,G_HEARTS=5,G_GIFT=8,PREVIEW=location.pathname.includes('/preview/');
