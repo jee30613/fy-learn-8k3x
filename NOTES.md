@@ -130,7 +130,7 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 2026-12-15 家長說上正式版：已拿掉 "pv":1，正式版和試玩版都有這兩個單元。
 - L2、L3、L4 目前也只有單字片語（k12、k34），句型只有 e1–e3 暫用題，之後可以照同樣方式補。
 
-## 數學農場：手指草稿紙＋分步驟計算（2026-12-15，只在試玩版）
+## 數學農場：手指草稿紙＋分步驟計算（2026-12-15 家長說可以，已上正式版，MP_LIVE=True）
 - 孩子懶得拿紙算，所以少玩數學。家長選：1 畫面草稿紙、2 長計算拆小步驟。
 - 程式 src/mathpad.js（build.py 嵌在 SHOP2 後面）。開關 build.py 的 MP_LIVE=False：只有網址含 /preview/ 才有。上正式版：改 True，跑 build.py、mkpreview.py、deploy.py。
 - 草稿紙：答數學題時蓋在農場畫面（#stage）上，方格紙底、手指寫（pointer events，touch-action:none），↶ 上一筆、🧽 全部擦掉、收起；收起狀態記在 localStorage zc_mpad。送出答案後自動收起讓澆水動畫出來，換下一題清空。

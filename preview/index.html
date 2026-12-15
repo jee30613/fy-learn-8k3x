@@ -2580,7 +2580,7 @@ Scene.th_shop=function(T){
      1. 從題目解說裡抓「a op b = c」的算式（照老師的解法順序）
      2. 題目本身是純算式：照先括號、先乘除後加減的順序拆
      3. 大數乘法 a × b：拆成十位、個位（或最高位、其餘）再加起來 */
-const MP_LIVE=false;
+const MP_LIVE=true;
 const MP_ON=MP_LIVE||location.pathname.indexOf("/preview/")>=0;
 const MP={st:[],cur:null,peek:false,w:0};
 function mpNum(s){s=String(s).replace(/[(),°\s]/g,"").replace(/−/g,"-");if(!/^-?\d+$/.test(s))return NaN;return parseInt(s,10)}
