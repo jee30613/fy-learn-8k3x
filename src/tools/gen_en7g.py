@@ -188,8 +188,8 @@ L6 = [
 ]
 
 out = [
- {"id": "k5g", "grade": 7, "pv": 1, "after": "k56", "name": "L5 句型文法閱讀", "tag": "現在進行式・What time・What day・" + str(len(L5)) + " 題", "qs": L5},
- {"id": "k6g", "grade": 7, "pv": 1, "after": "k5g", "name": "L6 句型文法閱讀", "tag": "There is／There are・" + str(len(L6)) + " 題", "qs": L6},
+ {"id": "k5g", "grade": 7, "after": "k56", "name": "L5 句型文法閱讀", "tag": "現在進行式・What time・What day・" + str(len(L5)) + " 題", "qs": L5},
+ {"id": "k6g", "grade": 7, "after": "k5g", "name": "L6 句型文法閱讀", "tag": "There is／There are・" + str(len(L6)) + " 題", "qs": L6},
 ]
 json.dump(out, open(sys.argv[1], "w", encoding="utf8"), ensure_ascii=False, indent=0)
 print(len(L5), len(L6))
