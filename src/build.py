@@ -70,8 +70,14 @@ SCI={4:[],7:[]}
 for f in sorted(glob.glob(H+'/banks/sci*.json')):
     for u in json.load(open(f,encoding='utf8')):
         ex=[x for x in SCI[u['grade']] if x['id']==u['id']]
-        if ex:ex[0]['qs'].extend(u['qs'])
+        if ex:
+            ex[0]['qs'].extend(u['qs'])
+            # 2026-12-15 修：sci7b.json 的單元沒有 name/tag，排序在 sci7bio.json 前面，範圍選單會變 undefined。合併時補上名稱（題目順序不變，存檔照用）。
+            for k in ('name','tag'):
+                if not ex[0].get(k) and u.get(k):ex[0][k]=u[k]
         else:SCI[u['grade']].append(u)
+for g,us in SCI.items():
+    for u in us:assert u.get('name'),('自然單元缺名稱',g,u['id'])
 # 新洞穴畫面（cave.js 裡的 cv2 段，家長 Gemini 圖在 <頁面>/cave/img/）：CV2_LIVE=False 只在試玩版出現
 CV2_LIVE=True  # 2026-12-13 家長說新洞穴上正式版
 CAVE=open(H+'/cave.js',encoding='utf8').read().replace('__SCIDATA__',json.dumps(SCI,ensure_ascii=False)).replace('__CV2LIVE__','true' if CV2_LIVE else 'false')

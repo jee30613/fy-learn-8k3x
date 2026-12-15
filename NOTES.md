@@ -119,3 +119,7 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 姊姊紅帽紅背心、弟弟綠帽橘衣，各 3 個表情（等待／開心／垃圾抓頭）。拋竿、咬鉤、拉魚、漫畫特寫（稀有紫、魚王金）、答錯拉垃圾。
 - 新魚 6 種（午仔魚、白鯧魚、紅甘、鰹魚、黃鰭鮪、龍膽石斑，n2）。魚卡收藏冊：釣到 1／3／6／10 次換銅／銀／金／彩虹框。海龜：S.fish.jk 每 10 件垃圾送 1 魚餌（滿了送 5 金幣）。
 - 遊戲選單封面 Scene.th_social：目前港口、姊弟拋竿、魚跳出水面。舊存檔（dex、釣竿、魚餌、港口等級）照用。
+
+## 2026-12-15 自然洞穴範圍選單 undefined
+- 原因：src/banks/sci7b.json 的 s7a–s7e 沒有 name/tag，檔名排序在 sci7bio.json 前面，build.py 合併時以它為主，國一自然範圍選單變成 undefined。
+- 修法：build.py 合併時補上缺的 name/tag（題目順序不變，弱項與正確率存檔照用），並檢查每個自然單元都有名稱。社會、國小自然都正常。
