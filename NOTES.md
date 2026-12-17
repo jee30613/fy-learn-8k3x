@@ -153,3 +153,5 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 衣櫥加練習範圍（tpl.html 的 EXAMS、rIds、rNext、showRange）：按「答國文題」先選範圍：全部、段考範圍（k1 第1～3課＋語常一、k2 第4～6課＋語常二、k3 第7～10課，照課程計畫第 7/14/21 週段考估的）、或勾選好幾課。存檔 S.unit 字串（all／k1～k3／課 id／逗號連起來）。舊版正式頁不認得 S.unit，不受影響（正式版和試玩版存檔本來就分開）。
 - 熟客 units 改成課次：螢火蟲 c7l1、社長 c7y1+c7y2、朱熹 c7l4、李白 c7l8。
 - 上正式版：先備份 → python3 src/dressup/release.py → deploy → 上線後備份。
+
+- 2026-12-17 家長說好，已上正式版（59df81d）。備份：zhishi-cun/backups/2026-12-17-衣櫥國文分課上線前/後.zip。自學一的選文還沒確認，等家長拍照。
