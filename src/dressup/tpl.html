@@ -86,6 +86,14 @@ main{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin
 .float{position:fixed;font-weight:700;color:#d98393;font-size:22px;pointer-events:none;animation:flt 1s ease-out forwards;z-index:20}
 @keyframes flt{to{transform:translateY(-60px);opacity:0}}
 .mini{font-size:12px;color:var(--soft);text-align:center;margin-top:10px}
+.msh{font-weight:700;font-size:15px;margin:14px 0 6px;color:#8a5562}
+.msg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.msc{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #f1e3e0;background:#fff;border-radius:14px;padding:7px 9px;min-height:54px;font-size:15px;font-family:inherit;color:var(--ink);line-height:1.25}
+.msc>i{flex:none;width:24px;height:24px;border:2px solid var(--rose);border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff}
+.msc.on{border-color:var(--rose);background:var(--rose2)}.msc.on>i{background:var(--rose)}
+.msc b{display:block;font-size:14px}.msc small{display:block;font-size:11px;color:var(--soft);margin-top:2px}
+.msall{width:100%;justify-content:center;text-align:center}
+.rngnow{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
 /* 客人 */
 .guest{display:flex;align-items:flex-end;gap:8px;background:#fff6ec;border:2px solid #f0d6be;border-radius:22px;padding:8px 10px 10px;margin-top:6px}
 .guest .pic{width:74px;height:110px;flex:none;display:flex;align-items:flex-end;justify-content:center;position:relative}
@@ -128,6 +136,7 @@ main{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin
  <div class="tabs"><button id="tO" class="on">👗 衣服</button><button id="tH">🎀 髮型</button></div>
  <div class="grid" id="grid"></div>
  <button class="go" id="go">📖 答國文題拿布料</button>
+ <div class="rngnow" id="rngnow"></div>
  <div class="mini">答對一題得 1 塊布料，一輪 5 題全對再送 2 塊</div>
  <button class="btn" id="free" style="display:none;margin:8px auto 0;font-size:14px;padding:8px 14px">🧵 +20 布料（試玩用）</button>
 </main>
@@ -167,26 +176,26 @@ const BANK=/*BANK*/[];
 // 只出她已經有衣服可以穿的委託。招待一次好感度 +1，5 顆集滿送禮物。題目先從客人那一課出，不夠再從同單元補。
 const ANCIENT=['han','tang','song','ming'];
 const GUESTS=[
- {id:'firefly',name:'螢火蟲',from:'楊喚〈夏夜〉',topic:'夏夜・童詩',kw:/夏夜|楊喚|童詩|火輪子/,units:['chi7b'],
+ {id:'firefly',name:'螢火蟲',from:'楊喚〈夏夜〉',topic:'夏夜・童詩',kw:/夏夜|楊喚|童詩|火輪子/,units:['c7l1'],
   ok:'穿得真好看！出發前，先考妳幾題。',thanks:'謝謝妳陪我！',reqs:[
   {ask:'夏天的晚上，我要提著燈籠去散步。請穿涼快的夏天衣服陪我！',need:['summer']},
   {ask:'睡覺前，我幫妳照亮回房間的路。請先換上睡衣！',need:['pajama']},
   {ask:'元宵節要去看花燈，請穿明朝的衣服一起去！',need:['ming']},
   {ask:'下過雨的晚上，草叢裡好多水窪。請穿雨衣雨靴，陪我去找青蛙！',need:['raincoat']}]},
- {id:'shezhang',name:'校刊社社長',from:'學校校刊社',topic:'標點符號・查字典',kw:/標點|頓號|刪節號|引號|分號|查字典|查什麼/,units:['chi7d'],
+ {id:'shezhang',name:'校刊社社長',from:'學校校刊社',topic:'標點符號・查字典',kw:/標點|頓號|刪節號|引號|分號|冒號|查字典|查什麼|關鍵字|工具書/,units:['c7y1','c7y2'],
   ok:'就是這套！拍照前先考妳幾題。',thanks:'謝謝妳幫校刊的忙！',reqs:[
   {ask:'校刊要拍「國中生的一天」，請穿學生制服來當模特兒！',need:['uniform']},
   {ask:'校刊要報導運動會，請穿運動服來跑大隊接力！',need:['sport']},
   {ask:'校刊做「一百年前的學生」專題，請穿民國初年的學生裝！',need:['minchu']},
   {ask:'校刊要採訪烹飪社，請穿廚師服來示範做點心！',need:['chef']},
   {ask:'校刊要拍「秋冬穿搭」專欄，請穿毛衣配格紋裙！',need:['sweater']}]},
- {id:'zhuxi',name:'朱熹',from:'宋朝',topic:'論語',kw:/論語|孔子|仲尼|四書|語錄|舉一反三|患得患失|循循善誘|教師節|知之/,units:['chi7c','chi7a'],
+ {id:'zhuxi',name:'朱熹',from:'宋朝',topic:'論語',kw:/論語|孔子|仲尼|四書|語錄|舉一反三|患得患失|循循善誘|教師節|知之/,units:['c7l4'],
   ok:'穿得真端莊！先考妳幾題。',thanks:'學而時習之，妳學得真好！',reqs:[
   {ask:'我在書院講《論語》，請穿宋朝的衣服來聽課！',need:['song']},
   {ask:'今晚要一起讀書到很晚，穿舒服的睡衣來吧！',need:['pajama']},
   {ask:'書院辦「漢朝人怎麼讀書」的展覽，請穿漢朝的衣服來當導覽員！',need:['han']},
   {ask:'今天天氣好，書院的學生要去郊外踏青。請穿方便走路的吊帶褲！',need:['overalls']}]},
- {id:'libai',name:'李白',from:'唐朝',topic:'朋友相交・唐詩',kw:/朋友相交|益者三友|汪倫|黃鶴樓|君子之交/,units:['chi7c'],
+ {id:'libai',name:'李白',from:'唐朝',topic:'朋友相交・唐詩',kw:/朋友相交|益者三友|汪倫|黃鶴樓|君子之交/,units:['c7l8'],
   ok:'就是這件！先考妳幾題。',thanks:'謝謝妳，真是好朋友！',reqs:[
   {ask:'今天在黃鶴樓辦送別會，送好朋友孟浩然。請穿唐朝的衣服來！',need:['tang']},
   {ask:'中秋節要一起賞月吟詩，穿哪一套古代的衣服都可以喔！',need:ANCIENT,label:'古代的衣服（漢、唐、宋、明都可以）'},
@@ -253,6 +262,9 @@ $('veil').onclick=e=>{if(sewing)return;if(e.target.id==='veil'&&!Q)close();const
  else if(a==='buy'){const k=b.dataset.k,[t,id]=k.split(':'),it=(t==='o'?OUTFITS:HAIRS).find(x=>x.id===id);
   if(S.fab>=it.cost&&!S.own.includes(k)){S.fab-=it.cost;S.own.push(k);if(t==='o')S.o=id;else S.h=id;save();sew(t,it)}else{close();render(true)}}
  else if(a==='quiz')startQuiz();
+ else if(a==='rng'){const k=b.dataset.k;S.unit=k==='all'?'all':rNext(S.unit,k);save();showRange();renderRng()}
+ else if(a==='rgo')startQuiz();
+ else if(a==='rngopen'){e.preventDefault();showRange()}
  else if(a==='gquiz')startGuestQuiz();
  else if(a==='cards')showCards();
  else if(a==='pick')answer(+b.dataset.i,b);
@@ -267,8 +279,32 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
 function pickRound(pool=ALL,n=ROUND){const qr=S.qr||{},f=r=>shuffle(pool.filter(q=>qr[q.q]===r));
  const wrong=f(0),fresh=shuffle(pool.filter(q=>!(q.q in qr))),right=f(1);
  return shuffle([...wrong.slice(0,2),...fresh,...wrong.slice(2),...right].slice(0,n))}
-function startQuiz(){Q={list:pickRound(),i:0,res:[],done:false};showQ()}
-$('go').onclick=startQuiz;
+// ===== 練習範圍：可以選全部、段考範圍或勾選好幾課（2026-12-17 姊姊要求，做法和其他遊戲一樣）=====
+// 存檔 S.unit 是字串：「all」、段考 id（k1～k3）、單一課 id，或多個課 id 用逗號連起來。
+const EXAMS=[{id:'k1',n:'第一次段考',d:'第1～3課＋語文常識一',u:['c7l1','c7l2','c7l3','c7y1']},
+ {id:'k2',n:'第二次段考',d:'第4～6課＋語文常識二',u:['c7l4','c7l5','c7l6','c7y2']},
+ {id:'k3',n:'第三次段考',d:'第7～10課',u:['c7l7','c7l8','c7l9','c7l10']}];
+const ORDER=BANK.map(u=>u.id);
+const rIds=cur=>{cur=cur||'all';if(cur==='all')return[];const o=[];String(cur).split(',').forEach(x=>{const g=EXAMS.find(y=>y.id===x);(g?g.u:[x]).forEach(i=>{if(ORDER.includes(i)&&!o.includes(i))o.push(i)})});return o};
+function rNext(cur,id){const g=EXAMS.find(y=>y.id===id);let ids=rIds(cur);
+ if(g){const on=g.u.every(i=>ids.includes(i));ids=on?ids.filter(i=>!g.u.includes(i)):ids.concat(g.u.filter(i=>!ids.includes(i)))}
+ else ids=ids.includes(id)?ids.filter(i=>i!==id):ids.concat([id]);
+ ids=ORDER.filter(i=>ids.includes(i));if(!ids.length)return'all';if(ids.length===1)return ids[0];
+ const gg=EXAMS.find(y=>y.u.length===ids.length&&y.u.every(i=>ids.includes(i)));return gg?gg.id:ids.join(',')}
+const pool=()=>{const ids=rIds(S.unit);const p=ids.length?BANK.filter(u=>ids.includes(u.id)).flatMap(u=>u.qs):ALL;return p.length?p:ALL};
+function accOf(qs){const qr=S.qr||{};let a=0,c=0;qs.forEach(q=>{if(q.q in qr){a++;if(qr[q.q])c++}});return a?'做過 '+a+'/'+qs.length+' 題・答對 '+Math.round(c/a*100)+'%':'共 '+qs.length+' 題・還沒練習'}
+function rngName(){const ids=rIds(S.unit);if(!ids.length)return'全部的課混合';const g=EXAMS.find(y=>y.id===S.unit);if(g)return g.n+'範圍';
+ return ids.length===1?BANK.find(u=>u.id===ids[0]).name:'勾選的 '+ids.length+' 課'}
+function showRange(){const cur=S.unit||'all',ids=rIds(cur);
+ const chip=(id,n,sub,on)=>'<button class="msc'+(on?' on':'')+'" aria-pressed="'+on+'" data-a="rng" data-k="'+id+'"><i>'+(on?'✓':'')+'</i><span><b>'+n+'</b><small>'+sub+'</small></span></button>';
+ sheet('<h2>今天練哪個範圍？</h2>'+
+  '<button class="msc msall'+(ids.length?'':' on')+'" data-a="rng" data-k="all"><span><b>全部的課混合</b><small>'+accOf(ALL)+'</small></span></button>'+
+  '<div class="msh">段考範圍（可以複選）</div><div class="msg">'+EXAMS.map(g=>chip(g.id,g.n,g.d,g.u.every(i=>ids.includes(i)))).join('')+'</div>'+
+  '<div class="msh">或勾選要練的課（可以複選）</div><div class="msg">'+BANK.map(u=>chip(u.id,u.name,accOf(u.qs),ids.includes(u.id))).join('')+'</div>'+
+  '<div class="mini" style="text-align:left">'+(ids.length?'已勾選 '+ids.length+' 課，題目只從勾選的課出。再點一次可以取消。':'現在是全部混合。勾選課次就只練那幾課。')+'<br>段考範圍是照翰林課程計畫估的，以學校公告為準。</div>'+
+  '<div class="row"><button class="btn" data-a="close">先不要</button><button class="btn p" data-a="rgo">開始答題（'+pool().length+' 題可出）</button></div>')}
+function startQuiz(){Q={list:pickRound(pool()),i:0,res:[],done:false};showQ()}
+$('go').onclick=showRange;
 // ===== 熟客回合 =====
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const G=id=>GUESTS.find(g=>g.id===id);
@@ -338,10 +374,11 @@ function floatAt(el,t){const r=el.getBoundingClientRect(),f=document.createEleme
 function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
  if(Q.g){const n=Q.res.filter(x=>x).length;finishGuest(n);Q=null;$('fab').textContent='🧵 '+S.fab;return}
  const n=Q.res.filter(x=>x).length,all=n===Q.list.length;if(all){S.fab+=2;save()}snd(all?'harvest':'coin');
- sheet('<h2>'+(all?'全對！太厲害了 🎉':'這一輪完成了！')+'</h2>'+dots()+'<div class="q" style="text-align:center">答對 '+n+' / '+Q.list.length+' 題<br>得到 🧵 '+(n+(all?2:0))+' 塊布料'+(all?'（含全對獎勵 2 塊）':'')+'<br><span style="font-size:14px;color:var(--soft)">現在共有 🧵 '+S.fab+' 塊</span></div><div class="row"><button class="btn" data-a="close">去衣櫥換裝</button><button class="btn p" data-a="quiz">再答一輪</button></div>');
+ sheet('<h2>'+(all?'全對！太厲害了 🎉':'這一輪完成了！')+'</h2>'+dots()+'<div class="q" style="text-align:center">答對 '+n+' / '+Q.list.length+' 題<br>得到 🧵 '+(n+(all?2:0))+' 塊布料'+(all?'（含全對獎勵 2 塊）':'')+'<br><span style="font-size:14px;color:var(--soft)">現在共有 🧵 '+S.fab+' 塊</span></div><div class="row"><button class="btn" data-a="close">去衣櫥換裝</button><button class="btn p" data-a="quiz">再答一輪</button></div><div class="mini">範圍：'+rngName()+'　<a href="#" data-a="rngopen" style="color:#8a5562">換範圍</a></div>');
  Q=null;$('fab').textContent='🧵 '+S.fab}
 if(PNAME)$('who').textContent=PNAME+' 的衣櫥';
-render();renderGuest();
+function renderRng(){const el=$('rngnow');if(el)el.textContent='練習範圍：'+rngName()+'（按上面的按鈕可以換）'}
+render();renderGuest();renderRng();
 </script>
 </body>
 </html>

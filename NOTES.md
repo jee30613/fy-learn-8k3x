@@ -146,3 +146,10 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 共用程式在 newui.js：msIds、msNext、msPick、msCSS（樣式由 JS 插入 #mscss）。
 - 存檔還是字串（S.munit、S.shop.unit、S.cave.unit、S.fish.unit）：all、weak、單一 id、段考 id（x1～x3），或逗號連起來的多個 id。剛好等於一個段考範圍時存段考 id。舊版程式看到逗號字串會當成全部混合，所以和正式版共用存檔不會壞。
 - 2026-12-15 家長說上正式版：已 deploy。備份 範圍複選上線前/上線.zip。
+
+## 衣櫥國文：一課一單元＋課次複選（2026-12-17，只在試玩版）
+- chi7.json 改成照翰林七上目錄 15 個單元：c7l1～c7l10（第1～10課）、c7y1 語文常識一 標點、c7y2 語文常識二 閱讀導航、c7z1～z3 自學選文。原本 118 題全部保留（題目文字沒改，存檔 qr 以題目文字為 key，進度不會掉），新增 108 題，共 226 題。生成器：專案資料夾 zhishi-cun/drafts/chi7-lessons.py（已是新格式就不會重跑）。
+- 依 115 學年翰林課程計畫（彰化）；論語選＝譬如為山、子游問孝、吾日三省吾身。自學一新版篇目沒查到（舊版是夸父逐日、濫竽充數），所以出一般神話、寓言題；家長拍課本後可以再對。
+- 衣櫥加練習範圍（tpl.html 的 EXAMS、rIds、rNext、showRange）：按「答國文題」先選範圍：全部、段考範圍（k1 第1～3課＋語常一、k2 第4～6課＋語常二、k3 第7～10課，照課程計畫第 7/14/21 週段考估的）、或勾選好幾課。存檔 S.unit 字串（all／k1～k3／課 id／逗號連起來）。舊版正式頁不認得 S.unit，不受影響（正式版和試玩版存檔本來就分開）。
+- 熟客 units 改成課次：螢火蟲 c7l1、社長 c7y1+c7y2、朱熹 c7l4、李白 c7l8。
+- 上正式版：先備份 → python3 src/dressup/release.py → deploy → 上線後備份。
