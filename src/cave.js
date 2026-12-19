@@ -67,7 +67,8 @@ function CV(){if(!S.cave)S.cave={best:0,wpn:0,shd:-1,hel:-1,pot:{h:0,f:0},medals
 const reached=()=>Math.floor(CV().best/6)+1;
 const maxHearts=()=>5+(CV().hel>=0?HEL[CV().hel].h:0);
 const units=()=>SCID[grade()]||SCID[7]||[];
-const poolAll=()=>{const out=[];units().forEach(u=>u.qs.forEach((q,i)=>out.push(Object.assign({},q,{id:u.id+"-"+i,uid:u.id,uname:u.name}))));return out};
+// q.off=1：不出這題，但保留位置，題號（存檔的弱項紀錄）不會跑掉
+const poolAll=()=>{const out=[];units().forEach(u=>u.qs.forEach((q,i)=>q.off||out.push(Object.assign({},q,{id:u.id+"-"+i,uid:u.id,uname:u.name}))));return out};
 const isWeak=q=>{const s=S.qstat[q.id];return !!(s&&s.c<s.a)};
 const weakCount=()=>poolAll().filter(isWeak).length;
 function pickQs(n){let all=poolAll();const u=CV().unit;let pl=u==="weak"?all.filter(isWeak):u==="all"?all:(ids=>all.filter(q=>ids.indexOf(q.uid)>=0))(msIds(u));if(!pl.length)pl=all;
@@ -98,6 +99,7 @@ window.cvPick=function(i){if(!C||C.phase!=="ask")return;const q=curQ(),o=q.opts[
   if(C.hearts<=0){if(C.rescued)C.res="lose";else{C.needRescue=true}}}
  if(!C.res&&!C.needRescue&&!ok&&C.qi+1>=C.rq)C.res="fail";else if(!C.res&&ok&&C.qi+1>=C.rq)C.res="fail";
  C.fb=fb;try{goalCheck()}catch(e){}save();cvPaint()};
+window.cvFlag=function(){if(!C||C.phase!=="fb")return;const q=curQ(),k=C.rescue?"r":C.qi;C.flagged=C.flagged||{};if(C.flagged[k])return;S.flags.push({q:q.q,type:"sci:"+q.id,t:today()});C.flagged[k]=1;save();cvPaint()};
 window.cvNext=function(){if(!C||C.phase!=="fb")return;
  if(C.res==="win"||C.res==="fail"||C.res==="lose"){cvFinish();return}
  if(C.needRescue){C.needRescue=false;C.rescue=true;C.phase="ask";C.fb=null;cvPaint();return}
@@ -326,7 +328,7 @@ function qPanel(){if(!C)return"";const q=curQ(),pc=CV().pot,fb=C.fb;let h="";
  const ok=fb.ok;h+='<div class="cvq"><b>'+esc(q.q)+'</b><div class="choices one">'+q.opts.map((o,i)=>'<button disabled class="'+(o.ok?"cvok":i===fb.pick?"cvno":"")+'">'+(o.ok?"✔ ":i===fb.pick?"✘ ":"")+esc(o.t)+"</button>").join("")+"</div>";
  let msg=ok?"✔ 答對！"+(fb.dmg?" 造成 "+fb.dmg+" 傷害"+(fb.crit?"（暴擊）":"")+(fb.weak?"，弱項加成":"")+(fb.combo>=2?"，連擊 ×"+fb.combo:""):(fb.rescued?" 愛心回復了！":"")):"✘ 答錯了"+(fb.blocked?"，但盾牌擋住了攻擊！":fb.lost?"，戰鬥結束":"，被怪物打到 -1 ❤️");
  h+='<div class="fb '+(ok?"ok":"no")+'" style="margin-top:8px"><div><b>'+msg+'</b><div style="margin-top:4px">'+esc(q.ex)+"</div>"+(ok?"":'<div class="sub" style="margin-top:4px">這題已加入弱項，之後會常出現。</div>')+"</div></div>";
- const last=C.res;h+='<button class="main" style="margin-top:10px" onclick="cvNext()">'+(last==="win"?"🎉 打倒怪物！":last==="fail"?"題目用完了…":last==="lose"?"結算":C.needRescue?"出現救援題 ▶":"下一題 ▶")+"</button></div>";return h}
+ const last=C.res;h+='<button class="main" style="margin-top:10px" onclick="cvNext()">'+(last==="win"?"🎉 打倒怪物！":last==="fail"?"題目用完了…":last==="lose"?"結算":C.needRescue?"出現救援題 ▶":"下一題 ▶")+'</button><div style="text-align:center;margin-top:8px">'+(C.flagged&&C.flagged[C.rescue?"r":C.qi]?'<span class="sub">已標記，請家長檢查這題</span>':'<button class="link" onclick="cvFlag()">這題怪怪的</button>')+"</div></div>";return h}
 function cvPaint(){const q=document.getElementById("cvqw");if(q)q.innerHTML=qPanel();cvPlates();if(cvEl&&!LOOP)LOOP=requestAnimationFrame(loop)}
 window.cvAfter=function(){if(screen!=="cvfight"){LOOP&&cancelAnimationFrame(LOOP);LOOP=0;cvEl=null;return}
  cvEl=document.getElementById("cvc");if(!C){go("cvmap");return}cvPlates();if(!LOOP)LOOP=requestAnimationFrame(loop)};

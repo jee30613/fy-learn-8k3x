@@ -69,6 +69,7 @@ main{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin
 @keyframes up{from{transform:translateY(40px);opacity:.3}}
 .sheet h2{margin:0 0 10px;font-size:18px;text-align:center;color:#8a5562}
 .row{display:flex;gap:10px;margin-top:14px}
+.flagw{text-align:center;margin-top:8px}.flagb{background:none;border:0;color:#8a5562;text-decoration:underline;font-size:14px;font-family:inherit;padding:6px 10px}.flagd{font-size:13px;color:#8a7a70}
 .row button{flex:1}
 .btn{border:0;border-radius:16px;padding:12px;font-size:16px;font-weight:700;font-family:inherit;background:#fff;color:var(--ink);box-shadow:0 2px 6px #0001}
 .btn.p{background:var(--rose);color:#fff}
@@ -268,11 +269,17 @@ $('veil').onclick=e=>{if(sewing)return;if(e.target.id==='veil'&&!Q)close();const
  else if(a==='gquiz')startGuestQuiz();
  else if(a==='cards')showCards();
  else if(a==='pick')answer(+b.dataset.i,b);
- else if(a==='next')nextQ()};
+ else if(a==='next')nextQ()
+ else if(a==='flag')flagQ('chi7')};
 $('tO').onclick=()=>{tab='o';$('tO').classList.add('on');$('tH').classList.remove('on');render()};
 $('tH').onclick=()=>{tab='h';$('tH').classList.add('on');$('tO').classList.remove('on');render()};
 // ===== 答題 =====
 let Q=null;
+// 這題怪怪的：記到村子存檔（mathfarm_profiles_v2）這位玩家的 S.flags，家長頁「被標記的題目」會看到
+function flagQ(tag){const q=Q&&Q.list[Q.i];if(!q||!PID)return;try{const db=JSON.parse(localStorage.getItem('mathfarm_profiles_v2'))||{},me=(db.list||[]).find(x=>x.id===PID);if(!me)return;me.s=me.s||{};const d=new Date();(me.s.flags=me.s.flags||[]).push({q:q.q,type:tag,t:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()});localStorage.setItem('mathfarm_profiles_v2',JSON.stringify(db))}catch(e){return}
+ (Q.fl=Q.fl||{})[Q.i]=1;const w=$('flw');if(w)w.innerHTML=flagHtml()}
+function flagHtml(){return PID?(Q.fl&&Q.fl[Q.i]?'<span class="flagd">已標記，請家長檢查這題</span>':'<button class="flagb" data-a="flag">這題怪怪的</button>'):''}
+
 const ALL=BANK.flatMap(u=>u.qs);
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 // 出題：先拿上次答錯的（最多 2 題），再拿沒做過的，最後才是答對過的
@@ -367,7 +374,7 @@ function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a
  document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('ok');else if(i===k)b.classList.add('no');b.disabled=true});
  if(ok){S.right++;S.fab++;floatAt(btn,'+1 🧵')}
  save();$('fab').textContent='🧵 '+S.fab;$('fab').classList.remove('bump');void $('fab').offsetWidth;$('fab').classList.add('bump');
- $('exw').innerHTML='<div class="ex"><b>'+(ok?'答對了！':'正確答案是：'+q.o[q.a])+'</b><br>'+q.ex+'</div><div class="row"><button class="btn p" data-a="next">'+(Q.i+1<Q.list.length?'下一題 →':'看結果')+'</button></div>';
+ $('exw').innerHTML='<div class="ex"><b>'+(ok?'答對了！':'正確答案是：'+q.o[q.a])+'</b><br>'+q.ex+'</div><div class="row"><button class="btn p" data-a="next">'+(Q.i+1<Q.list.length?'下一題 →':'看結果')+'</button></div><div class="flagw" id="flw">'+flagHtml()+'</div>';
  document.querySelector('.dots').outerHTML=dots();
  setTimeout(()=>{const x=$('exw');if(x)x.scrollIntoView({behavior:'smooth',block:'end'})},50)}
 function floatAt(el,t){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='float';f.textContent=t;f.style.left=(r.right-80)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}

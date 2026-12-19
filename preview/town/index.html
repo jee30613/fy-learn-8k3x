@@ -120,6 +120,7 @@ button{font-family:inherit;color:var(--ink);cursor:pointer}
 .zt.on{background:var(--gold);color:var(--ink)}
 .zl{margin:10px 0 2px;font-weight:700;font-size:14px}
 .mini{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
+.flagw{text-align:center;margin-top:8px}.flagb{background:none;border:0;color:var(--ink);text-decoration:underline;font-size:14px;font-family:inherit;padding:6px 10px}.flagd{font-size:13px;color:var(--sub)}
 .spark{position:absolute;font-size:22px;pointer-events:none;animation:spark 1s ease-out forwards}
 @keyframes spark{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1.2)}}
 </style>
@@ -235,6 +236,10 @@ function showQ(){const q=Q.list[Q.i];Q.order=shuffle(q.o.map((_,i)=>i));
 function drop(){const need={w:1,b:1,t:1,g:1};
  HOUSES.filter(h=>!S.built[h.l]).forEach(h=>{for(const m in need)need[m]+=Math.max(0,h.cost[m]-S.m[m])});
  let r=Math.random()*Object.values(need).reduce((a,b)=>a+b,0);for(const m in need){r-=need[m];if(r<0)return m}return 'w'}
+// 這題怪怪的：記到村子存檔（mathfarm_profiles_v2）這位玩家的 S.flags，家長頁「被標記的題目」會看到
+function flagQ(tag){const q=Q&&Q.list[Q.i];if(!q||!PID)return;try{const db=JSON.parse(localStorage.getItem('mathfarm_profiles_v2'))||{},me=(db.list||[]).find(x=>x.id===PID);if(!me)return;me.s=me.s||{};const d=new Date();(me.s.flags=me.s.flags||[]).push({q:q.q,type:tag,t:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()});localStorage.setItem('mathfarm_profiles_v2',JSON.stringify(db))}catch(e){return}
+ (Q.fl=Q.fl||{})[Q.i]=1;const w=$('flw');if(w)w.innerHTML=flagHtml()}
+function flagHtml(){return PID?(Q.fl&&Q.fl[Q.i]?'<span class="flagd">已標記，請家長檢查這題</span>':'<button class="flagb" data-a="flag">這題怪怪的</button>'):''}
 function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a;Q.res.push(ok);snd(ok?'ok':'no');S.total++;S.qr[q.q]=ok?1:0;
  document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('ok');else if(i===k)b.classList.add('no');b.disabled=true});
  let extra='',m=null;
@@ -242,7 +247,7 @@ function answer(k,btn){if(Q.res.length>Q.i)return;const q=Q.list[Q.i],ok=k===q.a
   if(q.z){const was=lit(q.z);S.zc[q.z]=(S.zc[q.z]||0)+1;if(!was&&lit(q.z)){Q.lit.push(q.z);setTimeout(()=>snd('coin'),280);extra='<br>✨ 生字「'+q.z+'」亮起來了！'}}
   const r=S.req;if(r&&r.on&&!r.claimed&&r.l===q.u)r.got++}
  save();render();if(m)bump(m);
- $('exw').innerHTML='<div class="ex"><b>'+(ok?'答對了！':'正確答案是：'+q.o[q.a])+'</b><br>'+q.ex+extra+'</div><div class="r2"><button class="bt y" data-a="next">'+(Q.i+1<Q.list.length?'下一題 →':'看結果')+'</button></div>';
+ $('exw').innerHTML='<div class="ex"><b>'+(ok?'答對了！':'正確答案是：'+q.o[q.a])+'</b><br>'+q.ex+extra+'</div><div class="r2"><button class="bt y" data-a="next">'+(Q.i+1<Q.list.length?'下一題 →':'看結果')+'</button></div><div class="flagw" id="flw">'+flagHtml()+'</div>';
  document.querySelector('.dots').outerHTML=dots();
  setTimeout(()=>{const x=$('exw');if(x)x.scrollIntoView({behavior:'smooth',block:'end'})},50)}
 function nextQ(){Q.i++;if(Q.i<Q.list.length)return showQ();
@@ -299,6 +304,7 @@ $('veil').onclick=e=>{if(e.target.id==='veil'&&!Q){close();return}const b=e.targ
  else if(a==='pick'&&b.dataset.i!=null)answer(+b.dataset.i,b);
  else if(a==='pick')pickLesson();
  else if(a==='next')nextQ();
+ else if(a==='flag')flagQ('chi4');
  else if(a==='build')showBuild();
  else if(a==='mk')build(HOUSES.find(h=>h.id===b.dataset.h));
  else if(a==='book')showBook('r',b.dataset.h);

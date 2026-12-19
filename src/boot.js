@@ -18,3 +18,5 @@ const TYPES4=[{id:"add4",name:"加法",w:1.2},{id:"sub4",name:"減法",w:1.2},{i
 const useP=p=>{S=Object.assign(fresh(),p.s||{});p.s=S;TYPES=p.grade===4?TYPES4:TYPES7};
 if(cur())useP(cur());else TYPES=TYPES7;
 const save=()=>{try{const p=cur();if(p)p.s=S;localStorage.setItem(PKEY,JSON.stringify(DB))}catch(e){}};
+// 從衣櫥、小鎮按返回鍵回來時，瀏覽器可能直接拿舊畫面（bfcache），裡面的存檔是舊的；重新載入，免得蓋掉在那邊標記的題目
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
