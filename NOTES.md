@@ -156,7 +156,7 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 
 - 2026-12-17 家長說好，已上正式版（59df81d）。備份：zhishi-cun/backups/2026-12-17-衣櫥國文分課上線前/後.zip。自學一的選文還沒確認，等家長拍照。
 
-## 2026-12-19「這題怪怪的」補到衣櫥、國語小鎮、自然洞穴（試玩版）
+## 2026-12-19「這題怪怪的」補到衣櫥、國語小鎮、自然洞穴（12-19 家長說好，已上正式版）
 - 衣櫥、小鎮是獨立頁，按下去會寫進村子存檔 mathfarm_profiles_v2 裡這位玩家的 s.flags（type chi7／chi4），家長頁「被標記的題目」一起顯示。洞穴用 cvFlag()（type sci:題號）。
 - boot.js 加 pageshow：從衣櫥、小鎮按返回回到村子時如果是瀏覽器快取的舊畫面，就重新載入，免得舊存檔蓋掉剛標記的題目。
 - 自然題目可以加 "off":1 停用（cave.js poolAll 跳過，但保留位置，題號不變）。已停用 sci7b s7c 的「血型 O 型…抗原」題：姊姊南一七上沒教 ABO 血型。
