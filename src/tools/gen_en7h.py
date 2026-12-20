@@ -4,7 +4,7 @@
 # 單元帶 "pv":1 時只在試玩版出現；上正式版時把 PV 改成 False 再跑一次。
 import json, os
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PV = True
+PV = False
 
 def mc(q, a, d, ex, src):
     assert len(d) == 3 and a not in d, q
