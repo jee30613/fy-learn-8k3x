@@ -168,3 +168,11 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 程式 src/gept.js（build.py 接在 mathpad 後面），newui.js 的 genEn／ansEn／quizEn 加了掛勾。題型：wr 打字（gxNorm 比對：大小寫、標點、縮寫、數字寫法不算錯）；order 多了 end、alt；pw 看圖寫作（數字數、抓可能沒改過去式的字、看範文自己打勾，至少 30 字，貴賓雙倍）；sp 口說（webkitSpeechRecognition，複誦／朗讀說對 80%（短文 75%）過關，回答問題 15 秒、聽到 4 個字以上過關；可以再試一次；瀏覽器不支援或麥克風被拒就讓孩子自己判斷）。
 - 看圖寫作的圖：放 preview/shop/img/gept/pw1–pw6.webp（家長用 Gemini 畫三格連環圖，提示詞在 /mnt/project-files/zhishi-cun/restaurant/gept/）。沒有圖時只顯示中文的三格說明。
 - 上正式版：拿掉 en7gept.json 的 "pv":1（改 gen_gept.py 再跑），圖複製到 shop/img/gept/，build.py、deploy.py。
+- 2026-12-20 看圖寫作的 6 張三格連環圖（家長 Gemini 畫）放在 shop/img/gept/pw1–pw6.webp（正式、試玩都有）；範文照圖改過（Amy 穿黃雨衣、Jenny 坐長椅吃冰淇淋）。
+
+## 餐廳：開店／菜單牆分頁＋第五家海底玻璃餐廳（2026-12-20 家長看示意圖說照做，直接上正式版）
+- 家長說菜單太長、開店按鈕太下面：餐廳畫面分「開店」「菜單牆（N 道）」兩個分頁（window.SHT）；國一的練習範圍再分「課本範圍」「英檢說寫」（window.SHR，預設看目前勾的是哪一邊）。課本的「全部混合」不含英檢；英檢頁的「英檢全部混合」＝7 個英檢單元一起。開店按鈕 #shgo 用 position:sticky 固定在下面，shStick() 依 .nav 高度設 bottom。
+- 第 5 家：LVN/LVC/SEATN/LVT 加第 5 格（海底玻璃餐廳、600 金幣、12 座位）。升級條件：600 金幣＋英檢說寫答對 30 題（geptOk()＝solo 單元 S.ustat 答對總和）。存檔 S.shop.lv 直接變 5（試玩、正式是同一份程式，沒有舊程式會讀到 5）。
+- 新菜 6 道（tier 5：生蠔、烤魷魚、關東煮、布丁、貝果、起司鍋，base 10）：英檢說寫每答對 5 題開一道，哪一級店面都能賣（unlocked() 特別處理 tier 5）。
+- 圖：家長 Gemini 2 張（原圖 /mnt/project-files/zhishi-cun/restaurant/raw/l5-a.jpg 背景、l5-b.jpg 洋紅素材），切圖 restaurant/tools/cut5.py → bg5、T5、H5（原圖椅背在右，已左右翻）、girl5、boy5、d5a 水母魚缸柱、d5b 珍珠貝殼（會發光）、d5c 海盜寶箱、d5d 章魚潛艇窗（掛牆）。位置在 shop2-layout.json lv["5"]（6 張桌子），店名 Deep Sea|Dome。坐滿檢查圖 restaurant/坐滿示意/餐廳第5級坐滿-海底玻璃餐廳.jpg（tools/mock2b.py，LVS=5）。
+- 擺飾 d5a–d5d 價格 55/55/60/60，只在第 5 級商城出現（sl:5）。

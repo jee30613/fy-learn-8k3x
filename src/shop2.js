@@ -8,13 +8,13 @@ const on=()=>SH2_LIVE||location.pathname.indexOf("/preview/")>=0;
 window.sh2On=on;
 const IM={},NC=10;let ready=false,loading=false;
 function load(){if(loading)return;loading=true;
- const L=["bg1","bg2","bg3","bg4","T1","T2","T3","T4","H1","H2","H3","H4","girl","boy","girl1","girl2","girl3","girl4","boy1","boy2","boy3","boy4","sign","vase"];
- for(let a=1;a<=4;a++)"abcd".split("").forEach(c=>L.push("d"+a+c)); // 每間餐廳自己的 4 樣擺飾
+ const L=["bg1","bg2","bg3","bg4","bg5","T1","T2","T3","T4","T5","H1","H2","H3","H4","H5","girl","boy","girl1","girl2","girl3","girl4","girl5","boy1","boy2","boy3","boy4","boy5","sign","vase"];
+ for(let a=1;a<=5;a++)"abcd".split("").forEach(c=>L.push("d"+a+c)); // 每間餐廳自己的 4 樣擺飾
  for(let i=0;i<NC;i++)L.push("c"+i,"p"+i);
  let left=L.length;L.forEach(n=>{const i=new Image();i.onload=i.onerror=()=>{if(--left===0)ready=true};i.src=B+n+".webp";IM[n]=i})}
 const SK=(n,L)=>{const k=n+L,i=IM[k];return i&&i.width?k:n}; // 每一級店員各自的造型
 const WIN=LAY.win,CW=960,CH=Math.round(960*WIN[3]/WIN[2]);
-const lv=()=>String(Math.min(4,Math.max(1,(S.shop&&S.shop.lv)||1)));
+const lv=()=>String(Math.min(5,Math.max(1,(S.shop&&S.shop.lv)||1))); // 2026-12-20 第 5 家：海底玻璃餐廳
 const persp=y=>{const p=LAY.py,t=Math.max(0,Math.min(1,(y-p[0])/(p[1]-p[0])));return p[2]+(p[3]-p[2])*t};
 const rnd=(a,b)=>a+Math.random()*(b-a);
 // ---- 位置 ----
@@ -115,6 +115,8 @@ function scene(g,L,T,full){
    else if(id==="d2c")spr(g,id,x,y+Math.sin(T*1.5)*2,sc,false,Math.sin(T*1.1)*.01);
    else if(id==="d3a")spr(g,id,x,y,sc,false,Math.sin(T*1.3)*.015);
    else if(id==="d3d")spr(g,id,x,y,sc,false,Math.max(0,Math.sin(T*2.2))*.06);
+   else if(id==="d5b"){spr(g,id,x,y,sc);const bx=x+w*.02,byy=y-h*.42;g.save();g.globalAlpha=.35+.25*Math.sin(T*3);const gr=g.createRadialGradient(bx,byy,2,bx,byy,h*.45);gr.addColorStop(0,"#fffbe0");gr.addColorStop(1,"rgba(255,251,224,0)");g.fillStyle=gr;g.fillRect(bx-h*.45,byy-h*.45,h*.9,h*.9);g.restore()}
+   else if(id==="d5d")spr(g,id,x,y+Math.sin(T*1.4)*1.5,sc,false,Math.sin(T*1.2)*.02);
    else if(id==="d4a"){spr(g,id,x,y,sc);[0,1,2].forEach(k=>{const p=((T*.6+k/3)%1);g.globalAlpha=1-p;emoji(g,k%2?"♪":"♫",x+w*.1+Math.sin(T*2+k)*12+p*15,y-h*.8-p*80,26);g.globalAlpha=1})}
    else spr(g,id,x,y,sc)}])});
  // 桌子 → 左右椅子 → 坐著的客人 → 盤子（照試畫合成圖的順序）

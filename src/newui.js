@@ -161,27 +161,33 @@ const DISHES=[
  ["chicken","烤雞","🍗",3],["fish","烤魚","🐟",3],["cake","蛋糕","🍰",3],["ice","冰淇淋","🍦",3],["hotdog","熱狗","🌭",3],["fries","薯條","🍟",3],
  ["taco","墨西哥捲餅","🌮",3],["sushi","壽司","🍣",3],["curry","咖哩飯","🍛",3],["bento","便當","🍱",3],["spaghetti","義大利麵","🍝",3],["shrimp","炸蝦","🍤",3],
  ["stew","燉菜","🥘",3],["croissant","可頌","🥐",3],["steak","牛排","🥩",4],["lobster","龍蝦","🦞",4],["crab","螃蟹","🦀",4],["mooncake","月餅","🥮",4],
- ["dango","糰子","🍡",4],["shavedice","剉冰","🍧",4],["pie","派","🥧",4],["chocolate","巧克力","🍫",4],["waffle","格子鬆餅","🧇",4],["bacon","培根","🥓",4]
-].map(d=>({id:d[0],zh:d[1],e:d[2],tier:d[3],base:[0,2,4,6,8][d[3]]}));
-const LVN=["小攤車","小店","餐廳","高級餐廳"],LVC=[0,60,150,300],SEATN=[4,6,8,10],LVT=[1,2,3,4];
+ ["dango","糰子","🍡",4],["shavedice","剉冰","🍧",4],["pie","派","🥧",4],["chocolate","巧克力","🍫",4],["waffle","格子鬆餅","🧇",4],["bacon","培根","🥓",4],
+ // 2026-12-20 第五家（海底玻璃餐廳）的新菜：英檢說寫每答對 5 題開一道，哪一級店面都能賣
+ ["oyster","生蠔","🦪",5],["squid","烤魷魚","🦑",5],["oden","關東煮","🍢",5],["pudding","布丁","🍮",5],["bagel","貝果","🥯",5],["fondue","起司鍋","🫕",5]
+].map(d=>({id:d[0],zh:d[1],e:d[2],tier:d[3],base:[0,2,4,6,8,10][d[3]]}));
+const geptOk=()=>BANK.filter(b=>b.solo).reduce((n,b)=>n+((S.ustat&&S.ustat[b.id]&&S.ustat[b.id].c)||0),0);
+const LVN=["小攤車","小店","餐廳","高級餐廳","海底玻璃餐廳"],LVC=[0,60,150,300,600],SEATN=[4,6,8,10,12],LVT=[1,2,3,4,5];
 const SP=[[10,76],[40,76],[70,76],[100,76],[130,76],[25,94],[70,94],[115,94]];
-const TBL=[[[80,92]],[[36,80],[124,80]],[[30,84],[80,100],[130,84]],[[28,78],[130,78],[32,98],[128,98]]];
+const TBL=[[[80,92]],[[36,80],[124,80]],[[30,84],[80,100],[130,84]],[[28,78],[130,78],[32,98],[128,98]],[[28,78],[130,78],[32,98],[128,98]]];
 function spAt(k){const lv=(S.shop&&S.shop.lv)||1,t=TBL[lv-1][k>>1]||TBL[lv-1][0];return (k&1)?[t[0]+10,t[1]-8,t[0]+7,t[1]+1,t[0],t[1]]:[t[0]-26,t[1]-8,t[0]-7,t[1]+1,t[0],t[1]]}
 function ensureShop(){if(!S.w)S.w={};if(!S.brk)S.brk=0;if(!S.wkdone)S.wkdone=0;if(!S.shop)S.shop={lv:1,served:0,dc:{},unit:"all"};if(!S.qstat)S.qstat={};if(!S.ustat)S.ustat={};if(!S.farm)S.farm={lv:1};if(!S.prod)S.prod={};if(!S.mig2){S.mig2=1;let r=0;Object.keys(RMV).forEach(id=>{if(S.tech[id]){r+=RMV[id];delete S.tech[id]}});S.coins+=r;if(r)S.refund=r}}
-const unlocked=()=>{const n=5+Math.floor(S.shop.served/4);return DISHES.filter((d,i)=>i<n&&d.tier<=LVT[S.shop.lv-1])};
+const unlocked=()=>{const n=5+Math.floor(S.shop.served/4),g5=Math.floor(geptOk()/5);let j=0;return DISHES.filter((d,i)=>d.tier===5?(j++<g5):(i<n&&d.tier<=LVT[S.shop.lv-1]))};
 const stars=d=>{const c=S.shop.dc[d.id]||0;return c>=6?3:c>=3?2:c>=1?1:0};
 const dishPrice=(d,vip)=>(d.base+Math.max(0,stars(d)-1))*(vip?2:1)+(S.tech.sign?1:0)+(S.tech.tables?1:0);
 const enAcc=()=>{let a=0,c=0;for(const k in S.ustat){a+=S.ustat[k].a;c+=S.ustat[k].c}return{a,c}};
-function upShop(){const nl=S.shop.lv+1;if(nl<=4&&S.coins>=LVC[nl-1]){S.coins-=LVC[nl-1];S.shop.lv=nl;AU.sfx("level");save();render()}}
+function upShop(){const nl=S.shop.lv+1;if(nl===5&&geptOk()<30)return;if(nl<=5&&S.coins>=LVC[nl-1]){S.coins-=LVC[nl-1];S.shop.lv=nl;AU.sfx("level");save();render()}}
+function shTab(t){window.SHT=t;render()}
+function shRange(t){window.SHR=t;render()}
+function shStick(){const n=document.querySelector(".nav"),b=document.getElementById("shgo");if(n&&b)b.style.bottom=n.offsetHeight+"px"}
 function setUnit(u){S.shop.unit=msNext(S.shop.unit,u,BANK.filter(b=>b.grade===grade()).map(b=>b.id));save();render()}
 function ansEn(val){
  if(Q.done)return;const it=Q.item,qo=it.qo;
  const ok=typeof val==="boolean"?val:qo.t==="mc"?val===qo.o[qo.a]:(val===qo.w.join(" ")||(qo.alt||[]).indexOf(val)>=0);
- const us=qo.id.split("-")[0];
+ const us=qo.id.split("-")[0],before0=unlocked().length;
  [[S.qstat,qo.id],[S.ustat,us]].forEach(p=>{const s=p[0][p[1]]||(p[0][p[1]]={a:0,c:0});s.a++;if(ok)s.c++});
  Q.done=true;Q.ok_=ok;Q.msg="";Q.newDish=null;
  if(ok){
-  const before=unlocked().length,price=dishPrice(it.dish,it.vip);
+  const before=before0,price=dishPrice(it.dish,it.vip);
   const gp=gain(price);Q.ok++;S.total++;S.coins+=gp;Q.earned+=gp;S.shop.served++;S.shop.dc[it.dish.id]=(S.shop.dc[it.dish.id]||0)+1;
   Q.msg=gp?"＋"+gp+" 資源"+(it.vip?"（貴賓雙倍）":""):"今天的金幣領滿了，但答對還是有進步！";
   const un=unlocked();if(un.length>before){Q.newDish=un[un.length-1];Q.newDishes.push(Q.newDish)}
@@ -515,7 +521,8 @@ TECH.push(
 [["d1a","碼頭串燈","攤子旁掛一串會發亮的小燈泡",15],["d1b","木桶花盆","木桶種滿小花",15],["d1c","漁網浮球","木架掛上漁網和彩色浮球",20],["d1d","菜單小黑板","立一塊寫著今日菜色的小黑板",20],
  ["d2a","地球儀","擺一個旅行用的地球儀",25],["d2b","行李箱堆","疊起三個貼滿貼紙的旅行箱",25],["d2c","各國國旗串","窗邊掛上一串各國小國旗",30],["d2d","明信片軟木板","牆上釘滿世界各地的明信片",30],
  ["d3a","檸檬樹","陶盆種一棵結滿檸檬的小樹",35],["d3b","藍白陶罐","地上擺幾個藍白花紋陶罐",35],["d3c","木頭船舵","吧台前掛一個船舵",40],["d3d","彩色鸚鵡","窗邊站著一隻會點頭的鸚鵡",40],
- ["d4a","三角鋼琴","擺一台會飄出音符的三角鋼琴",45],["d4b","甜點塔","櫃台放一座三層甜點塔",45],["d4c","紅絨布圍欄","鋼琴前圍上紅絨布繩",50],["d4d","船長帽立架","立一個掛著船長帽的衣帽架",50]
+ ["d4a","三角鋼琴","擺一台會飄出音符的三角鋼琴",45],["d4b","甜點塔","櫃台放一座三層甜點塔",45],["d4c","紅絨布圍欄","鋼琴前圍上紅絨布繩",50],["d4d","船長帽立架","立一個掛著船長帽的衣帽架",50],
+ ["d5a","水母魚缸柱","擺一根有小水母的圓柱魚缸",55],["d5b","珍珠貝殼","吧台放一顆會發光的大珍珠",55],["d5c","海盜寶箱","門邊放一箱金幣和寶石",60],["d5d","章魚潛艇窗","牆上掛一個有小章魚揮手的圓窗",60]
 ].forEach(d=>{const L=+d[0][1];TECH.push({id:d[0],img:"shop/img/"+d[0]+".webp",e:"🎁",name:d[1],cost:d[3],sl:L,desc:"【小店】"+d[2]+"（只放在第 "+L+" 級店面）",g:"shop"})});
 
 let LG=null;
@@ -879,12 +886,35 @@ const V={
  },
  farm(){ensureShop();return bubble("今天的任務是 10 題，讓田地長大吧。")+farmPanel()+(grade()===7?unitPick():unitPick4())+'<button class="main" onclick="start(\'math\')">開始練習（10 題）</button>'+nav()},
  shop(){
-  ensureShop();refundOld();const lv=S.shop.lv,un=unlocked(),ids=un.map(d=>d.id),nxt=LVC[lv];
-  let h=(S.refund2?'<div class="panel" style="margin-bottom:10px">🎁 小店換新裝潢了！以前買的擺飾已經退還 <b>'+S.refund2+'</b> 金幣，可以到餐廳商店買新店的擺飾。</div>':'')+'<div class="panel"><div class="row"><b>店面：'+LVN[lv-1]+'（座位 '+SEATN[lv-1]+'）</b>'+(lv<4?'<button '+(S.coins<nxt?"disabled":"")+' onclick="upShop()" style="min-height:40px">升級 <i class="coin"></i>'+nxt+'</button>':'<span class="chip">已滿級</span>')+'</div><div class="sub" style="margin-top:4px">'+(lv<4?"升級後可以賣更貴的菜，也有更多座位。":"貴賓客人會付雙倍。")+'</div></div>';
-  h+='<h2>菜單牆</h2><div class="menu">'+DISHES.map(d=>ids.indexOf(d.id)>=0?dishCard(d):'<div class="dish lock"><b>🔒</b>'+(d.tier>LVT[lv-1]?"店面升級後":"答對更多題")+'</div>').join("")+'</div><p class="sub">客人付的錢和菜單上的價格有關，同一道菜賣越多次，星星越多、賣得越貴。</p>';
-  h+=msPick({cur:S.shop.unit,fn:"setUnit",modes:[{id:"all",n:"全部混合",sub:"全部範圍一起練"+(enAcc().a?" ・ 正確率 "+Math.round(enAcc().c/enAcc().a*100)+"%":"")}],units:BANK.filter(b=>b.grade===grade()).map(u=>{const s=S.ustat[u.id];return{id:u.id,n:u.name,sub:s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%":"還沒練習"}})});
-  h+='<div class="sub" style="margin:6px 0 12px">'+(grade()===4?'目前是暫用的食物單字題，等拿到課本資料再換成真正對應的內容。':'範圍名稱是學校段考範圍，目前題目是暫用的一般國一題，等拿到課本內容再換成真正的題目。')+'</div>';
-  return h+'<button class="main" onclick="start(\'en\')">開店（10 位客人）</button>'+nav();
+  ensureShop();refundOld();const lv=S.shop.lv,un=unlocked(),ids=un.map(d=>d.id),nxt=LVC[lv],gp=geptOk();
+  // 2026-12-20 家長說菜單太長、開店按鈕太下面：分「開店」「菜單牆」兩頁，範圍再分「課本」「英檢說寫」，開店按鈕固定在畫面下面
+  const tab=window.SHT||"open",tb=(id,n,cur,fn)=>'<button onclick="'+fn+'(\''+id+'\')" style="flex:1;min-height:48px;font-size:18px;'+(cur===id?'background:var(--bar);font-weight:900':'')+'">'+n+'</button>';
+  let h=(S.refund2?'<div class="panel" style="margin-bottom:10px">🎁 小店換新裝潢了！以前買的擺飾已經退還 <b>'+S.refund2+'</b> 金幣，可以到餐廳商店買新店的擺飾。</div>':'')+
+   '<div style="display:flex;gap:8px;margin:0 0 10px">'+tb("open","開店",tab,"shTab")+tb("menu","菜單牆（"+ids.length+" 道）",tab,"shTab")+'</div>';
+  if(tab==="menu"){
+   let g5=0;h+='<div class="menu">'+DISHES.map(d=>{if(ids.indexOf(d.id)>=0)return dishCard(d);const need=d.tier===5?(++g5)*5:0;
+    return '<div class="dish lock"><b>🔒</b>'+(d.tier===5?"英檢說寫答對 "+need+" 題":d.tier>LVT[lv-1]?"店面升級後":"答對更多題")+'</div>'}).join("")+'</div><p class="sub">客人付的錢和菜單上的價格有關，同一道菜賣越多次，星星越多、賣得越貴。最後 6 道是英檢說寫的題目開的新菜。</p>';
+  }else{
+   h+='<div class="panel"><div class="row"><b>店面：'+LVN[lv-1]+'（座位 '+SEATN[lv-1]+'）</b>'+(lv<4?'<button '+(S.coins<nxt?"disabled":"")+' onclick="upShop()" style="min-height:40px">升級 <i class="coin"></i>'+nxt+'</button>':lv>=5?'<span class="chip">已滿級</span>':'')+'</div><div class="sub" style="margin-top:4px">'+(lv<4?"升級後可以賣更貴的菜，也有更多座位。":"貴賓客人會付雙倍。")+'</div></div>';
+   if(lv===4){const okc=S.coins>=nxt,okg=gp>=30;
+    h+='<div class="panel"><img src="shop/img/bg5.webp" alt="" onerror="this.style.display=\'none\'" style="width:100%;border:3px solid var(--edge);border-radius:6px;display:block;margin-bottom:8px"><b>第 5 家：海底玻璃餐廳（座位 12）</b>'+
+     '<div style="margin-top:6px">① 金幣 '+nxt+'　'+(okc?'<span style="color:var(--go);font-weight:900">已夠</span>':'<span class="sub">還差 '+(nxt-S.coins)+'</span>')+'</div>'+
+     '<div style="margin-top:4px">② 英檢說寫答對 30 題　'+(okg?'<span style="color:var(--go);font-weight:900">完成</span>':'')+'</div><div class="bar" style="margin:6px 0 2px"><i style="width:'+Math.min(100,Math.round(gp/30*100))+'%"></i></div><div class="sub">'+Math.min(gp,30)+' / 30</div>'+
+     '<button class="main" style="margin-top:10px" '+(okc&&okg?"":"disabled")+' onclick="upShop()">'+(okc&&okg?'開幕！<i class="coin"></i>'+nxt:!okg?'還差 '+(30-gp)+' 題英檢':'還差 '+(nxt-S.coins)+' 金幣')+'</button></div>'}
+   if(grade()===7){const units=BANK.filter(b=>b.grade===7),gu=units.filter(b=>b.solo),gids=gu.map(b=>b.id),cur=S.shop.unit||"all",inG=msIds(cur).some(x=>gids.indexOf(x)>=0),sub=window.SHR||(inG?"gept":"book");
+    h+='<h2>今天練哪個範圍？</h2><div style="display:flex;gap:8px;margin:0 0 4px">'+tb("book","課本範圍",sub,"shRange")+tb("gept","英檢說寫",sub,"shRange")+'</div>';
+    const st=u=>{const s=S.ustat[u.id];return{id:u.id,n:u.name.replace(/^英檢・/,""),sub:s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%":"還沒練習"}};
+    const pk=sub==="gept"?msPick({cur,fn:"setUnit",modes:[{id:gids.join(","),n:"英檢全部混合",sub:"7 個單元一起練・已答對 "+gp+" 題"}],units:gu.map(st)}):
+     msPick({cur,fn:"setUnit",modes:[{id:"all",n:"全部混合",sub:"課本範圍一起練（不含英檢）"+(enAcc().a?" ・ 正確率 "+Math.round(enAcc().c/enAcc().a*100)+"%":"")}],units:units.filter(b=>!b.solo).map(st)});
+    h+=pk.replace(/^<h2>今天練哪個範圍？<\/h2>/,"");
+    h+='<div class="sub" style="margin:6px 0 12px">'+(sub==="gept"?'全民英檢初級說寫：寫作（改寫、合併、重組、看圖寫作）和口說（複誦、朗讀、回答問題）。題目是自己出的練習題，不是考古題。':'範圍名稱是學校段考範圍。')+'</div>';
+   }else{
+    h+=msPick({cur:S.shop.unit,fn:"setUnit",modes:[{id:"all",n:"全部混合",sub:"全部範圍一起練"+(enAcc().a?" ・ 正確率 "+Math.round(enAcc().c/enAcc().a*100)+"%":"")}],units:BANK.filter(b=>b.grade===grade()).map(u=>{const s=S.ustat[u.id];return{id:u.id,n:u.name,sub:s&&s.a?"正確率 "+Math.round(s.c/s.a*100)+"%":"還沒練習"}})});
+    h+='<div class="sub" style="margin:6px 0 12px">目前是暫用的食物單字題，等拿到課本資料再換成真正對應的內容。</div>';
+   }
+  }
+  setTimeout(shStick,0);
+  return h+'<div id="shgo" style="position:sticky;bottom:0;z-index:5;padding:10px 0 8px;margin:0 -4px;background:var(--bg)"><button class="main" style="margin:0" onclick="start(\'en\')">開店（10 位客人）</button></div>'+nav();
  },
  quiz(){return Q.subj==="en"?this.quizEn():this.quizMath()},
  quizMath(){

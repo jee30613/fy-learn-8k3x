@@ -134,16 +134,16 @@ U("gw3", "英檢・寫作 重組", "全民英檢初級說寫・看前一句，�
 PW = [
  ("上週日，Ben 和家人開車去海邊。", ["一家人坐車到海邊", "Ben 和妹妹一起堆了一個大沙堡", "一個大浪把沙堡沖走，大家都笑了"],
   "Last Sunday, Ben and his family went to the beach by car. When they got there, Ben and his sister built a big sandcastle together. They were very proud of it. Suddenly, a big wave came and washed it away. Everyone laughed, and they decided to build a new one."),
- ("昨天放學時，Amy 在路上看到一隻小狗。", ["下雨天，一隻小狗在路邊發抖", "Amy 用雨傘幫牠遮雨，把牠抱回家", "媽媽幫小狗洗澡，大家都很開心"],
-  "Yesterday after school, it was raining. On her way home, Amy saw a little dog. It was wet and cold. Amy held her umbrella over the dog and carried it home. Her mother gave the dog a warm bath. The dog looked happy, and so did Amy."),
+ ("昨天放學時，Amy 在路上看到一隻小狗。", ["下雨天，一隻小狗在路邊發抖", "穿黃色雨衣的 Amy 用雨傘幫牠遮雨，把牠抱回家", "媽媽幫小狗洗澡，大家都很開心"],
+  "Yesterday after school, it was raining. Amy was wearing her yellow raincoat. On her way home, she saw a little dog on the street. It was wet and cold. Amy held her umbrella over the dog and carried it home. Her mother gave the dog a warm bath. The dog looked happy, and so did Amy."),
  ("上週六早上，Tom 要去參加朋友的生日派對。", ["鬧鐘響了，Tom 還在睡", "他醒來發現快遲到了，匆忙跑出門", "到了派對才發現禮物忘在家裡，他很不好意思"],
   "Last Saturday morning, Tom was going to his friend's birthday party. His alarm clock rang, but he didn't hear it. When he woke up, it was almost ten. He ran out of the house in a hurry. At the party, he found that he forgot the gift at home. He felt embarrassed."),
  ("上個月，Lisa 的班上在園遊會擺攤。", ["同學們一起做珍珠奶茶", "很多人排隊來買", "飲料全部賣完，他們把錢捐給動物之家"],
   "Last month, Lisa's class had a stand at the school fair. Lisa and her classmates made bubble tea together. Their bubble tea was very popular, and many people waited in line to buy it. In the end, they sold all of it. They gave the money to an animal shelter."),
  ("昨天晚上，Ken 在寫功課。", ["Ken 在書桌前寫功課", "突然停電，四周一片黑", "全家點了蠟燭，一起聊天說故事"],
   "Last night, Ken was doing his homework at his desk. Suddenly, all the lights went out because there was no power. It was very dark, and Ken couldn't see anything. His father found some candles. The whole family sat together, talked, and told stories. They had a good time."),
- ("上週末，Jenny 和爸爸去公園騎腳踏車。", ["Jenny 和爸爸在公園騎腳踏車", "Jenny 跌倒了，膝蓋受傷", "爸爸幫她貼 OK 繃，兩人一起吃冰淇淋"],
-  "Last weekend, Jenny and her father rode their bikes in the park. Jenny rode too fast and fell down. She hurt her knee and started to cry. Her father put a bandage on her knee. Then he bought her an ice cream. Jenny felt much better and smiled again."),
+ ("上週末，Jenny 和爸爸去公園騎腳踏車。", ["Jenny 和爸爸在公園騎腳踏車", "Jenny 跌倒了，膝蓋受傷", "爸爸照顧她的膝蓋，兩人坐在長椅上吃冰淇淋"],
+  "Last weekend, Jenny and her father rode their bikes in the park. Jenny rode too fast and fell down. She hurt her knee and started to cry. Her father took care of her knee. Then they sat on a bench and ate ice cream together. Jenny felt much better and smiled again."),
 ]
 qs = []
 for i, (zh, p, m) in enumerate(PW):
