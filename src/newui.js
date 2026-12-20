@@ -141,7 +141,7 @@ function genEn(){
  const u=S.shop.unit,units=BANK.filter(b=>b.grade===grade()),ids=msIds(u),sel=units.filter(b=>u==="all"||ids.indexOf(b.id)>=0),use=sel.length?sel:units;
  const pool=[].concat.apply([],use.map(b=>b.qs)).filter(q=>Q.used.indexOf(q.id)<0);
  const list=pool.length?pool:[].concat.apply([],use.map(b=>b.qs));
- const ws=list.map(q=>{const s=S.qstat[q.id];return 1+3*(s&&s.a?(s.a-s.c)/s.a:0)});
+ const ws=list.map(q=>{const s=S.qstat[q.id];return (1+3*(s&&s.a?(s.a-s.c)/s.a:0))*(q.d>=3?4:1)});
  let x=Math.random()*ws.reduce((p,c)=>p+c,0),qo=list[0];
  for(let i=0;i<list.length;i++){x-=ws[i];if(x<=0){qo=list[i];break}}
  Q.used.push(qo.id);

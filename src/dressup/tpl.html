@@ -284,7 +284,9 @@ const ALL=BANK.flatMap(u=>u.qs);
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 // 出題：先拿上次答錯的（最多 2 題），再拿沒做過的，最後才是答對過的
 function pickRound(pool=ALL,n=ROUND){const qr=S.qr||{},f=r=>shuffle(pool.filter(q=>qr[q.q]===r));
- const wrong=f(0),fresh=shuffle(pool.filter(q=>!(q.q in qr))),right=f(1);
+ // 2026-12-20 姊姊說題目太簡單：同一層裡挑戰題（d=3）排前面
+ const hf=a=>a.filter(q=>q.d>=3).concat(a.filter(q=>!(q.d>=3)));
+ const wrong=f(0),fresh=hf(shuffle(pool.filter(q=>!(q.q in qr)))),right=hf(f(1));
  return shuffle([...wrong.slice(0,2),...fresh,...wrong.slice(2),...right].slice(0,n))}
 // ===== 練習範圍：可以選全部、段考範圍或勾選好幾課（2026-12-17 姊姊要求，做法和其他遊戲一樣）=====
 // 存檔 S.unit 是字串：「all」、段考 id（k1～k3）、單一課 id，或多個課 id 用逗號連起來。
