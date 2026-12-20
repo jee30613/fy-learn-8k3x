@@ -100,7 +100,9 @@ SHOP2=open(H+'/shop2.js',encoding='utf8').read().replace('__SH2LIVE__','true' if
 # ---- 數學農場：手指草稿紙＋分步驟計算（mathpad.js）；MP_LIVE=False 只在試玩版出現 ----
 MP_LIVE=True
 MPAD=open(H+'/mathpad.js',encoding='utf8').read().replace('__MPLIVE__','true' if MP_LIVE else 'false')
-UI=UI[:k]+CAVE+"\n"+FISH+"\n"+FARM2+"\n"+SHOP2+"\n"+MPAD+"\n"+UI[k:]
+# ---- 英檢初級說寫（gept.js）：題庫單元有 pv:1 時只在試玩版出現 ----
+GEPT=open(H+'/gept.js',encoding='utf8').read()
+UI=UI[:k]+CAVE+"\n"+FISH+"\n"+FARM2+"\n"+SHOP2+"\n"+MPAD+"\n"+GEPT+"\n"+UI[k:]
 UI=rep(UI,'{const H=112;if(cv&&cv.height!==H){','{const H=112;if(cv&&cv.height!==H&&!$("#stage").classList.contains("f2")&&!$("#stage").classList.contains("s2")){')
 UI=rep(UI,'function hud(){','function hud(){\n if(screen==="cvfight"){$("#hud").innerHTML="";return}')
 UI=rep(UI,'const showStage=screen!=="tech"','const showStage=screen.slice(0,2)!=="cv"&&screen!=="tech"')

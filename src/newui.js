@@ -138,7 +138,7 @@ BANK.forEach(u=>u.qs.forEach((q,i)=>q.id=u.id+"-"+i));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function genEn(){
  if(Q.i===1){Q.used=[];Scene.resetCrowd();Q.newDishes=[]}
- const u=S.shop.unit,units=BANK.filter(b=>b.grade===grade()),ids=msIds(u),sel=units.filter(b=>u==="all"||ids.indexOf(b.id)>=0),use=sel.length?sel:units;
+ const u=S.shop.unit,units=BANK.filter(b=>b.grade===grade()),ids=msIds(u),sel=units.filter(b=>u==="all"?!b.solo:ids.indexOf(b.id)>=0),use=sel.length?sel:units.filter(b=>!b.solo);
  const pool=[].concat.apply([],use.map(b=>b.qs)).filter(q=>Q.used.indexOf(q.id)<0);
  const list=pool.length?pool:[].concat.apply([],use.map(b=>b.qs));
  const ws=list.map(q=>{const s=S.qstat[q.id];return (1+3*(s&&s.a?(s.a-s.c)/s.a:0))*(q.d>=3?4:1)});
@@ -146,8 +146,8 @@ function genEn(){
  for(let i=0;i<list.length;i++){x-=ws[i];if(x<=0){qo=list[i];break}}
  Q.used.push(qo.id);
  const un=unlocked(),dish=un[Math.floor(Math.random()*un.length)];
- const it={en:true,q:qo.t==="mc"?qo.q:qo.zh,qo,dish,vip:S.shop.lv>=4&&Math.random()<.3};
- if(qo.t==="mc")it.opts=shuf(qo.o);else Q.od={t:shuf(qo.w.map((w,i)=>[w,i])),used:[]};
+ const it={en:true,q:qo.t==="mc"?qo.q:qo.t==="sp"?(qo.s||qo.q):qo.t==="pw"?qo.zh:qo.t==="wr"?qo.q+"（"+qo.ins+"）":qo.zh,qo,dish,vip:qo.t==="pw"||(S.shop.lv>=4&&Math.random()<.3)};
+ Q.gx={};if(qo.t==="mc")it.opts=shuf(qo.o);else if(qo.t==="order")Q.od={t:shuf(qo.w.map((w,i)=>[w,i])),used:[]};
  return it;
 }
 
@@ -176,7 +176,7 @@ function upShop(){const nl=S.shop.lv+1;if(nl<=4&&S.coins>=LVC[nl-1]){S.coins-=LV
 function setUnit(u){S.shop.unit=msNext(S.shop.unit,u,BANK.filter(b=>b.grade===grade()).map(b=>b.id));save();render()}
 function ansEn(val){
  if(Q.done)return;const it=Q.item,qo=it.qo;
- const ok=qo.t==="mc"?val===qo.o[qo.a]:val===qo.w.join(" ");
+ const ok=typeof val==="boolean"?val:qo.t==="mc"?val===qo.o[qo.a]:(val===qo.w.join(" ")||(qo.alt||[]).indexOf(val)>=0);
  const us=qo.id.split("-")[0];
  [[S.qstat,qo.id],[S.ustat,us]].forEach(p=>{const s=p[0][p[1]]||(p[0][p[1]]={a:0,c:0});s.a++;if(ok)s.c++});
  Q.done=true;Q.ok_=ok;Q.msg="";Q.newDish=null;
@@ -194,7 +194,7 @@ function odAdd(i){if(Q.done||Q.od.used.indexOf(i)>=0)return;Q.od.used.push(i);re
 function odBack(){if(Q.done)return;Q.od.used.pop();render()}
 function odGo(){if(Q.done||Q.od.used.length!==Q.item.qo.w.length)return;ansEn(Q.od.used.map(i=>Q.od.t[i][0]).join(" "))}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
-const spoken=qo=>qo.say!==undefined?qo.say:qo.t==="order"?qo.w.join(" "):(/（|A:/.test(qo.q)?"":qo.q.replace("___",qo.o[qo.a]));
+const spoken=qo=>qo.say!==undefined?qo.say:qo.t==="wr"?qo.a[0]:qo.t==="sp"?(qo.s||""):qo.t==="pw"?"":qo.t==="order"?qo.w.join(" "):(/（|A:/.test(qo.q)?"":qo.q.replace("___",qo.o[qo.a]));
 const sayQ=()=>say(spoken(Q.item.qo));
 
 /* ========== 畫面 ========== */
@@ -905,9 +905,10 @@ const V={
  nextBtn(){return '<button class="main" onclick="next()">'+(Q.i>=10?"看結果":Q.subj==="en"?"下一位客人":"下一題")+'</button><div style="text-align:center;margin-top:8px">'+(Q.flagged?'<span class="sub">已標記，請家長檢查這題</span>':'<button class="link" onclick="flag()">這題怪怪的</button>')+'</div>'},
  quizEn(){
   const it=Q.item,qo=it.qo,d=it.dish;
+  if(qo.t==="wr"||qo.t==="sp"||qo.t==="pw")return gxView(this);
   let h='<div class="panel"><div class="sub">客人想要 '+d.e+' '+d.zh+(it.vip?'（貴賓，付雙倍）':'')+'，答對題目就能上菜</div>';
   if(qo.t==="mc")h+='<div class="q txt">'+qo.q+'</div>'+(!Q.done&&qo.say!==undefined&&qo.q.indexOf("聽發音")>=0?'<div style="text-align:center;margin-top:10px"><button style="min-height:48px;font-size:18px" onclick="sayQ()">🔊 聽發音</button></div>':"")+'</div>';
-  else h+='<div class="sub" style="margin-top:6px">請把單字排成正確的句子：</div><div class="q txt">'+qo.zh+'</div></div>';
+  else h+='<div class="sub" style="margin-top:6px">'+(qo.end?'英檢重組：看前一句，把字卡排成回應的句子（句尾是 '+qo.end+'）':'請把單字排成正確的句子：')+'</div><div class="q txt">'+qo.zh+'</div></div>';
   if(!Q.done){
    if(qo.t==="mc"){const long=it.opts.some(o=>o.length>12);
     h+='<div class="choices'+(long?" one":"")+'">'+it.opts.map((o,i)=>'<button onclick="pick('+i+')">'+o+'</button>').join("")+'</div>';
@@ -969,7 +970,7 @@ const V={
   BANK.filter(b=>b.grade===grade()).forEach(u=>{const s=S.ustat[u.id],r=s&&s.a?Math.round(s.c/s.a*100):null;
    h+='<div class="panel"><div class="row"><b>'+u.name+wtag("e:"+u.id)+'</b><span class="sub">'+(s?s.a:0)+' 題</span></div><div class="sub">'+u.tag+'</div><div class="bar" style="margin:8px 0 4px"><i style="width:'+(r||0)+'%"></i></div><div class="sub">'+(r===null?"還沒練習":"正確率 "+r+"%")+'</div></div>'});
   const all=[].concat.apply([],BANK.filter(b=>b.grade===grade()).map(b=>b.qs)),bad=all.filter(q=>S.qstat[q.id]&&S.qstat[q.id].c<S.qstat[q.id].a).sort((x,y)=>(S.qstat[y.id].a-S.qstat[y.id].c)-(S.qstat[x.id].a-S.qstat[x.id].c)).slice(0,5);
-  if(bad.length)h+='<div class="panel"><b>常錯的英文題</b>'+bad.map(q=>'<div style="margin-top:6px">'+(q.t==="mc"?q.q+' → '+q.o[q.a]:q.zh+' → '+q.w.join(" "))+'</div>').join("")+'</div>';
+  if(bad.length)h+='<div class="panel"><b>常錯的英文題</b>'+bad.map(q=>'<div style="margin-top:6px">'+(q.t==="mc"?q.q+' → '+q.o[q.a]:q.t==="wr"?q.q+'（'+q.ins+'）→ '+q.a[0]:q.t==="sp"?(q.s||q.q):q.t==="pw"?'看圖寫作：'+q.zh:q.zh+' → '+q.w.join(" "))+'</div>').join("")+'</div>';
   if(S.flags.length)h+='<h2>被標記的題目</h2><div class="panel">'+S.flags.slice(-8).map(f=>'<div>'+f.q+' <span class="sub">'+f.t+'</span></div>').join("")+'</div>';
   h+=achPanel();
   return h+'<div style="text-align:center"><button class="link" onclick="reset()">清除所有進度</button></div>'+nav();
