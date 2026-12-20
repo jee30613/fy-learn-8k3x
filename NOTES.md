@@ -162,9 +162,9 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 - 自然題目可以加 "off":1 停用（cave.js poolAll 跳過，但保留位置，題號不變）。已停用 sci7b s7c 的「血型 O 型…抗原」題：姊姊南一七上沒教 ABO 血型。
 - 上正式版：python3 src/build.py && python3 src/deploy.py、python3 src/dressup/release.py、python3 src/town/release.py。
 
-## 英檢初級說寫（舊稱複試）練習（2026-12-20，只在試玩版）
+## 英檢初級說寫（舊稱複試）練習（2026-12-20 上正式版；家長說以後新東西直接上正式版，上線前後備份）
 - 家長要姊姊英文多一個全民英檢初級複試程度的科目。題型照 LTTC 初級說寫測驗（2021 新題型後的版本，2025 沒改）：寫作＝句子改寫、句子合併、重組各 5 題＋看三張連環圖寫約 50 字（40 分鐘，70 分過）；口說＝複誦 5、朗讀句子與短文 6、回答問題 7（約 10 分鐘，80 分過）。
-- 題庫 src/banks/en7gept.json（src/tools/gen_gept.py 產生，全部自編）：gw1 改寫 31、gw2 合併 30、gw3 重組 30、gw4 看圖寫作 6、gs1 複誦 30、gs2 朗讀 38（含 8 篇短文）、gs3 回答問題 30。單元都有 "pv":1（只在試玩版）和 "solo":1（不放進「全部混合」，要勾選才會出）。
+- 題庫 src/banks/en7gept.json（src/tools/gen_gept.py 產生，全部自編）：gw1 改寫 31、gw2 合併 30、gw3 重組 30、gw4 看圖寫作 6、gs1 複誦 30、gs2 朗讀 38（含 8 篇短文）、gs3 回答問題 30。單元都有 "solo":1（不放進「全部混合」，要勾選才會出）。
 - 程式 src/gept.js（build.py 接在 mathpad 後面），newui.js 的 genEn／ansEn／quizEn 加了掛勾。題型：wr 打字（gxNorm 比對：大小寫、標點、縮寫、數字寫法不算錯）；order 多了 end、alt；pw 看圖寫作（數字數、抓可能沒改過去式的字、看範文自己打勾，至少 30 字，貴賓雙倍）；sp 口說（webkitSpeechRecognition，複誦／朗讀說對 80%（短文 75%）過關，回答問題 15 秒、聽到 4 個字以上過關；可以再試一次；瀏覽器不支援或麥克風被拒就讓孩子自己判斷）。
 - 看圖寫作的圖：放 preview/shop/img/gept/pw1–pw6.webp（家長用 Gemini 畫三格連環圖，提示詞在 /mnt/project-files/zhishi-cun/restaurant/gept/）。沒有圖時只顯示中文的三格說明。
 - 上正式版：拿掉 en7gept.json 的 "pv":1（改 gen_gept.py 再跑），圖複製到 shop/img/gept/，build.py、deploy.py。

@@ -9,7 +9,7 @@ H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 units = []
 
 def U(i, name, tag, qs, **k):
-    u = {"id": i, "grade": 7, "name": name, "tag": tag, "solo": 1, "pv": 1, "qs": qs}
+    u = {"id": i, "grade": 7, "name": name, "tag": tag, "solo": 1, "qs": qs}
     u.update(k)
     units.append(u)
 
