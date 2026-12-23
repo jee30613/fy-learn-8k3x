@@ -88,6 +88,10 @@ Claude-Session: https://claude.ai/code/session_01KiLRALvAFipFPUAxgVWZHM
 
 - 2026-12-15 新增 6 套現代服裝和 4 個髮型（家長選的，不要古裝；2026-12-15 家長說上正式版，已跑 release.py）：牛仔吊帶褲 overalls 3、帽T街頭風 hoodie 3、雨衣雨靴 raincoat 4、派對小洋裝 party 5、毛衣格紋裙 sweater 5、廚師服 chef 6；髮型 鮑伯短髮 bob 2、雙馬尾 twintails 3、側邊麻花辮 side-braid 3、半紮公主頭 half-up 4（滿好感度送禮會優先送還沒有的最貴髮型）。熟客多 8 個委託：螢火蟲 雨衣、社長 廚師服＋毛衣、朱熹 吊帶褲、李白 派對洋裝＋帽T。
 - 新圖是家長一次畫一整排（衣服 6 個光頭娃娃、髮型 4 個穿白背心的娃娃），用臉部模板比對（縮放＋位移）對齊到 base-bald，存成 v2/outfit-*.jpg、hair-*.jpg。髮型娃娃的臉和手不是 base，所以 v2 另外放 hair-*-mask.png（頭髮遮罩），extract.py 看到遮罩就用遮罩、不跟 base 做差；extract.py 現在裁切固定 (372,56,1379,2297)。extract 之後要再跑 tools/fixmag.py（去小塊洋紅）、tools/clothes_only.py（新衣服的 clo-* 用顏色去皮膚）、tools/thumbs.py（縮圖）。對齊／切圖程式在專案資料夾 zhishi-cun/dressup/tools/sheet_align.py。
+- 2026-12-23 第三批（家長說直接上正式版）：芭蕾舞裙 ballet 5、毛帽大衣 wintercoat 5、啦啦隊服 cheer 4、太空人裝 astronaut 7、醫生白袍 doctor 6、魔法學院斗篷 wizard 7；髮型 高丸子頭 topbun 3、齊瀏海短髮 blunt-bob 2、兩條麻花辮 twin-braids 3、側邊馬尾 side-pony 3。熟客多 6 個委託（螢火蟲 芭蕾＋魔法、社長 啦啦隊＋醫生、朱熹 毛帽大衣、李白 太空人）。
+- 原圖是格狀（衣服 3x2、髮型 2x2），工具在專案資料夾 zhishi-cun/dressup/sheets-1223/tools/（align/warp/hairx 同上一批改成格狀；extract_wide.py；hat.py；patch.py 把太空衣國旗改成藍色星星臂章；combo.py 做檢查圖）。
+- 寬圖層：彩球、頭盔、魔杖超出原本裁切 (372,56,1379,2297)，所以這 6 套 outfit-*.webp 用 (150,0,1600,2297) 同比例裁切（647x1025），OUTFITS 的 wide:1 讓頁面用百分比放大定位（WIDE 常數）。
+- 帽子：OUTFITS 的 hat:1 會在頭髮兩層加 CSS mask（img/hatmask-<id>.webp，標準圖層座標）：帽子的地方和帽沿中線以上不畫頭髮，往下 24 像素漸變。
 ## 國語小鎮（弟弟，翰林四上國語）
 - 頁面：src/town/tpl.html + bank_src.py（產生 src/banks/chi4.json）+ build.py → preview/town/；家長說好才跑 src/town/release.py → town/。
 - 村子入口：src/build.py 的 TOWN_LIVE（2026-12-13 上線，True）。小四玩家的國語卡進小鎮。存檔：試玩 zc_town_v1_<id>，正式 zc_town_live_<id>。

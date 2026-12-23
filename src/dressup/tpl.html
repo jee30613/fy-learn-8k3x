@@ -161,6 +161,13 @@ const OUTFITS=[
  {id:'party',name:'派對小洋裝',era:'現代',cost:5,note:'粉紅色的荷葉邊紗裙，腰上綁大蝴蝶結，參加生日派對最可愛。'},
  {id:'sweater',name:'毛衣格紋裙',era:'現代',cost:5,note:'麻花毛衣配格紋百褶裙和長襪，秋冬的學院風。'},
  {id:'chef',name:'廚師服',era:'現代',cost:6,note:'雙排扣的白色廚師服繫紅領巾，配千鳥格長褲，準備做點心囉。'},
+ // 2026-12-23 第三批：wide=圖層比較寬（彩球、頭盔、魔杖會超出娃娃框），hat=戴帽子（頭髮用 hatmask 遮掉帽子的地方）
+ {id:'ballet',name:'芭蕾舞裙',era:'現代',cost:5,note:'粉紅色的蓬蓬紗裙配綁帶芭蕾舞鞋，踮起腳尖轉一圈。',wide:1},
+ {id:'wintercoat',name:'毛帽大衣',era:'現代',cost:5,note:'毛線帽、格子圍巾配駝色長大衣和短靴，下雪天出門最暖和。',wide:1,hat:1},
+ {id:'cheer',name:'啦啦隊服',era:'現代',cost:4,note:'藍白色的啦啦隊服，手拿彩球，幫球隊大聲加油！',wide:1},
+ {id:'astronaut',name:'太空人裝',era:'現代',cost:7,note:'厚厚的太空衣保護身體，手上抱著頭盔，準備飛上太空。',wide:1},
+ {id:'doctor',name:'醫生白袍',era:'現代',cost:6,note:'白袍裡面穿淺藍色手術服，脖子掛著聽診器，看病囉。',wide:1},
+ {id:'wizard',name:'魔法學院斗篷',era:'奇幻',cost:7,note:'黑色長斗篷配領帶和百褶裙，手拿魔杖，像故事裡的魔法學校學生。',wide:1},
 ];
 const HAIRS=[
  {id:'straight',name:'及肩直髮',cost:0},
@@ -171,6 +178,10 @@ const HAIRS=[
  {id:'twintails',name:'雙馬尾',cost:3},
  {id:'side-braid',name:'側邊麻花辮',cost:3},
  {id:'half-up',name:'半紮公主頭',cost:4},
+ {id:'topbun',name:'高丸子頭',cost:3},
+ {id:'blunt-bob',name:'齊瀏海短髮',cost:2},
+ {id:'twin-braids',name:'兩條麻花辮',cost:3},
+ {id:'side-pony',name:'側邊馬尾',cost:3},
 ];
 const BANK=/*BANK*/[];
 // ===== 熟客：每天來一位，每次一個委託（看場合，不一定只有一套衣服可以穿）。
@@ -182,27 +193,33 @@ const GUESTS=[
   {ask:'夏天的晚上，我要提著燈籠去散步。請穿涼快的夏天衣服陪我！',need:['summer']},
   {ask:'睡覺前，我幫妳照亮回房間的路。請先換上睡衣！',need:['pajama']},
   {ask:'元宵節要去看花燈，請穿明朝的衣服一起去！',need:['ming']},
-  {ask:'下過雨的晚上，草叢裡好多水窪。請穿雨衣雨靴，陪我去找青蛙！',need:['raincoat']}]},
+  {ask:'下過雨的晚上，草叢裡好多水窪。請穿雨衣雨靴，陪我去找青蛙！',need:['raincoat']},
+  {ask:'夏夜的草地上要辦音樂會，蟋蟀拉琴、青蛙唱歌。請穿芭蕾舞裙來跳舞！',need:['ballet']},
+  {ask:'晚上的森林亮晶晶的，好像魔法世界。請穿魔法斗篷，陪我去探險！',need:['wizard']}]},
  {id:'shezhang',name:'校刊社社長',from:'學校校刊社',topic:'標點符號・查字典',kw:/標點|頓號|刪節號|引號|分號|冒號|查字典|查什麼|關鍵字|工具書/,units:['c7y1','c7y2'],
   ok:'就是這套！拍照前先考妳幾題。',thanks:'謝謝妳幫校刊的忙！',reqs:[
   {ask:'校刊要拍「國中生的一天」，請穿學生制服來當模特兒！',need:['uniform']},
   {ask:'校刊要報導運動會，請穿運動服來跑大隊接力！',need:['sport']},
   {ask:'校刊做「一百年前的學生」專題，請穿民國初年的學生裝！',need:['minchu']},
   {ask:'校刊要採訪烹飪社，請穿廚師服來示範做點心！',need:['chef']},
-  {ask:'校刊要拍「秋冬穿搭」專欄，請穿毛衣配格紋裙！',need:['sweater']}]},
+  {ask:'校刊要拍「秋冬穿搭」專欄，請穿毛衣配格紋裙！',need:['sweater']},
+  {ask:'校刊要報導籃球比賽，請穿啦啦隊服到場邊加油！',need:['cheer']},
+  {ask:'校刊做「我的夢想職業」專題，請穿醫生白袍來拍照！',need:['doctor']}]},
  {id:'zhuxi',name:'朱熹',from:'宋朝',topic:'論語',kw:/論語|孔子|仲尼|四書|語錄|舉一反三|患得患失|循循善誘|教師節|知之/,units:['c7l4'],
   ok:'穿得真端莊！先考妳幾題。',thanks:'學而時習之，妳學得真好！',reqs:[
   {ask:'我在書院講《論語》，請穿宋朝的衣服來聽課！',need:['song']},
   {ask:'今晚要一起讀書到很晚，穿舒服的睡衣來吧！',need:['pajama']},
   {ask:'書院辦「漢朝人怎麼讀書」的展覽，請穿漢朝的衣服來當導覽員！',need:['han']},
-  {ask:'今天天氣好，書院的學生要去郊外踏青。請穿方便走路的吊帶褲！',need:['overalls']}]},
+  {ask:'今天天氣好，書院的學生要去郊外踏青。請穿方便走路的吊帶褲！',need:['overalls']},
+  {ask:'下雪了，書院好冷！請戴毛帽、穿大衣來上課，別著涼了。',need:['wintercoat']}]},
  {id:'libai',name:'李白',from:'唐朝',topic:'朋友相交・唐詩',kw:/朋友相交|益者三友|汪倫|黃鶴樓|君子之交/,units:['c7l8'],
   ok:'就是這件！先考妳幾題。',thanks:'謝謝妳，真是好朋友！',reqs:[
   {ask:'今天在黃鶴樓辦送別會，送好朋友孟浩然。請穿唐朝的衣服來！',need:['tang']},
   {ask:'中秋節要一起賞月吟詩，穿哪一套古代的衣服都可以喔！',need:ANCIENT,label:'古代的衣服（漢、唐、宋、明都可以）'},
   {ask:'天氣變冷了，我們去山上看雪吧！請穿暖和的大衣。',need:['coat']},
   {ask:'我要辦一場詩會派對，請穿漂亮的派對洋裝來！',need:['party']},
-  {ask:'我們穿越到現代逛夜市吧！穿輕鬆的帽T就好。',need:['hoodie']}]},
+  {ask:'我們穿越到現代逛夜市吧！穿輕鬆的帽T就好。',need:['hoodie']},
+  {ask:'「舉杯邀明月」，我好想真的飛到月亮上！請穿太空人裝陪我去。',need:['astronaut']}]},
 ];
 const snd=n=>{if(window.AU)AU.sfx(n)};
 const G_N=3,G_THANKS=3,G_HEARTS=5,G_GIFT=8,PREVIEW=location.pathname.includes('/preview/');
@@ -222,12 +239,17 @@ const $=id=>document.getElementById(id);
 if(PREVIEW){$('free').style.display='block';$('free').onclick=()=>{S.fab+=20;save();render()}}
 let tab='o';
 // 預先載入圖層，換裝時不閃
-[...OUTFITS.map(o=>'outfit-'+o.id),...HAIRS.flatMap(h=>['hair-'+h.id,'hair-'+h.id+'-back'])].forEach(n=>{const i=new Image();i.src='img/'+n+'.webp'});
+[...OUTFITS.map(o=>'outfit-'+o.id),...HAIRS.flatMap(h=>['hair-'+h.id,'hair-'+h.id+'-back']),...OUTFITS.filter(o=>o.hat).map(o=>'hatmask-'+o.id)].forEach(n=>{const i=new Image();i.src='img/'+n+'.webp'});
+// 寬圖層：裁切 (150,0,1600,2297)，一般圖層 (372,56,1379,2297)，同比例 → 用百分比放大定位
+const WIDE='left:-22.046%;top:-2.499%;width:143.992%;height:102.499%';
 function render(pop){
- $('L_out').src='img/outfit-'+S.o+'.webp';
+ const o=OUTFITS.find(x=>x.id===S.o)||OUTFITS[0];
+ $('L_out').src='img/outfit-'+o.id+'.webp';
+ $('L_out').style.cssText=o.wide?WIDE:'';
  $('L_hair').src='img/hair-'+S.h+'.webp';
  $('L_hb').src='img/hair-'+S.h+'-back.webp';
- const o=OUTFITS.find(x=>x.id===S.o)||OUTFITS[0];
+ const mk=o.hat?'url(img/hatmask-'+o.id+'.webp)':'';
+ ['L_hair','L_hb'].forEach(i=>{const st=$(i).style;st.webkitMaskImage=st.maskImage=mk;st.webkitMaskSize=st.maskSize=mk?'100% 100%':''});
  $('tag').innerHTML='<b>'+o.name+'<i>'+o.era+'</i></b>'+o.note;
  $('fab').textContent='🧵 '+S.fab;
  const list=tab==='o'?OUTFITS:HAIRS;
